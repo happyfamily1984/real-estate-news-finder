@@ -217,11 +217,14 @@ class SummarizerTest {
         // 내용: 제목·핵심 숫자·지역·주제 장면이 들어감
         assertTrue(p.contains("이미지의 주인공): \"힐스테이트 평촌역 더퍼스트 월세 분석\"") && p.contains("평촌역 일대") && p.contains("4:5"))
         assertTrue(p.contains("\"전용 79㎡대 188만 → 217만 (+14%)\"") && p.contains("\"지금 네이버 월세 매물은 5건뿐\"") && !p.contains("11/21"))
-        assertTrue(Regex("열쇠").containsMatchIn(p)) // 월세 글은 열쇠·창가 장면
+        assertTrue(Regex("열쇠|창가|이삿짐|계약서|오피스텔").containsMatchIn(p)) // 월세 글은 월세 장면 중 하나
+        // 매번 다르게: 서로 다른 seed 100개 → 그림 꼴·색·장면 줄이 대부분 다름
+        val lines = (0 until 100).map { sd -> CoverPrompt.build("한가람세경 매매가", "· 49㎡: 8.3억 → 8.6억 (+3%)", sd).lines().filter { it.startsWith("[그림 꼴]") || it.startsWith("[색]") || it.startsWith("[장면]") }.joinToString() }.toSet()
+        assertTrue(lines.size >= 95)
         assertTrue(CoverPrompt.build("법원 경매 물건", "최저가 3.83억", 1).contains("경매"))
         // 꼴: seed가 바뀌면 다른 프롬프트, 같으면 같은 프롬프트
         val many = (0 until 40).map { CoverPrompt.build("아파트 매매가격 주간 변동률", "전국 +0.07%", it) }.toSet()
-        assertTrue(many.size >= 20)
+        assertTrue(many.size >= 38)
         assertEquals(CoverPrompt.build("a", "1건", 3), CoverPrompt.build("a", "1건", 3))
         val day = java.time.LocalDate.of(2026, 11, 22)
         assertTrue(CoverPrompt.seed("k", 0, day, 0) != CoverPrompt.seed("k", 1, day, 0) && CoverPrompt.seed("k", 0, day, 0) != CoverPrompt.seed("k", 0, day, 1))

@@ -133,13 +133,14 @@ fun ThreadShareScreen(
     BackHandler(onBack = onBack)
 
     // 첫 이미지: 외부 AI로 만들 프롬프트(날짜·글·계정·'다른 프롬프트'에 따라 꼴이 바뀜) + 만든 이미지 첨부
-    var coverShift by remember { mutableIntStateOf(0) }
+    // 표지 프롬프트: 화면을 열 때마다, '다른 프롬프트'를 누를 때마다 새로 뽑음
+    var coverSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
     var cover by remember { mutableStateOf<Bitmap?>(null) }
-    val coverPrompt = remember(title, blogKey, text, coverShift, Account.current) {
+    val coverPrompt = remember(title, blogKey, text, coverSeed, Account.current) {
         // 큰 제목은 화면 제목(단지 이름·주제), 지역은 배경을 고를 때만 씀
         val all = if (blogBodyText != null) blogBodyText + "\n" + text else text
         val today = LocalDate.now(KST)
-        CoverPrompt.build(title, all, CoverPrompt.seed(cacheId + blogKey, Account.current, today, coverShift), context = blogKey, asOf = dataDate ?: CoverPrompt.asOf(all, today) ?: today)
+        CoverPrompt.build(title, all, coverSeed, context = blogKey, asOf = dataDate ?: CoverPrompt.asOf(all, today) ?: today)
     }
     LaunchedEffect(renderKey, render != null, cover) {
         files = null
@@ -200,7 +201,7 @@ fun ThreadShareScreen(
                     if (note != null) Text(note, Modifier.padding(16.dp), color = muted, fontSize = 14.sp)
                     if (render != null) {
                         Spacer(Modifier.height(14.dp))
-                        CoverBox(coverPrompt, cover, onAttach = { cover = it }, onClear = { cover = null }, onNext = { coverShift++ }, replaces = coverFirst)
+                        CoverBox(coverPrompt, cover, onAttach = { cover = it }, onClear = { cover = null }, onNext = { coverSeed = kotlin.random.Random.nextInt() }, replaces = coverFirst)
                     }
                 }
             }
