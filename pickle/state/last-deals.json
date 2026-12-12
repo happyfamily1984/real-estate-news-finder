@@ -11,7 +11,8 @@
   "deposit": 30800,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.03~29.03"
+  "contractTerm": "27.03~29.03",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -25,7 +26,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~28.02"
+  "contractTerm": "27.02~28.02",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -39,7 +41,8 @@
   "deposit": 2000,
   "monthlyRent": 130,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -53,7 +56,8 @@
   "deposit": 43000,
   "monthlyRent": 25,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -67,7 +71,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -81,7 +86,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -95,7 +101,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -109,7 +116,8 @@
   "deposit": 20000,
   "monthlyRent": 65,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -123,7 +131,8 @@
   "deposit": 2000,
   "monthlyRent": 121,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -137,7 +146,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -151,7 +161,8 @@
   "deposit": 36000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -165,7 +176,8 @@
   "deposit": 5000,
   "monthlyRent": 120,
   "contractType": "갱신",
-  "contractTerm": "26.12~27.12"
+  "contractTerm": "26.12~27.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -179,7 +191,8 @@
   "deposit": 8000,
   "monthlyRent": 65,
   "contractType": "신규",
-  "contractTerm": "27.01~28.01"
+  "contractTerm": "27.01~28.01",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -193,7 +206,8 @@
   "deposit": 40000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "27.03~29.03"
+  "contractTerm": "27.03~29.03",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -207,7 +221,8 @@
   "deposit": 24000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -221,7 +236,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -235,7 +251,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -249,7 +266,8 @@
   "deposit": 26000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -263,7 +281,8 @@
   "deposit": 49000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -277,7 +296,8 @@
   "deposit": 1000,
   "monthlyRent": 148,
   "contractType": "신규",
-  "contractTerm": "27.02~27.07"
+  "contractTerm": "27.02~27.07",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -291,7 +311,8 @@
   "deposit": 30000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -305,7 +326,8 @@
   "deposit": 48500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -319,7 +341,8 @@
   "deposit": 28800,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -333,7 +356,8 @@
   "deposit": 17000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -347,7 +371,8 @@
   "deposit": 29400,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -361,7 +386,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -376,7 +402,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -390,7 +417,8 @@
   "deposit": 19000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -404,7 +432,8 @@
   "deposit": 24000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -418,7 +447,8 @@
   "deposit": 25450,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -432,7 +462,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -446,7 +477,8 @@
   "deposit": 7000,
   "monthlyRent": 90,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -460,7 +492,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -474,7 +507,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -489,7 +523,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -504,7 +539,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -518,7 +554,8 @@
   "deposit": 57000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -532,7 +569,8 @@
   "deposit": 37000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -546,7 +584,8 @@
   "deposit": 6000,
   "monthlyRent": 67,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -560,7 +599,8 @@
   "deposit": 25500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~27.12"
+  "contractTerm": "26.12~27.12",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -574,7 +614,8 @@
   "deposit": 45675,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -588,7 +629,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -603,7 +645,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -618,7 +661,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -633,7 +677,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -647,7 +692,8 @@
   "deposit": 49350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -662,7 +708,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -676,7 +723,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -690,7 +738,8 @@
   "deposit": 31500,
   "monthlyRent": 25,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -705,7 +754,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -719,7 +769,8 @@
   "deposit": 23500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -733,7 +784,8 @@
   "deposit": 18900,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -748,7 +800,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -762,7 +815,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -776,7 +830,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -791,7 +846,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -805,7 +861,8 @@
   "deposit": 43000,
   "monthlyRent": 10,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -819,7 +876,8 @@
   "deposit": 31500,
   "monthlyRent": 22,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -833,7 +891,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -847,7 +906,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -861,7 +921,8 @@
   "deposit": 1000,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -875,7 +936,8 @@
   "deposit": 18000,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -890,7 +952,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -904,7 +967,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -918,7 +982,8 @@
   "deposit": 57000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -932,7 +997,8 @@
   "deposit": 2000,
   "monthlyRent": 95,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -947,7 +1013,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -962,7 +1029,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -976,7 +1044,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -990,7 +1059,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1004,7 +1074,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -1019,7 +1090,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -1033,7 +1105,8 @@
   "deposit": 26250,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1047,7 +1120,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1061,7 +1135,8 @@
   "deposit": 29400,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1076,7 +1151,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -1090,7 +1166,8 @@
   "deposit": 50000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -1104,7 +1181,8 @@
   "deposit": 36000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -1118,7 +1196,8 @@
   "deposit": 2000,
   "monthlyRent": 145,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -1132,7 +1211,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1146,7 +1226,8 @@
   "deposit": 3000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -1161,7 +1242,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1175,7 +1257,8 @@
   "deposit": 23100,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1189,7 +1272,8 @@
   "deposit": 33000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -1203,7 +1287,8 @@
   "deposit": 28000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1217,7 +1302,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -1231,7 +1317,8 @@
   "deposit": 1000,
   "monthlyRent": 80,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.01"
+  "contractTerm": "26.11~28.01",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -1246,7 +1333,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -1261,7 +1349,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -1275,7 +1364,8 @@
   "deposit": 2000,
   "monthlyRent": 80,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.02"
+  "contractTerm": "26.11~28.02",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1289,7 +1379,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1304,7 +1395,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -1319,7 +1411,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1334,7 +1427,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1349,7 +1443,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1364,7 +1459,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1378,7 +1474,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -1393,7 +1490,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1407,7 +1505,8 @@
   "deposit": 31000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1421,7 +1520,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -1435,7 +1535,8 @@
   "deposit": 15000,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1450,7 +1551,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -1465,7 +1567,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1480,7 +1583,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1495,7 +1599,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1510,7 +1615,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1524,7 +1630,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~28.05"
+  "contractTerm": "27.01~28.05",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -1539,7 +1646,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -1553,7 +1661,8 @@
   "deposit": 20000,
   "monthlyRent": 100,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1568,7 +1677,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1582,7 +1692,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1596,7 +1707,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1610,7 +1722,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -1625,7 +1738,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -1640,7 +1754,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1654,7 +1769,8 @@
   "deposit": 30000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -1668,7 +1784,8 @@
   "deposit": 1000,
   "monthlyRent": 85,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.04"
+  "contractTerm": "26.12~28.04",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1682,7 +1799,8 @@
   "deposit": 2000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1696,7 +1814,8 @@
   "deposit": 33600,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1710,7 +1829,8 @@
   "deposit": 3000,
   "monthlyRent": 130,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1724,7 +1844,8 @@
   "deposit": 2000,
   "monthlyRent": 160,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -1739,7 +1860,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1754,7 +1876,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1769,7 +1892,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -1783,7 +1907,8 @@
   "deposit": 2000,
   "monthlyRent": 80,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1797,7 +1922,8 @@
   "deposit": 52500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -1812,7 +1938,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -1826,7 +1953,8 @@
   "deposit": 28870,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -1840,7 +1968,8 @@
   "deposit": 36500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1855,7 +1984,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -1869,7 +1999,8 @@
   "deposit": 5000,
   "monthlyRent": 230,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -1883,7 +2014,8 @@
   "deposit": 19635,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -1898,7 +2030,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -1912,7 +2045,8 @@
   "deposit": 29400,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -1926,7 +2060,8 @@
   "deposit": 29400,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -1940,7 +2075,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -1954,7 +2090,8 @@
   "deposit": 38000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -1968,7 +2105,8 @@
   "deposit": 25000,
   "monthlyRent": 55,
   "contractType": "갱신",
-  "contractTerm": "26.10~29.03"
+  "contractTerm": "26.10~29.03",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -1983,7 +2121,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -1997,7 +2136,8 @@
   "deposit": 55000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -2012,7 +2152,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -2026,7 +2167,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -2040,7 +2182,8 @@
   "deposit": 32500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.02~28.05"
+  "contractTerm": "27.02~28.05",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -2055,7 +2198,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -2070,7 +2214,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2084,7 +2229,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2098,7 +2244,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -2112,7 +2259,8 @@
   "deposit": 20000,
   "monthlyRent": 40,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -2127,7 +2275,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2142,7 +2291,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -2157,7 +2307,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2171,7 +2322,8 @@
   "deposit": 5000,
   "monthlyRent": 210,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -2185,7 +2337,8 @@
   "deposit": 5000,
   "monthlyRent": 150,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2199,7 +2352,8 @@
   "deposit": 29400,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2213,7 +2367,8 @@
   "deposit": 31500,
   "monthlyRent": 25,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -2227,7 +2382,8 @@
   "deposit": 5000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -2241,7 +2397,8 @@
   "deposit": 5000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -2256,7 +2413,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -2271,7 +2429,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -2285,7 +2444,8 @@
   "deposit": 25462,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2299,7 +2459,8 @@
   "deposit": 52000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2314,7 +2475,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2329,7 +2491,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2344,7 +2507,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -2358,7 +2522,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -2373,7 +2538,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2387,7 +2553,8 @@
   "deposit": 17000,
   "monthlyRent": 60,
   "contractType": "갱신",
-  "contractTerm": "27.02~29.02"
+  "contractTerm": "27.02~29.02",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2401,7 +2568,8 @@
   "deposit": 12000,
   "monthlyRent": 45,
   "contractType": "갱신",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -2415,7 +2583,8 @@
   "deposit": 6000,
   "monthlyRent": 54,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2429,7 +2598,8 @@
   "deposit": 54000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2444,7 +2614,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -2458,7 +2629,8 @@
   "deposit": 18100,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -2472,7 +2644,8 @@
   "deposit": 43500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -2486,7 +2659,8 @@
   "deposit": 2000,
   "monthlyRent": 95,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -2500,7 +2674,8 @@
   "deposit": 38000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2514,7 +2689,8 @@
   "deposit": 2000,
   "monthlyRent": 71,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -2528,7 +2704,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -2542,7 +2719,8 @@
   "deposit": 18500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.05"
+  "contractTerm": "26.12~28.05",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -2557,7 +2735,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -2571,7 +2750,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -2586,7 +2766,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -2600,7 +2781,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -2614,7 +2796,8 @@
   "deposit": 2000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -2628,7 +2811,8 @@
   "deposit": 2500,
   "monthlyRent": 95,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -2642,7 +2826,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.05"
+  "contractTerm": "26.11~28.05",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2656,7 +2841,8 @@
   "deposit": 35700,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2670,7 +2856,8 @@
   "deposit": 55000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~27.11"
+  "contractTerm": "26.11~27.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2685,7 +2872,8 @@
   "dong": "408",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -2699,7 +2887,8 @@
   "deposit": 20000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -2713,7 +2902,8 @@
   "deposit": 20000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -2728,7 +2918,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -2742,7 +2933,8 @@
   "deposit": 44000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -2756,7 +2948,8 @@
   "deposit": 42000,
   "monthlyRent": 32,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -2771,7 +2964,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -2786,7 +2980,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -2801,7 +2996,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -2816,7 +3012,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -2830,7 +3027,8 @@
   "deposit": 10000,
   "monthlyRent": 105,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -2845,7 +3043,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -2860,7 +3059,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": true,
-  "cancelDate": "26.11.26"
+  "cancelDate": "26.11.26",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -2874,7 +3074,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "27.01~28.01"
+  "contractTerm": "27.01~28.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2888,7 +3089,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -2902,7 +3104,8 @@
   "deposit": 31500,
   "monthlyRent": 25,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -2916,7 +3119,8 @@
   "deposit": 33600,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -2930,7 +3134,8 @@
   "deposit": 23100,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -2944,7 +3149,8 @@
   "deposit": 8000,
   "monthlyRent": 138,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -2958,7 +3164,8 @@
   "deposit": 2000,
   "monthlyRent": 79,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -2972,7 +3179,8 @@
   "deposit": 2000,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -2987,7 +3195,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -3002,7 +3211,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3016,7 +3226,8 @@
   "deposit": 1000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3030,7 +3241,8 @@
   "deposit": 1000,
   "monthlyRent": 40,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -3045,7 +3257,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -3059,7 +3272,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3073,7 +3287,8 @@
   "deposit": 55000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -3087,7 +3302,8 @@
   "deposit": 18000,
   "monthlyRent": 3,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -3101,7 +3317,8 @@
   "deposit": 33000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3116,7 +3333,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3130,7 +3348,8 @@
   "deposit": 36000,
   "monthlyRent": 15,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3144,7 +3363,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -3158,7 +3378,8 @@
   "deposit": 15000,
   "monthlyRent": 24,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -3172,7 +3393,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -3187,7 +3409,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3202,7 +3425,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -3216,7 +3440,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -3230,7 +3455,8 @@
   "deposit": 45000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -3244,7 +3470,8 @@
   "deposit": 10000,
   "monthlyRent": 74,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -3258,7 +3485,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -3272,7 +3500,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -3287,7 +3516,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -3301,7 +3531,8 @@
   "deposit": 33000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3315,7 +3546,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3329,7 +3561,8 @@
   "deposit": 1000,
   "monthlyRent": 66,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3344,7 +3577,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3359,7 +3593,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -3373,7 +3608,8 @@
   "deposit": 4000,
   "monthlyRent": 200,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -3388,7 +3624,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3402,7 +3639,8 @@
   "deposit": 29700,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3416,7 +3654,8 @@
   "deposit": 10000,
   "monthlyRent": 128,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.06"
+  "contractTerm": "26.12~28.06",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3430,7 +3669,8 @@
   "deposit": 10000,
   "monthlyRent": 200,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -3445,7 +3685,8 @@
   "dong": "502",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -3460,7 +3701,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3475,7 +3717,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3489,7 +3732,8 @@
   "deposit": 30000,
   "monthlyRent": 40,
   "contractType": "신규",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -3503,7 +3747,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -3517,7 +3762,8 @@
   "deposit": 1000,
   "monthlyRent": 89,
   "contractType": "갱신",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -3532,7 +3778,8 @@
   "dong": "308",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3546,7 +3793,8 @@
   "deposit": 56000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -3560,7 +3808,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -3574,7 +3823,8 @@
   "deposit": 19845,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3589,7 +3839,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3604,7 +3855,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3619,7 +3871,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3634,7 +3887,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3649,7 +3903,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -3663,7 +3918,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -3677,7 +3933,8 @@
   "deposit": 2000,
   "monthlyRent": 105,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3691,7 +3948,8 @@
   "deposit": 24000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3705,7 +3963,8 @@
   "deposit": 47000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -3719,7 +3978,8 @@
   "deposit": 26000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3734,7 +3994,8 @@
   "dong": "507",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -3749,7 +4010,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3764,7 +4026,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3778,7 +4041,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.05"
+  "contractTerm": "26.11~28.05",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3792,7 +4056,8 @@
   "deposit": 1000,
   "monthlyRent": 84,
   "contractType": "갱신",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3807,7 +4072,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -3822,7 +4088,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -3836,7 +4103,8 @@
   "deposit": 18000,
   "monthlyRent": 20,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -3851,7 +4119,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3866,7 +4135,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3881,7 +4151,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -3896,7 +4167,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -3910,7 +4182,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3924,7 +4197,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.04"
+  "contractTerm": "26.10~28.04",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3938,7 +4212,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -3952,7 +4227,8 @@
   "deposit": 57000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -3967,7 +4243,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -3982,7 +4259,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -3997,7 +4275,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4012,7 +4291,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4027,7 +4307,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -4042,7 +4323,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -4056,7 +4338,8 @@
   "deposit": 1000,
   "monthlyRent": 95,
   "contractType": "신규",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -4071,7 +4354,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -4085,7 +4369,8 @@
   "deposit": 10000,
   "monthlyRent": 140,
   "contractType": "갱신",
-  "contractTerm": "26.09~27.11"
+  "contractTerm": "26.09~27.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -4099,7 +4384,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -4114,7 +4400,8 @@
   "dong": "406",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -4128,7 +4415,8 @@
   "deposit": 40000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -4143,7 +4431,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4157,7 +4446,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.04"
+  "contractTerm": "26.10~28.04",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4171,7 +4461,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -4185,7 +4476,8 @@
   "deposit": 2000,
   "monthlyRent": 75,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4199,7 +4491,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -4214,7 +4507,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -4228,7 +4522,8 @@
   "deposit": 31000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -4242,7 +4537,8 @@
   "deposit": 45000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -4256,7 +4552,8 @@
   "deposit": 5000,
   "monthlyRent": 70,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -4270,7 +4567,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -4285,7 +4583,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -4300,7 +4599,8 @@
   "dong": "307",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4314,7 +4614,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4329,7 +4630,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -4344,7 +4646,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -4358,7 +4661,8 @@
   "deposit": 17500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -4372,7 +4676,8 @@
   "deposit": 18000,
   "monthlyRent": 15,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -4386,7 +4691,8 @@
   "deposit": 10000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -4400,7 +4706,8 @@
   "deposit": 14000,
   "monthlyRent": 33,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -4415,7 +4722,8 @@
   "dong": "505",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -4430,7 +4738,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4444,7 +4753,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4458,7 +4768,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4472,7 +4783,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -4486,7 +4798,8 @@
   "deposit": 1000,
   "monthlyRent": 95,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -4500,7 +4813,8 @@
   "deposit": 1000,
   "monthlyRent": 95,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -4514,7 +4828,8 @@
   "deposit": 1000,
   "monthlyRent": 97,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4529,7 +4844,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -4543,7 +4859,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4557,7 +4874,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -4572,7 +4890,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4586,7 +4905,8 @@
   "deposit": 27300,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -4600,7 +4920,8 @@
   "deposit": 20000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -4614,7 +4935,8 @@
   "deposit": 25000,
   "monthlyRent": 94,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -4628,7 +4950,8 @@
   "deposit": 45000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -4642,7 +4965,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -4656,7 +4980,8 @@
   "deposit": 15000,
   "monthlyRent": 33,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -4670,7 +4995,8 @@
   "deposit": 37000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4684,7 +5010,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -4699,7 +5026,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4714,7 +5042,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -4728,7 +5057,8 @@
   "deposit": 4800,
   "monthlyRent": 165,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4742,7 +5072,8 @@
   "deposit": 52500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -4757,7 +5088,8 @@
   "dong": "408",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -4771,7 +5103,8 @@
   "deposit": 25500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -4785,7 +5118,8 @@
   "deposit": 32100,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4799,7 +5133,8 @@
   "deposit": 32250,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -4814,7 +5149,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -4829,7 +5165,8 @@
   "dong": "307",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4843,7 +5180,8 @@
   "deposit": 26500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4858,7 +5196,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -4872,7 +5211,8 @@
   "deposit": 30975,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4886,7 +5226,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -4900,7 +5241,8 @@
   "deposit": 30975,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -4915,7 +5257,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4930,7 +5273,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -4944,7 +5288,8 @@
   "deposit": 50000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~27.11"
+  "contractTerm": "26.11~27.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -4959,7 +5304,8 @@
   "dong": "302",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -4974,7 +5320,8 @@
   "dong": "311",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -4989,7 +5336,8 @@
   "dong": "313",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -5004,7 +5352,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": true,
-  "cancelDate": "26.10.01"
+  "cancelDate": "26.10.01",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -5019,7 +5368,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5033,7 +5383,8 @@
   "deposit": 10000,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5047,7 +5398,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.08"
+  "contractTerm": "26.10~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -5061,7 +5413,8 @@
   "deposit": 2000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5075,7 +5428,8 @@
   "deposit": 30000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -5090,7 +5444,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -5104,7 +5459,8 @@
   "deposit": 2500,
   "monthlyRent": 100,
   "contractType": "신규",
-  "contractTerm": "26.11~28.02"
+  "contractTerm": "26.11~28.02",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -5119,7 +5475,8 @@
   "dong": "503",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -5133,7 +5490,8 @@
   "deposit": 33000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5147,7 +5505,8 @@
   "deposit": 23590,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5161,7 +5520,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -5175,7 +5535,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -5189,7 +5550,8 @@
   "deposit": 5000,
   "monthlyRent": 120,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -5203,7 +5565,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~27.11"
+  "contractTerm": "26.11~27.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5217,7 +5580,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5231,7 +5595,8 @@
   "deposit": 4500,
   "monthlyRent": 230,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -5245,7 +5610,8 @@
   "deposit": 25000,
   "monthlyRent": 106,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -5260,7 +5626,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5274,7 +5641,8 @@
   "deposit": 32000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5288,7 +5656,8 @@
   "deposit": 5000,
   "monthlyRent": 60,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5302,7 +5671,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5316,7 +5686,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5330,7 +5701,8 @@
   "deposit": 10000,
   "monthlyRent": 200,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -5344,7 +5716,8 @@
   "deposit": 50000,
   "monthlyRent": 20,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -5358,7 +5731,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5372,7 +5746,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -5386,7 +5761,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -5401,7 +5777,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -5415,7 +5792,8 @@
   "deposit": 3000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5429,7 +5807,8 @@
   "deposit": 36000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5443,7 +5822,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -5457,7 +5837,8 @@
   "deposit": 10000,
   "monthlyRent": 186,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -5471,7 +5852,8 @@
   "deposit": 18000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -5485,7 +5867,8 @@
   "deposit": 4000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -5499,7 +5882,8 @@
   "deposit": 3000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -5514,7 +5898,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -5529,7 +5914,8 @@
   "dong": "311",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5543,7 +5929,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -5558,7 +5945,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -5572,7 +5960,8 @@
   "deposit": 1000,
   "monthlyRent": 75,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -5586,7 +5975,8 @@
   "deposit": 5000,
   "monthlyRent": 75,
   "contractType": "신규",
-  "contractTerm": "26.10~28.09"
+  "contractTerm": "26.10~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5600,7 +5990,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -5614,7 +6005,8 @@
   "deposit": 27300,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -5629,7 +6021,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -5644,7 +6037,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -5658,7 +6052,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -5672,7 +6067,8 @@
   "deposit": 14000,
   "monthlyRent": 85,
   "contractType": "갱신",
-  "contractTerm": "26.09~27.09"
+  "contractTerm": "26.09~27.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -5686,7 +6082,8 @@
   "deposit": 3000,
   "monthlyRent": 192,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -5701,7 +6098,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -5715,7 +6113,8 @@
   "deposit": 36000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -5729,7 +6128,8 @@
   "deposit": 56000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -5744,7 +6144,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -5759,7 +6160,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5773,7 +6175,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "27.01~29.01"
+  "contractTerm": "27.01~29.01",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5787,7 +6190,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -5802,7 +6206,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -5817,7 +6222,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -5831,7 +6237,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5845,7 +6252,8 @@
   "deposit": 28000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -5860,7 +6268,8 @@
   "dong": "302",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5874,7 +6283,8 @@
   "deposit": 25000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -5888,7 +6298,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -5902,7 +6313,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -5916,7 +6328,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -5930,7 +6343,8 @@
   "deposit": 3000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -5944,7 +6358,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -5958,7 +6373,8 @@
   "deposit": 2000,
   "monthlyRent": 84,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -5972,7 +6388,8 @@
   "deposit": 3000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -5986,7 +6403,8 @@
   "deposit": 2000,
   "monthlyRent": 98,
   "contractType": "신규",
-  "contractTerm": "26.09~27.09"
+  "contractTerm": "26.09~27.09",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6000,7 +6418,8 @@
   "deposit": 38000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -6014,7 +6433,8 @@
   "deposit": 27000,
   "monthlyRent": 35,
   "contractType": "신규",
-  "contractTerm": "26.10~29.03"
+  "contractTerm": "26.10~29.03",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -6029,7 +6449,8 @@
   "dong": "310",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -6043,7 +6464,8 @@
   "deposit": 2000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6057,7 +6479,8 @@
   "deposit": 38000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -6071,7 +6494,8 @@
   "deposit": 6000,
   "monthlyRent": 52,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6086,7 +6510,8 @@
   "dong": "504",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6100,7 +6525,8 @@
   "deposit": 37000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -6114,7 +6540,8 @@
   "deposit": 31500,
   "monthlyRent": 15,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -6128,7 +6555,8 @@
   "deposit": 5000,
   "monthlyRent": 84,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -6143,7 +6571,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6157,7 +6586,8 @@
   "deposit": 48500,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -6171,7 +6601,8 @@
   "deposit": 56000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -6185,7 +6616,8 @@
   "deposit": 56000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.01"
+  "contractTerm": "26.11~28.01",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -6199,7 +6631,8 @@
   "deposit": 23500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -6213,7 +6646,8 @@
   "deposit": 33600,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -6227,7 +6661,8 @@
   "deposit": 27500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6241,7 +6676,8 @@
   "deposit": 33000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6255,7 +6691,8 @@
   "deposit": 43200,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -6269,7 +6706,8 @@
   "deposit": 53000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -6283,7 +6721,8 @@
   "deposit": 28000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -6298,7 +6737,8 @@
   "dong": "502",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -6312,7 +6752,8 @@
   "deposit": 3000,
   "monthlyRent": 145,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -6327,7 +6768,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -6341,7 +6783,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -6355,7 +6798,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -6369,7 +6813,8 @@
   "deposit": 40000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -6383,7 +6828,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -6397,7 +6843,8 @@
   "deposit": 40000,
   "monthlyRent": 70,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -6411,7 +6858,8 @@
   "deposit": 10000,
   "monthlyRent": 105,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -6425,7 +6873,8 @@
   "deposit": 10000,
   "monthlyRent": 105,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -6440,7 +6889,8 @@
   "dong": "312",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6455,7 +6905,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6469,7 +6920,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6484,7 +6936,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -6498,7 +6951,8 @@
   "deposit": 2000,
   "monthlyRent": 80,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -6512,7 +6966,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -6526,7 +6981,8 @@
   "deposit": 2000,
   "monthlyRent": 150,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -6540,7 +6996,8 @@
   "deposit": 10000,
   "monthlyRent": 220,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -6554,7 +7011,8 @@
   "deposit": 1000,
   "monthlyRent": 105,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -6569,7 +7027,8 @@
   "dong": "310",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6584,7 +7043,8 @@
   "dong": "309",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6598,7 +7058,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6612,7 +7073,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6626,7 +7088,8 @@
   "deposit": 41000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -6640,7 +7103,8 @@
   "deposit": 5000,
   "monthlyRent": 50,
   "contractType": "갱신",
-  "contractTerm": "26.08~27.12"
+  "contractTerm": "26.08~27.12",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -6655,7 +7119,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6669,7 +7134,8 @@
   "deposit": 26250,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -6684,7 +7150,8 @@
   "dong": "310",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6698,7 +7165,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -6713,7 +7181,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -6727,7 +7196,8 @@
   "deposit": 31500,
   "monthlyRent": 35,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -6741,7 +7211,8 @@
   "deposit": 31000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -6756,7 +7227,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6771,7 +7243,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6786,7 +7259,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6800,7 +7274,8 @@
   "deposit": 18375,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -6814,7 +7289,8 @@
   "deposit": 28000,
   "monthlyRent": 50,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -6828,7 +7304,8 @@
   "deposit": 53500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -6843,7 +7320,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -6857,7 +7335,8 @@
   "deposit": 30000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -6872,7 +7351,8 @@
   "dong": "506",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -6886,7 +7366,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -6901,7 +7382,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -6916,7 +7398,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6931,7 +7414,8 @@
   "dong": "311",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6946,7 +7430,8 @@
   "dong": "314",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -6961,7 +7446,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -6975,7 +7461,8 @@
   "deposit": 1000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -6989,7 +7476,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -7003,7 +7491,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7017,7 +7506,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7031,7 +7521,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -7045,7 +7536,8 @@
   "deposit": 31500,
   "monthlyRent": 20,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -7059,7 +7551,8 @@
   "deposit": 31900,
   "monthlyRent": 15,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -7074,7 +7567,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7089,7 +7583,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7104,7 +7599,8 @@
   "dong": "404",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7119,7 +7615,8 @@
   "dong": "409",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -7133,7 +7630,8 @@
   "deposit": 1000,
   "monthlyRent": 80,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -7147,7 +7645,8 @@
   "deposit": 5000,
   "monthlyRent": 65,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.02"
+  "contractTerm": "26.07~28.02",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7162,7 +7661,8 @@
   "dong": "507",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7176,7 +7676,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7190,7 +7691,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -7205,7 +7707,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -7220,7 +7723,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7235,7 +7739,8 @@
   "dong": "311",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7249,7 +7754,8 @@
   "deposit": 35000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -7263,7 +7769,8 @@
   "deposit": 31500,
   "monthlyRent": 25,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -7278,7 +7785,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -7292,7 +7800,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7307,7 +7816,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -7322,7 +7832,8 @@
   "dong": "501",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -7337,7 +7848,8 @@
   "dong": "505",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7351,7 +7863,8 @@
   "deposit": 31500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~27.08"
+  "contractTerm": "26.08~27.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -7365,7 +7878,8 @@
   "deposit": 2000,
   "monthlyRent": 167,
   "contractType": "신규",
-  "contractTerm": "26.09~27.09"
+  "contractTerm": "26.09~27.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -7379,7 +7893,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -7393,7 +7908,8 @@
   "deposit": 43200,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -7408,7 +7924,8 @@
   "dong": "307",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -7423,7 +7940,8 @@
   "dong": "403",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7438,7 +7956,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7453,7 +7972,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -7467,7 +7987,8 @@
   "deposit": 5000,
   "monthlyRent": 145,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7481,7 +8002,8 @@
   "deposit": 43200,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.12~28.12"
+  "contractTerm": "26.12~28.12",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -7496,7 +8018,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -7510,7 +8033,8 @@
   "deposit": 32500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -7524,7 +8048,8 @@
   "deposit": 3000,
   "monthlyRent": 145,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -7538,7 +8063,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -7553,7 +8079,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7568,7 +8095,8 @@
   "dong": "406",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7583,7 +8111,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7598,7 +8127,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -7613,7 +8143,8 @@
   "dong": "506",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -7627,7 +8158,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -7641,7 +8173,8 @@
   "deposit": 20160,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7656,7 +8189,8 @@
   "dong": "509",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -7671,7 +8205,8 @@
   "dong": "505",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -7686,7 +8221,8 @@
   "dong": "502",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -7700,7 +8236,8 @@
   "deposit": 30000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -7715,7 +8252,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7730,7 +8268,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7745,7 +8284,8 @@
   "dong": "302",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7759,7 +8299,8 @@
   "deposit": 27620,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -7773,7 +8314,8 @@
   "deposit": 2000,
   "monthlyRent": 74,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7787,7 +8329,8 @@
   "deposit": 37000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7802,7 +8345,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -7816,7 +8360,8 @@
   "deposit": 43000,
   "monthlyRent": 40,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -7831,7 +8376,8 @@
   "dong": "312",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -7845,7 +8391,8 @@
   "deposit": 20000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -7859,7 +8406,8 @@
   "deposit": 20000,
   "monthlyRent": 30,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7873,7 +8421,8 @@
   "deposit": 20450,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7887,7 +8436,8 @@
   "deposit": 20450,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7901,7 +8451,8 @@
   "deposit": 24250,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7916,7 +8467,8 @@
   "dong": "409",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -7931,7 +8483,8 @@
   "dong": "309",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7946,7 +8499,8 @@
   "dong": "310",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -7960,7 +8514,8 @@
   "deposit": 24000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -7975,7 +8530,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -7989,7 +8545,8 @@
   "deposit": 1000,
   "monthlyRent": 67,
   "contractType": "신규",
-  "contractTerm": "26.09~27.09"
+  "contractTerm": "26.09~27.09",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -8003,7 +8560,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -8018,7 +8576,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -8033,7 +8592,8 @@
   "dong": "509",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -8048,7 +8608,8 @@
   "dong": "305",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -8063,7 +8624,8 @@
   "dong": "305",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -8077,7 +8639,8 @@
   "deposit": 3000,
   "monthlyRent": 170,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -8091,7 +8654,8 @@
   "deposit": 52500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -8105,7 +8669,8 @@
   "deposit": 29000,
   "monthlyRent": 6,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8119,7 +8684,8 @@
   "deposit": 2000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.08~27.08"
+  "contractTerm": "26.08~27.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -8134,7 +8700,8 @@
   "dong": "312",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -8148,7 +8715,8 @@
   "deposit": 1000,
   "monthlyRent": 90,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8162,7 +8730,8 @@
   "deposit": 54000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -8176,7 +8745,8 @@
   "deposit": 52500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -8191,7 +8761,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -8206,7 +8777,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -8220,7 +8792,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -8234,7 +8807,8 @@
   "deposit": 10000,
   "monthlyRent": 55,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -8248,7 +8822,8 @@
   "deposit": 19500,
   "monthlyRent": 4,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -8262,7 +8837,8 @@
   "deposit": 10000,
   "monthlyRent": 175,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -8276,7 +8852,8 @@
   "deposit": 5000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -8290,7 +8867,8 @@
   "deposit": 5000,
   "monthlyRent": 140,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -8305,7 +8883,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -8319,7 +8898,8 @@
   "deposit": 52500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -8333,7 +8913,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8347,7 +8928,8 @@
   "deposit": 2000,
   "monthlyRent": 98,
   "contractType": "갱신",
-  "contractTerm": "26.07~27.07"
+  "contractTerm": "26.07~27.07",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8361,7 +8943,8 @@
   "deposit": 2000,
   "monthlyRent": 98,
   "contractType": "갱신",
-  "contractTerm": "26.07~27.07"
+  "contractTerm": "26.07~27.07",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8375,7 +8958,8 @@
   "deposit": 3000,
   "monthlyRent": 190,
   "contractType": "신규",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -8390,7 +8974,8 @@
   "dong": "309",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8404,7 +8989,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -8418,7 +9004,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8432,7 +9019,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8446,7 +9034,8 @@
   "deposit": 23000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -8460,7 +9049,8 @@
   "deposit": 26000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -8474,7 +9064,8 @@
   "deposit": 100,
   "monthlyRent": 50,
   "contractType": "신규",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -8489,7 +9080,8 @@
   "dong": "309",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8503,7 +9095,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -8518,7 +9111,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -8532,7 +9126,8 @@
   "deposit": 19000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -8546,7 +9141,8 @@
   "deposit": 19000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -8561,7 +9157,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -8575,7 +9172,8 @@
   "deposit": 2000,
   "monthlyRent": 72,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -8590,7 +9188,8 @@
   "dong": "404",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -8604,7 +9203,8 @@
   "deposit": 1000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -8619,7 +9219,8 @@
   "dong": "510",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -8633,7 +9234,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -8648,7 +9250,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -8663,7 +9266,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -8678,7 +9282,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -8693,7 +9298,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -8707,7 +9313,8 @@
   "deposit": 29000,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -8721,7 +9328,8 @@
   "deposit": 27300,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8735,7 +9343,8 @@
   "deposit": 8000,
   "monthlyRent": 120,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -8750,7 +9359,8 @@
   "dong": "307",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8764,7 +9374,8 @@
   "deposit": 34000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -8778,7 +9389,8 @@
   "deposit": 5000,
   "monthlyRent": 155,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8792,7 +9404,8 @@
   "deposit": 53500,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -8807,7 +9420,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -8822,7 +9436,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -8837,7 +9452,8 @@
   "dong": "511",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8851,7 +9467,8 @@
   "deposit": 2000,
   "monthlyRent": 136,
   "contractType": "신규",
-  "contractTerm": "26.09~27.09"
+  "contractTerm": "26.09~27.09",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -8865,7 +9482,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.07~27.07"
+  "contractTerm": "26.07~27.07",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -8879,7 +9497,8 @@
   "deposit": 2000,
   "monthlyRent": 85,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -8893,7 +9512,8 @@
   "deposit": 40000,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -8907,7 +9527,8 @@
   "deposit": 15000,
   "monthlyRent": 180,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "monthly",
@@ -8921,7 +9542,8 @@
   "deposit": 2000,
   "monthlyRent": 155,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람한양"
  },
  {
   "type": "monthly",
@@ -8935,7 +9557,8 @@
   "deposit": 2000,
   "monthlyRent": 155,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -8949,7 +9572,8 @@
   "deposit": 28350,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8963,7 +9587,8 @@
   "deposit": 3000,
   "monthlyRent": 105,
   "contractType": "갱신",
-  "contractTerm": "26.10~28.10"
+  "contractTerm": "26.10~28.10",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -8977,7 +9602,8 @@
   "deposit": 3000,
   "monthlyRent": 105,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -8991,7 +9617,8 @@
   "deposit": 27000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람세경"
  },
  {
   "type": "monthly",
@@ -9005,7 +9632,8 @@
   "deposit": 18000,
   "monthlyRent": 20,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -9019,7 +9647,8 @@
   "deposit": 33500,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.11~28.11"
+  "contractTerm": "26.11~28.11",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9033,7 +9662,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9047,7 +9677,8 @@
   "deposit": 20000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9061,7 +9692,8 @@
   "deposit": 42000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "공작부영"
  },
  {
   "type": "monthly",
@@ -9075,7 +9707,8 @@
   "deposit": 1000,
   "monthlyRent": 63,
   "contractType": "갱신",
-  "contractTerm": "26.10~27.10"
+  "contractTerm": "26.10~27.10",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -9090,7 +9723,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -9104,7 +9738,8 @@
   "deposit": 2000,
   "monthlyRent": 150,
   "contractType": "갱신",
-  "contractTerm": "26.07~27.07"
+  "contractTerm": "26.07~27.07",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "monthly",
@@ -9118,7 +9753,8 @@
   "deposit": 2000,
   "monthlyRent": 120,
   "contractType": "신규",
-  "contractTerm": "26.08~27.08"
+  "contractTerm": "26.08~27.08",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -9133,7 +9769,8 @@
   "dong": "309",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9147,7 +9784,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9161,7 +9799,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9175,7 +9814,8 @@
   "deposit": 21000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9189,7 +9829,8 @@
   "deposit": 47000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -9204,7 +9845,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -9219,7 +9861,8 @@
   "dong": "408",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -9234,7 +9877,8 @@
   "dong": "302",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9248,7 +9892,8 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9262,7 +9907,8 @@
   "deposit": 27825,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.09~28.09"
+  "contractTerm": "26.09~28.09",
+  "complex": "한가람세경"
  },
  {
   "type": "jeonse",
@@ -9276,7 +9922,8 @@
   "deposit": 51240,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.08~27.08"
+  "contractTerm": "26.08~27.08",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "trade",
@@ -9291,7 +9938,8 @@
   "dong": "301",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -9306,7 +9954,8 @@
   "dong": "402",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "monthly",
@@ -9320,7 +9969,8 @@
   "deposit": 5000,
   "monthlyRent": 120,
   "contractType": "신규",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -9335,7 +9985,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "trade",
@@ -9350,7 +10001,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -9365,7 +10017,8 @@
   "dong": "304",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -9380,7 +10033,8 @@
   "dong": "303",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9394,7 +10048,8 @@
   "deposit": 30000,
   "monthlyRent": 0,
   "contractType": "갱신",
-  "contractTerm": "26.07~28.07"
+  "contractTerm": "26.07~28.07",
+  "complex": "공작부영"
  },
  {
   "type": "trade",
@@ -9409,7 +10064,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "jeonse",
@@ -9423,7 +10079,8 @@
   "deposit": 45000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  },
  {
   "type": "jeonse",
@@ -9437,7 +10094,8 @@
   "deposit": 43000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "힐스테이트 평촌역 더퍼스트"
  },
  {
   "type": "jeonse",
@@ -9451,7 +10109,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "",
-  "contractTerm": ""
+  "contractTerm": "",
+  "complex": "한가람한양"
  },
  {
   "type": "jeonse",
@@ -9465,7 +10124,8 @@
   "deposit": 19950,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "한가람한양"
  },
  {
   "type": "trade",
@@ -9480,7 +10140,8 @@
   "dong": "401",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람신라"
  },
  {
   "type": "trade",
@@ -9495,7 +10156,8 @@
   "dong": "509",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "한가람세경"
  },
  {
   "type": "trade",
@@ -9510,7 +10172,8 @@
   "dong": "",
   "dealingGbn": "중개거래",
   "canceled": false,
-  "cancelDate": ""
+  "cancelDate": "",
+  "complex": "평촌아크로타워"
  },
  {
   "type": "jeonse",
@@ -9524,6 +10187,7 @@
   "deposit": 22000,
   "monthlyRent": 0,
   "contractType": "신규",
-  "contractTerm": "26.08~28.08"
+  "contractTerm": "26.08~28.08",
+  "complex": "공작부영"
  }
 ]
