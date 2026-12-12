@@ -73,6 +73,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 // 디자인 시안 색상
 val Brand = Color(0xFF2563EB)
@@ -91,6 +93,7 @@ class MainActivity : ComponentActivity() {
         HotPostWorker.schedule(this)
         runCatching { DealPollWorker.schedule(this, replace = false) }
         runCatching { AuctionWorker.schedule(this) }
+        runCatching { ReportWorker.schedule(this) }
         handleIntent(intent)
         setContent { AppTheme { App() } }
     }
@@ -112,6 +115,11 @@ class MainActivity : ComponentActivity() {
             intent.removeExtra(EXTRA_AUCTION)
             pendingAuction.value = id
         }
+        // 새 보고서 알림 → 그 보고서의 올리기 화면
+        intent?.getStringExtra(EXTRA_REPORT)?.let { id ->
+            intent.removeExtra(EXTRA_REPORT)
+            pendingReport.value = id
+        }
         val json = intent?.getStringExtra(EXTRA_POST) ?: return
         intent.removeExtra(EXTRA_POST)
         runCatching { PostStore.fromJson(org.json.JSONObject(json)) }.getOrNull()?.let { pendingPost.value = it }
@@ -121,6 +129,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_POST = "post"
         const val EXTRA_DEAL = "deal"
         const val EXTRA_AUCTION = "auction"
+        const val EXTRA_REPORT = "report"
+        val pendingReport = mutableStateOf<String?>(null)
         /** 경매 알림을 눌러 열어야 할 물건 */
         val pendingAuction = mutableStateOf<String?>(null)
         /** 실거래 알림을 눌러 열어야 할 단지 */
@@ -242,6 +252,13 @@ fun App() {
         }
     }
     LaunchedEffect(tab) { if (tab == Tab.MY && !myLoading) refreshMy() }
+    val reportFromNotification = MainActivity.pendingReport.value
+    LaunchedEffect(reportFromNotification) {
+        val id = reportFromNotification ?: return@LaunchedEffect
+        MainActivity.pendingReport.value = null
+        val list = runCatching { withContext(Dispatchers.IO) { Reports.fetch(ctx) } }.getOrElse { Reports.cached(ctx) }
+        list.firstOrNull { it.id == id }?.let { reportOpen = it }
+    }
     val auctionFromNotification = MainActivity.pendingAuction.value
     LaunchedEffect(auctionFromNotification) {
         if (auctionFromNotification != null) {

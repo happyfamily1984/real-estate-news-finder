@@ -137,4 +137,13 @@ class StatsTest {
         assertEquals("https://raw.githubusercontent.com/o/r/HEAD/reports/reports.json", Reports.urlOf("https://raw.githubusercontent.com/o/r/data/posts.json"))
         assertEquals("https://x.test/a/reports.json", Reports.urlOf("https://x.test/a/posts.json"))
     }
+
+    @Test
+    fun reportAlert() {
+        fun r(id: String) = Report(id, "t$id", "2026-12-13", "", "", "", "", "", emptyList(), emptyList(), emptyList())
+        val list = listOf(r("a"), r("b"), r("c"))
+        assertTrue(ReportWorker.fresh(list, null).isEmpty()) // 처음 설치: 있는 것은 알리지 않음
+        assertEquals(listOf("c"), ReportWorker.fresh(list, setOf("a", "b")).map { it.id })
+        assertTrue(ReportWorker.fresh(list, setOf("a", "b", "c")).isEmpty())
+    }
 }

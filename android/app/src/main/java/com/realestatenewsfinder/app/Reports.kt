@@ -181,3 +181,51 @@ fun ReportShareScreen(
         dataDate = runCatching { LocalDate.parse(r.date) }.getOrNull(),
     )
 }
+
+
+/** 30분마다 보고서함을 확인해 새 보고서가 올라오면 알림 (자동 작성된 블로그 초안이 준비됐을 때 바로 알 수 있게) */
+class ReportWorker(ctx: Context, params: androidx.work.WorkerParameters) : androidx.work.CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result {
+        val list = try { Reports.fetch(applicationContext) } catch (e: Exception) { return Result.retry() }
+        check(applicationContext, list)
+        return Result.success()
+    }
+
+    companion object {
+        private const val WORK_NAME = "report-check"
+        const val CHANNEL_ID = "report"
+
+        fun schedule(ctx: Context) {
+            val req = androidx.work.PeriodicWorkRequestBuilder<ReportWorker>(30, java.util.concurrent.TimeUnit.MINUTES)
+                .setConstraints(androidx.work.Constraints.Builder().setRequiredNetworkType(androidx.work.NetworkType.CONNECTED).build())
+                .build()
+            androidx.work.WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(WORK_NAME, androidx.work.ExistingPeriodicWorkPolicy.KEEP, req)
+        }
+
+        /** 처음 보는 보고서 id만 골라 냄. seen이 null(처음 설치)이면 지금 있는 것은 모두 본 것으로 침 */
+        fun fresh(list: List<Report>, seen: Set<String>?): List<Report> = if (seen == null) emptyList() else list.filter { it.id !in seen }
+
+        fun check(ctx: Context, list: List<Report>) {
+            val prefs = Prefs(ctx)
+            val news = fresh(list, prefs.reportSeen)
+            prefs.reportSeen = list.map { it.id }.toSet()
+            if (news.isEmpty() || !HotPostWorker.canNotify(ctx)) return
+            val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+            nm.createNotificationChannel(android.app.NotificationChannel(CHANNEL_ID, "새 보고서 알림", android.app.NotificationManager.IMPORTANCE_HIGH))
+            news.take(3).forEach { r ->
+                val open = android.app.PendingIntent.getActivity(
+                    ctx, r.id.hashCode(),
+                    android.content.Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_REPORT, r.id)
+                        .setData(android.net.Uri.parse("renf://report/${r.id}")).addFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP or android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                    android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+                val n = androidx.core.app.NotificationCompat.Builder(ctx, CHANNEL_ID)
+                    .setSmallIcon(R.drawable.ic_notify).setColor(0xFF2563EB.toInt())
+                    .setContentTitle("📝 새 보고서: ${r.title}").setContentText(r.summary.ifBlank { "보고서함에서 확인하고 올려 주세요." })
+                    .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(r.summary + "\n누르면 바로 올리기 화면이 열려요."))
+                    .setContentIntent(open).setAutoCancel(true).build()
+                try { androidx.core.app.NotificationManagerCompat.from(ctx).notify(r.id.hashCode(), n) } catch (_: SecurityException) {}
+            }
+        }
+    }
+}
