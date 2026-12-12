@@ -94,6 +94,8 @@ object BlogAuto {
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
         var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
         var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
+        /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
+        var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
     )
     @Volatile var pending: Job? = null
     fun start(title: String, body: String) { pending = Job(title.trim(), body); ThreadsAuto.log = ""; ThreadsAuto.note("블로그 자동 입력 시작") }
@@ -224,11 +226,22 @@ class ThreadsAutoService : AccessibilityService() {
             ThreadsAuto.note("  입력칸 ${edits.size}개: " + edits.take(6).joinToString(" | ") { "힌트[${hintOf(it).take(10)}] 글[${it.text?.toString().orEmpty().take(10)}]${if (it.isShowingHintText) "h" else ""} ${it.className?.toString()?.substringAfterLast('.')}" })
             ThreadsAuto.note("  보이는 글자: " + nodes.map { label(it) }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(12) })
         }
-        fun isTitle(n: AccessibilityNodeInfo) = BlogAuto.isTitleField(hintOf(n), n.text?.toString().orEmpty(), n.isShowingHintText) || n.text?.toString() == job.title
+        // 제목 칸 알아보기: 안내 글자, 넣은 제목과 같은 글자, 처음에 기억해 둔 위치·id, 그리고 화면의 맨 위 입력칸(사진보다 위)
+        val topEdit = edits.minByOrNull { bounds(it).top }
+        fun isTitle(n: AccessibilityNodeInfo): Boolean {
+            if (BlogAuto.isTitleField(hintOf(n), n.text?.toString().orEmpty(), n.isShowingHintText) || n.text?.toString() == job.title) return true
+            val b = bounds(n)
+            if (job.titleRect?.let { Math.abs(it.top - b.top) < 12 && Math.abs(it.left - b.left) < 12 } == true) return true
+            if (job.titleId != null && n.viewIdResourceName == job.titleId) return true
+            // 제목 칸을 찾았던 적이 없으면, 맨 위 입력칸은 제목 칸으로 보고 본문을 넣지 않음
+            return job.titleRect == null && job.titleId == null && topEdit != null && edits.size > 1 && Math.abs(bounds(topEdit).top - b.top) < 12
+        }
+        fun remember(n: AccessibilityNodeInfo) { job.titleRect = bounds(n); job.titleId = n.viewIdResourceName }
         if (!job.titleDone) {
             if (job.title.isBlank()) { job.titleDone = true; return }
             val t = edits.firstOrNull { isTitle(it) }
             if (t != null) {
+                remember(t)
                 // 글자 넣기가 안 먹는 편집기면 제목을 잠깐 복사해 붙여넣고, 다시 본문을 복사해 둠
                 val ok = setText(t, job.title) || pasteTitle(t, job)
                 ThreadsAuto.note("제목 넣기 → ${if (ok) "됨" else "실패"}")
@@ -241,6 +254,7 @@ class ThreadsAutoService : AccessibilityService() {
             } else {
                 // 눌렀는데도 입력칸으로 안 잡히면 커서가 놓인 자리(제목 칸)에 붙여넣기
                 val f = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+                f?.let { remember(it) }
                 val ok = f != null && (setText(f, job.title) || pasteTitle(f, job))
                 ThreadsAuto.note("커서 자리에 제목 넣기(${f?.className?.toString()?.substringAfterLast('.') ?: "커서 없음"}) → ${if (ok) "됨" else "실패"}")
                 if (ok) job.titleDone = true

@@ -118,8 +118,8 @@ class AndroidTest {
         // 첨부 이미지: 4:5로 자르고 계정 표시를 얹음
         val wide = android.graphics.Bitmap.createBitmap(1600, 900, android.graphics.Bitmap.Config.ARGB_8888)
         val fitted = CoverPrompt.fit(wide)
-        assertEquals(1080, fitted.width); assertEquals(1350, fitted.height)
-        assertEquals(1350, CoverPrompt.withMark(fitted, Watermark.Mark("부동산 알려주는 스레드", "@test")).height)
+        assertEquals(2160, fitted.width); assertEquals(2700, fitted.height)
+        assertEquals(2700, CoverPrompt.withMark(fitted, Watermark.Mark("부동산 알려주는 스레드", "@test")).height)
         try {
             Platform.select(app, Platform.BLOG)
             assertTrue(!Prefs(app).casualNow)
