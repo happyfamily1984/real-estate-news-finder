@@ -250,6 +250,10 @@ class SummarizerTest {
         // 숫자 속 소수점에서 자르지 않음 ("6.3억"이 "3억"이 되면 안 됨)
         val hy = CoverPrompt.figures("지금 호가 (중간값)\n· 41㎡ 6.3억 (실거래보다 11% 높음), 85㎡는 거래 적음")
         assertTrue(hy.first().startsWith("41㎡ 6.3억"))
+        // 후킹: 연출 한 줄, 첫 숫자는 강조, 배지는 글에 있는 말만
+        val hk = CoverPrompt.build("평촌 관양동 2주 새 신고가 4건", "🔥 공작부영 60㎡ 9억8,500만 (11/18, 17층)\n· 세경 49㎡ 갱신 2억6,000만~2억9,400만", 3)
+        assertTrue(hk.contains("[후킹]") && hk.contains("강조 숫자") && hk.contains("배지") && hk.contains("\"신고가\""))
+        assertTrue(!CoverPrompt.build("한가람 전세", "· 41㎡ 전세 2억1,000만", 3).contains("배지"))
         assertTrue(CoverPrompt.figures("자료: 2026년\n#태그 3건\n그냥 문장").isEmpty())
     }
 }
