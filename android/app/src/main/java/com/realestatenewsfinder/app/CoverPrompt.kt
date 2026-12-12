@@ -90,6 +90,19 @@ object CoverPrompt {
     /** 글에 실제로 있는 말만 배지로 씀 (지어낸 말 금지) */
     private val BADGES = listOf("신고가", "최고가", "역대 최고", "3년 중 최고", "반전", "주의", "급등", "하루 만에", "0건", "1건뿐")
 
+    /** 카메라·렌즈 (사진풍일 때 실제 촬영처럼, 그림풍이면 시점 참고) */
+    val LENSES = listOf(
+        "24mm 광각 렌즈로 건물이 웅장하게 솟아 보이게", "35mm 렌즈의 자연스러운 다큐멘터리 시선", "85mm 망원으로 배경을 압축해 건물이 겹겹이 쌓여 보이게",
+        "틸트시프트 렌즈로 도시가 정교한 미니어처처럼", "드론으로 120m 상공에서 내려다본 항공 촬영", "50mm 렌즈, 조리개 f/1.8의 얕은 심도로 숫자 판에 초점",
+        "초광각 16mm로 하늘까지 크게 담은 시원한 구도", "100mm 매크로로 열쇠·서류 같은 소품 질감을 아주 가까이",
+    )
+    /** 색보정 (시네마 컬러 그레이딩) */
+    val GRADES = listOf(
+        "시네마틱 틸 앤 오렌지 색보정", "고급 잡지 화보 같은 깨끗하고 밝은 톤", "넷플릭스 다큐멘터리 같은 깊고 차분한 톤",
+        "코닥 포트라 필름 느낌의 따뜻한 톤과 은은한 그레인", "고대비 흑백에 한 가지 색만 살린 컬러 스플래시", "애플 광고 같은 미니멀하고 정갈한 톤",
+        "블레이드 러너 같은 네온 사이버 톤", "골든아워의 꿀빛 따뜻한 톤",
+    )
+
     val OPENINGS = listOf(
         "부동산 정보 계정에 올릴 표지 이미지 1장을 만들어 줘.", "SNS에 올릴 부동산 정보 표지 이미지를 1장 그려 줘.",
         "아래 조건으로 부동산 시세 글의 첫 이미지를 만들어 줘.", "스레드·블로그용 부동산 표지 이미지 1장 부탁해.",
@@ -207,48 +220,54 @@ object CoverPrompt {
         val mood = pick(MOODS); val light = pick(LIGHTS); val view = pick(VIEWS); val font = pick(FONTS); val extra = pick(EXTRAS)
         val scene = pick(scenes(all))
         val hook = pick(HOOKS)
+        val lens = pick(LENSES); val grade = pick(GRADES)
         val badge = BADGES.filter { it in all }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
         val head = headline(title)
         val nums = figures(text)
+        val date = asOf?.let { "${it.year}.${"%02d".format(it.monthValue)}.${"%02d".format(it.dayOfMonth)} 기준" }
         return buildString {
             appendLine(opening)
+            appendLine("너는 부동산 전문 매체와 대형 광고 대행사에서 일하는 수석 아트 디렉터야. 보는 순간 '우와' 소리가 나올 만큼 완성도 높은, 실제 광고 캠페인 수준의 한 장을 만들어 줘.")
             appendLine()
-            appendLine("[크기] 세로 4:5 (1080×1350)")
-            appendLine("[그림 꼴] $style, $mood 분위기")
-            appendLine("[색] $palette 중심")
-            appendLine("[장면] $scene. $view 시점, $light. 배경은 ${place(all)}")
-            appendLine("[구도] $layout")
-            appendLine("[글씨체] 제목은 $font")
+            appendLine("[크기와 화질] 세로 4:5 비율, 가능한 가장 높은 해상도(4K급)로. 가장자리까지 선명하고, 노이즈·뭉개짐·이상한 손가락이나 왜곡된 건물이 없게.")
+            appendLine("[그림 꼴] $style, $mood 분위기. 대충 그린 일러스트가 아니라 최상급 상업 작업물의 디테일과 질감으로.")
+            appendLine("[장면] $scene. 배경은 ${place(all)}. 재질(유리, 콘크리트, 나무, 금속)의 질감과 반사가 실제처럼 살아 있게.")
+            appendLine("[카메라] $lens, $view 시점.")
+            appendLine("[빛] $light. 빛의 방향과 그림자가 자연스럽고, 주인공(제목·숫자) 쪽으로 시선이 모이게.")
+            appendLine("[색] $palette 중심, $grade.")
+            appendLine("[구도] $layout. 여백과 정렬을 그리드에 맞춰 정돈하고, 시선이 제목 → 강조 숫자 → 기준일 순으로 흐르게.")
+            appendLine("[후킹] $hook. 피드를 넘기다 손가락이 멈추는 첫 이미지로, 점잖은 보고서 표지가 아니라 눈에 확 띄게.")
             appendLine("[곁들일 것] $extra")
-            appendLine("[후킹] $hook. 피드를 넘기다 멈추게 만드는 첫 이미지로, 점잖은 보고서 표지가 아니라 눈에 확 띄게.")
             appendLine()
-            appendLine("[이미지 안 글자] 아래 줄만, 띄어쓰기와 숫자까지 정확히 그대로 넣어 줘.")
+            appendLine("[이미지 안 글자] 아래 줄만, 한글 맞춤법·띄어쓰기·숫자·쉼표까지 한 글자도 틀리지 않게 그대로 넣어 줘.")
             appendLine("- 큰 제목 (가장 크게, 이미지의 주인공): \"$head\"")
             nums.firstOrNull()?.let { appendLine("- 강조 숫자 (제목 다음으로 크게, 빨강·노랑 같은 강한 색이나 박스로 튀게): \"$it\"") }
             nums.drop(1).forEach { appendLine("- 작은 글씨: \"$it\"") }
-            if (badge != null) appendLine("- 배지 (도장·스티커처럼 기울여 붙이기): \"$badge\"")
-            if (asOf != null) appendLine("- 기준일 (작게, 한쪽 구석에 꼭): \"${asOf.year}.${"%02d".format(asOf.monthValue)}.${"%02d".format(asOf.dayOfMonth)} 기준\"")
+            if (badge != null) appendLine("- 배지 (도장·스티커처럼 살짝 기울여 붙이기): \"$badge\"")
+            if (date != null) appendLine("- 기준일 (작게, 한쪽 구석에 꼭): \"$date\"")
+            appendLine("[글씨체] 제목은 $font. 글자는 또렷한 벡터 품질로, 획이 번지거나 깨지지 않게. 글자 뒤에 대비가 충분해 작은 화면에서도 바로 읽히게.")
             appendLine("그 밖의 글자, 영어, 지어낸 숫자, 로고, 워터마크는 넣지 마. 지역 이름(시·구·동)도 글자로 넣지 마.")
             appendLine()
             appendLine("[지킬 것]")
             appendLine("- 오른쪽 아래 모서리(가로 40%, 세로 10%)는 비워 둬. 계정 표시가 들어가.")
             appendLine("- 휴대폰 화면에서 작게 봐도 제목이 바로 읽히게 크게.")
-            if (asOf != null) appendLine("- 기준일은 작아도 빠뜨리지 마. 시세 정보는 언제 기준인지가 가장 중요해.")
+            if (date != null) appendLine("- 기준일은 작아도 빠뜨리지 마. 시세 정보는 언제 기준인지가 가장 중요해.")
             if (nums.any { "→" in it }) appendLine("- '→' 앞뒤 숫자는 둘 다 넣어 비교가 보이게 해 줘.")
-            appendLine("- 자극적이어도 사실만: 위에 적은 글자 말고 '폭등', '무조건' 같은 말이나 지어낸 숫자는 넣지 마. 실존 회사 로고도 쓰지 마.")
+            appendLine("- 자극적이어도 사실만: 위에 적은 글자 말고 '폭등', '무조건' 같은 말이나 지어낸 숫자는 넣지 마. 실존 회사 로고, 실제 사람 얼굴도 쓰지 마.")
         }.trim()
     }
 
     fun seed(key: String, account: Int, day: LocalDate, shift: Int) = key.hashCode() + day.toEpochDay().toInt() * 31 + account * 17 + shift * 101
 
-    const val W = 1080
-    const val H = 1350
+    // 고화질 AI 이미지를 살리려고 첨부 이미지는 2160×2700(4:5)까지 유지
+    const val W = 2160
+    const val H = 2700
 
     /** 첨부한 이미지를 4:5로 가운데 맞춰 자르고 1080×1350으로 줄임 (휴대폰 사진 방향 반영) */
     fun load(ctx: Context, uri: Uri): Bitmap? = runCatching {
         val src = if (Build.VERSION.SDK_INT >= 28) ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.contentResolver, uri)) { d, info, _ ->
             val big = maxOf(info.size.width, info.size.height)
-            if (big > 2600) d.setTargetSampleSize(big / 2000)
+            if (big > 4400) d.setTargetSampleSize(big / 2800)
             d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         } else ctx.contentResolver.openInputStream(uri)!!.use { BitmapFactory.decodeStream(it) }
         fit(src)
