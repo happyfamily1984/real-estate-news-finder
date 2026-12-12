@@ -80,6 +80,16 @@ object CoverPrompt {
         "작은 그래프 아이콘 몇 개", "점선 화살표", "종이 질감", "가벼운 그림자", "작은 나무와 공원", "하늘에 뜬 구름 몇 점",
         "도시 지도 무늬 배경", "반짝이는 작은 점들", "격자무늬 배경", "아무 장식 없이 여백 넉넉하게",
     )
+    /** 후킹: 스크롤을 멈추게 하는 강한 연출 (하나를 골라 그림 전체에 입힘) */
+    val HOOKS = listOf(
+        "유튜브 썸네일처럼 강렬한 대비와 큰 글씨", "속보 뉴스 화면처럼 빨간 띠와 긴박한 느낌", "숫자가 화면 밖으로 튀어나올 듯한 입체 강조",
+        "스포트라이트 하나가 핵심 숫자만 비추는 어두운 무대", "경고 테이프처럼 노랑·검정 사선 띠를 두른 구성", "폭발하듯 퍼지는 방사형 빛줄기 배경",
+        "로켓처럼 위로 치솟는 굵은 화살표가 화면을 가로지름", "형광펜으로 핵심 숫자에 굵게 줄을 그은 듯한 강조", "잡지 표지 특종처럼 큰 제목이 화면을 꽉 채움",
+        "온도계가 끝까지 올라간 듯한 뜨거운 빨강 그라데이션", "타임스퀘어 전광판처럼 빛나는 숫자", "번개 같은 사선 구도로 시선이 숫자에 꽂힘",
+    )
+    /** 글에 실제로 있는 말만 배지로 씀 (지어낸 말 금지) */
+    private val BADGES = listOf("신고가", "최고가", "역대 최고", "3년 중 최고", "반전", "주의", "급등", "하루 만에", "0건", "1건뿐")
+
     val OPENINGS = listOf(
         "부동산 정보 계정에 올릴 표지 이미지 1장을 만들어 줘.", "SNS에 올릴 부동산 정보 표지 이미지를 1장 그려 줘.",
         "아래 조건으로 부동산 시세 글의 첫 이미지를 만들어 줘.", "스레드·블로그용 부동산 표지 이미지 1장 부탁해.",
@@ -196,6 +206,8 @@ object CoverPrompt {
         val style = pick(STYLES); val palette = pick(PALETTES); val layout = pick(LAYOUTS)
         val mood = pick(MOODS); val light = pick(LIGHTS); val view = pick(VIEWS); val font = pick(FONTS); val extra = pick(EXTRAS)
         val scene = pick(scenes(all))
+        val hook = pick(HOOKS)
+        val badge = BADGES.filter { it in all }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
         val head = headline(title)
         val nums = figures(text)
         return buildString {
@@ -208,10 +220,13 @@ object CoverPrompt {
             appendLine("[구도] $layout")
             appendLine("[글씨체] 제목은 $font")
             appendLine("[곁들일 것] $extra")
+            appendLine("[후킹] $hook. 피드를 넘기다 멈추게 만드는 첫 이미지로, 점잖은 보고서 표지가 아니라 눈에 확 띄게.")
             appendLine()
             appendLine("[이미지 안 글자] 아래 줄만, 띄어쓰기와 숫자까지 정확히 그대로 넣어 줘.")
             appendLine("- 큰 제목 (가장 크게, 이미지의 주인공): \"$head\"")
-            nums.forEach { appendLine("- 작은 글씨: \"$it\"") }
+            nums.firstOrNull()?.let { appendLine("- 강조 숫자 (제목 다음으로 크게, 빨강·노랑 같은 강한 색이나 박스로 튀게): \"$it\"") }
+            nums.drop(1).forEach { appendLine("- 작은 글씨: \"$it\"") }
+            if (badge != null) appendLine("- 배지 (도장·스티커처럼 기울여 붙이기): \"$badge\"")
             if (asOf != null) appendLine("- 기준일 (작게, 한쪽 구석에 꼭): \"${asOf.year}.${"%02d".format(asOf.monthValue)}.${"%02d".format(asOf.dayOfMonth)} 기준\"")
             appendLine("그 밖의 글자, 영어, 지어낸 숫자, 로고, 워터마크는 넣지 마. 지역 이름(시·구·동)도 글자로 넣지 마.")
             appendLine()
@@ -220,7 +235,7 @@ object CoverPrompt {
             appendLine("- 휴대폰 화면에서 작게 봐도 제목이 바로 읽히게 크게.")
             if (asOf != null) appendLine("- 기준일은 작아도 빠뜨리지 마. 시세 정보는 언제 기준인지가 가장 중요해.")
             if (nums.any { "→" in it }) appendLine("- '→' 앞뒤 숫자는 둘 다 넣어 비교가 보이게 해 줘.")
-            appendLine("- 믿음이 가는 정보 표지 느낌. 공포·과장 표현, 실존 회사 로고는 쓰지 마.")
+            appendLine("- 자극적이어도 사실만: 위에 적은 글자 말고 '폭등', '무조건' 같은 말이나 지어낸 숫자는 넣지 마. 실존 회사 로고도 쓰지 마.")
         }.trim()
     }
 
