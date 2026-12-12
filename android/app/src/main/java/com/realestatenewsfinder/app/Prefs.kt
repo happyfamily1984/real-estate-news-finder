@@ -177,6 +177,10 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putStringSet("seen", v).apply()
 
     /** 이미 알림을 보낸 경매 물건 표시 (물건|최저가|매각기일). null이면 아직 한 번도 받아 보지 않음 */
+    /** 이미 본 보고서 id (새 보고서 알림용). null이면 처음 */
+    var reportSeen: Set<String>?
+        get() = sp.getStringSet("reportSeen", null)
+        set(v) = sp.edit().putStringSet("reportSeen", v).apply()
     var auctionSeen: Set<String>?
         get() = sp.getStringSet("auctionSeen", null)
         set(v) = sp.edit().putStringSet("auctionSeen", v).apply()
