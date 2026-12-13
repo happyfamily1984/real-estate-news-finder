@@ -92,6 +92,30 @@ class AndroidTest {
     }
 
     @Test
+    fun cardDesigns() {
+        // 표지 꼴 5가지 · 정리 카드 꼴 4가지가 모두 나오는 디자인 번호를 골라 그려 봄
+        File("build/screens").mkdirs()
+        val pts = listOf("1년 전: 4억1,500만", "최근 3개월: 5억6,750만", "11/18 신고가: 6억7,500만", "지정되면 다음 단계", "대출 금리 vs 전환율", "전환율: 4.7%")
+        val seen = mutableSetOf<Pair<Int, Int>>()
+        var d = 0
+        while (seen.size < CardMaker.COVERS && d < 500) {
+            val (t, c, p) = CardMaker.design(d)
+            if (seen.none { it.first == c }) {
+                seen += c to p
+                val meta = CardMaker.Meta("조사 보고서", "보고서", 1794700000000, Watermark.Mark("중개의 신", "@jungae_god"), d)
+                File("build/screens/design-cover-$c-t$t.png").outputStream().use { CardMaker.cover("평촌 재건축, 6개 구역 중 2~3곳만 올해 지정", meta).compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+            d++
+        }
+        (0 until CardMaker.POINT_STYLES).forEach { want ->
+            val n = (0 until 500).first { CardMaker.design(it).third == want }
+            val meta = CardMaker.Meta("조사 보고서", "보고서", 1794700000000, Watermark.Mark("중개의 신", "@jungae_god"), n)
+            File("build/screens/design-points-$want.png").outputStream().use { CardMaker.points("한가람한양 41㎡ (12/12 기준)", pts, meta, 1, 1).compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        assertEquals(CardMaker.COVERS, seen.size)
+    }
+
+    @Test
     fun statCardsAndScreen() {
         val stats = Stats.parse(javaClass.classLoader!!.getResource("demo-stats.json")!!.readText())
         File("build/screens").mkdirs()
