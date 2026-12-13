@@ -124,7 +124,10 @@ fun ThreadShareScreen(
             else -> { blogBody = BlogMix.withEvals(blogBase, ev, style); "평가 ${ev.size}개를 넣었어요. 올리기 전에 읽고 고쳐 주세요." }
         }
     }
-    val outText = if (blog) BlogMix.withOpinion(blogBody, opinion, style) else text
+    // 오픈톡 방 홍보: 글 끝에 붙음 (열 때마다 문구가 바뀜, '다른 홍보 문구'로 다시 뽑기)
+    var promoOn by remember { mutableStateOf(Prefs(ctx).promoOn) }
+    var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
+    val outText = (if (blog) BlogMix.withOpinion(blogBody, opinion, style) else text).let { if (promoOn) Promo.apply(platform, it, promoSeed) else it }
     var dupAsk by remember { mutableStateOf<BlogLog.Sent?>(null) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -214,7 +217,7 @@ fun ThreadShareScreen(
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${platform.label}에 들어갈 글", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
-                        if (platform == Platform.THREADS) Text("${text.length}/500", fontSize = 12.sp, color = if (text.length > 500) MaterialTheme.colorScheme.error else muted)
+                        if (platform == Platform.THREADS) Text("${outText.length}/500", fontSize = 12.sp, color = if (outText.length > 500) MaterialTheme.colorScheme.error else muted)
                         else Text("${outText.length}자", fontSize = 12.sp, color = muted)
                     }
                     Spacer(Modifier.height(8.dp))
@@ -226,6 +229,7 @@ fun ThreadShareScreen(
                         BlogExtras(opinion, { opinion = it }, style, account, evalNote,
                             onNextStyle = { shift++ }, onEvalAgain = { blogBody = blogBase; evalRun++ })
                     } else OutlinedTextField(text, onText, Modifier.fillMaxWidth(), textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 21.sp))
+                    PromoRow(platform, promoOn, { promoOn = it; Prefs(ctx).promoOn = it }, promoSeed) { promoSeed = kotlin.random.Random.nextInt() }
                     Spacer(Modifier.height(8.dp))
                     Text(hint + when (platform) {
                         Platform.BLOG -> "\n블로그용으로 제목·소제목·태그를 붙였어요. 올리면 네이버 블로그 글쓰기 화면에 사진이 들어가고, 본문은 붙여넣기 하면 돼요."
