@@ -89,6 +89,11 @@ class Prefs(ctx: Context) {
     val casualNow: Boolean get() = casualTone && platform != "blog"
 
     /** 뉴스·정부 글을 스레드로 보낼 때 본문 끝에 원문 링크를 넣을지 */
+    /** 스레드·블로그 글 끝에 오픈톡 방 홍보 문구 붙이기 */
+    var promoOn: Boolean
+        get() = sp.getBoolean("promoOn", true)
+        set(v) = sp.edit().putBoolean("promoOn", v).apply()
+
     var includeLink: Boolean
         get() = sp.getBoolean("includeLink", true)
         set(v) = sp.edit().putBoolean("includeLink", v).apply()
