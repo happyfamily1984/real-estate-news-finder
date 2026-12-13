@@ -57,7 +57,7 @@ class MyTest {
         assertEquals("D-10", a.dday(LocalDate.of(2026, 11, 21)))
         assertEquals("오늘", a.dday(LocalDate.of(2026, 12, 1)))
         assertEquals("auction-B000254-20250130101547-1-383000000", a.post!!.id)
-        assertEquals("경매 글", a.post!!.textFor(Platform.OPENTALK)) // 오픈톡 글이 비면 스레드 글
+        assertTrue(a.post!!.textFor(Platform.OPENTALK).startsWith("안녕하세요, 중개의 신입니다.")) // 오픈톡 글이 비면 경어체로 만든 글
         assertEquals("매각기일", a.schedule[0].kind)
         assertTrue(d.auctions[1].gone); assertNull(d.auctions[1].area)
         assertTrue(d.time > 0)

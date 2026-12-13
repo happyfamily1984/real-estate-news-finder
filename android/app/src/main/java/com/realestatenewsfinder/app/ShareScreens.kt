@@ -81,6 +81,8 @@ fun ThreadShareScreen(
     coverFirst: Boolean = false,
     /** 자료 기준일 (보고서 날짜 등). 없으면 글에 적힌 날짜, 그것도 없으면 오늘 */
     dataDate: LocalDate? = null,
+    /** 있으면 이미지 아래 '카드 디자인 바꾸기' 버튼 (직접 그린 카드뉴스) */
+    onRedesign: (() -> Unit)? = null,
     controls: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val ctx = LocalContext.current
@@ -199,6 +201,9 @@ fun ThreadShareScreen(
                     }
                     val note = status ?: if (files == null) "이미지 만드는 중…" else if (pieces.isEmpty()) "이미지로 만들 자료가 없어요. 글만 복사해서 쓸 수 있어요." else null
                     if (note != null) Text(note, Modifier.padding(16.dp), color = muted, fontSize = 14.sp)
+                    if (onRedesign != null && pieces.isNotEmpty()) {
+                        OutlinedButton(onClick = onRedesign, modifier = Modifier.padding(horizontal = 16.dp)) { Text("🎨 카드 디자인 바꾸기") }
+                    }
                     if (render != null) {
                         Spacer(Modifier.height(14.dp))
                         CoverBox(coverPrompt, cover, onAttach = { cover = it }, onClear = { cover = null }, onNext = { coverSeed = kotlin.random.Random.nextInt() }, replaces = coverFirst)

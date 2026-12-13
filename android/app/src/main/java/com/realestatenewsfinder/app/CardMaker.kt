@@ -35,8 +35,11 @@ object CardMaker {
     private const val GRAY = 0xFF6B7280.toInt()
     private const val PAPER = 0xFFF7F9FC.toInt()
 
-    /** mark: 직접 만든 카드에 넣는 워터마크 (기사 머리 캡처에는 넣지 않음) */
-    data class Meta(val tag: String, val sourceName: String, val time: Long, val mark: Watermark.Mark = Watermark.Mark("", ""))
+    /**
+     * mark: 직접 만든 카드에 넣는 워터마크 (기사 머리 캡처에는 넣지 않음).
+     * design: 카드 디자인 번호. 색 묶음 · 표지 꼴 · 정리 카드 꼴이 이 번호로 정해짐 (같은 번호면 같은 디자인)
+     */
+    data class Meta(val tag: String, val sourceName: String, val time: Long, val mark: Watermark.Mark = Watermark.Mark("", ""), val design: Int = 0)
 
     private fun paint(size: Float, color: Int, bold: Boolean = true) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = size; this.color = color
@@ -95,10 +98,40 @@ object CardMaker {
 
     private fun date(t: Long) = SimpleDateFormat("yyyy.M.d", Locale.KOREA).format(Date(t))
 
+    /** 색 묶음: deep·deep2 = 어두운 바탕(그라데이션), accent = 강조색(흰 글씨가 올라가도 읽힘), light = 어두운 바탕 위 강조, paper·ink = 밝은 바탕과 글씨 */
+    data class Theme(val deep: Int, val deep2: Int, val accent: Int, val light: Int, val paper: Int, val ink: Int)
+
+    val THEMES = listOf(
+        Theme(NAVY, 0xFF1E3A8A.toInt(), BLUE, SKY, PAPER, INK), // 남색
+        Theme(0xFF0B3B2E.toInt(), 0xFF14532D.toInt(), 0xFF15803D.toInt(), 0xFF86EFAC.toInt(), 0xFFF4FAF6.toInt(), 0xFF10231B.toInt()), // 숲
+        Theme(0xFF3B0A1E.toInt(), 0xFF7F1D1D.toInt(), 0xFFBE123C.toInt(), 0xFFFDA4AF.toInt(), 0xFFFFF7F8.toInt(), 0xFF2A0F17.toInt()), // 와인
+        Theme(0xFF18181B.toInt(), 0xFF3F3F46.toInt(), 0xFFEA580C.toInt(), 0xFFFDBA74.toInt(), 0xFFFAFAF9.toInt(), 0xFF1C1917.toInt()), // 숯 + 주황
+        Theme(0xFF2E1065.toInt(), 0xFF5B21B6.toInt(), 0xFF7C3AED.toInt(), 0xFFC4B5FD.toInt(), 0xFFF8F6FF.toInt(), 0xFF1E1B3A.toInt()), // 보라
+        Theme(0xFF083344.toInt(), 0xFF0E7490.toInt(), 0xFF0891B2.toInt(), 0xFF67E8F9.toInt(), 0xFFF2FBFD.toInt(), 0xFF0B2530.toInt()), // 청록
+        Theme(0xFF111111.toInt(), 0xFF2B2B2B.toInt(), 0xFFB7892F.toInt(), 0xFFF2C24B.toInt(), 0xFFFBF8F1.toInt(), 0xFF1A1A1A.toInt()), // 검정 + 금색
+        Theme(0xFF3A2618.toInt(), 0xFF6B4226.toInt(), 0xFFA16207.toInt(), 0xFFFCD34D.toInt(), 0xFFFBF7F0.toInt(), 0xFF2B1D12.toInt()), // 흙색
+        Theme(0xFF0F172A.toInt(), 0xFF334155.toInt(), 0xFFDC2626.toInt(), 0xFFFCA5A5.toInt(), 0xFFF8FAFC.toInt(), 0xFF0F172A.toInt()), // 회청 + 빨강
+        Theme(0xFF1E1B4B.toInt(), 0xFF312E81.toInt(), 0xFF059669.toInt(), 0xFF6EE7B7.toInt(), 0xFFF5F7FF.toInt(), 0xFF1E1B4B.toInt()), // 남보라 + 민트
+    )
+    const val COVERS = 5
+    const val POINT_STYLES = 4
+
+    /** 디자인 번호 → (색 묶음, 표지 꼴, 정리 카드 꼴). 번호가 하나만 달라도 세 가지가 따로 섞이게 */
+    fun design(d: Int): Triple<Int, Int, Int> {
+        val r = java.util.Random(d.toLong() * 7919L + 13L)
+        return Triple(r.nextInt(THEMES.size), r.nextInt(COVERS), r.nextInt(POINT_STYLES))
+    }
+
+    /** "항목: 내용"이면 (항목, 내용), 아니면 (null, 줄 전체) */
+    fun splitPoint(line: String): Pair<String?, String> {
+        val i = line.indexOf(':').takeIf { it in 1..12 } ?: line.indexOf('：').takeIf { it in 1..12 } ?: return null to line.trim()
+        return line.substring(0, i).trim() to line.substring(i + 1).trim()
+    }
+
     /** "항목: 내용" 형식이면 항목만 강조색으로 */
-    private fun pointText(line: String): CharSequence {
+    private fun pointText(line: String, color: Int = BLUE): CharSequence {
         val i = line.indexOf(':').takeIf { it in 1..10 } ?: line.indexOf('：').takeIf { it in 1..10 } ?: return line
-        return SpannableString(line).apply { setSpan(ForegroundColorSpan(BLUE), 0, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        return SpannableString(line).apply { setSpan(ForegroundColorSpan(color), 0, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
     }
 
     private fun footer(c: Canvas, meta: Meta, color: Int, y: Float) {
@@ -106,74 +139,222 @@ object CardMaker {
         Watermark.corner(c, meta.mark, W, H)
     }
 
+    private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
+    private fun alpha(color: Int, a: Int) = (color and 0x00FFFFFF) or (a shl 24)
+
+    private fun pill(c: Canvas, text: String, x: Float, y: Float, bg: Int, fg: Int, size: Float = 40f): RectF {
+        val tp = paint(size, fg)
+        val r = RectF(x, y, x + tp.measureText(text) + size * 1.6f, y + size * 1.95f)
+        c.drawRoundRect(r, r.height() / 2, r.height() / 2, fill(bg))
+        c.drawText(text, r.left + size * 0.8f, r.top + size * 1.32f, tp)
+        return r
+    }
+
     fun cover(headline: String, meta: Meta): Bitmap {
+        val (ti, ci, _) = design(meta.design)
+        val t = THEMES[ti]
         val bmp = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        c.drawRect(0f, 0f, W.toFloat(), H.toFloat(), Paint().apply {
-            shader = LinearGradient(0f, 0f, W.toFloat(), H.toFloat(), NAVY, 0xFF1E3A8A.toInt(), Shader.TileMode.CLAMP)
-        })
-        // 장식: 오른쪽 위 큰 원
-        c.drawCircle(W - 60f, 90f, 330f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x14FFFFFF })
-        c.drawCircle(W - 40f, 60f, 190f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x14FFFFFF })
-
-        // 주제 알약
-        val tp = paint(40f, 0xFFFFFFFF.toInt())
-        val tw = tp.measureText(meta.tag)
-        val pill = RectF(PAD, 150f, PAD + tw + 64f, 150f + 78f)
-        c.drawRoundRect(pill, 39f, 39f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = BLUE })
-        c.drawText(meta.tag, pill.left + 32f, pill.top + 53f, tp)
-
-        // 큰 제목 (세로 가운데쯤)
-        val hp = paint(96f, 0xFFFFFFFF.toInt())
-        val l = fit(headline, hp, (W - PAD * 2).toInt(), 700f, 6, 56f)
-        val top = 300f + (760f - l.height) / 2f
-        c.drawRect(PAD, top - 44f, PAD + 120f, top - 34f, Paint().apply { color = SKY })
-        c.draw(l, PAD, top)
-
-        footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+        val w = (W - PAD * 2).toInt()
+        when (ci) {
+            // 1) 그라데이션 + 큰 원 장식, 제목 가운데
+            0 -> {
+                c.drawRect(0f, 0f, W.toFloat(), H.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, W.toFloat(), H.toFloat(), t.deep, t.deep2, Shader.TileMode.CLAMP) })
+                c.drawCircle(W - 60f, 90f, 330f, fill(0x14FFFFFF))
+                c.drawCircle(W - 40f, 60f, 190f, fill(0x14FFFFFF))
+                pill(c, meta.tag, PAD, 150f, t.accent, 0xFFFFFFFF.toInt())
+                val l = fit(headline, paint(96f, 0xFFFFFFFF.toInt()), w, 700f, 6, 56f)
+                val top = 300f + (760f - l.height) / 2f
+                c.drawRect(PAD, top - 44f, PAD + 120f, top - 34f, fill(t.light))
+                c.draw(l, PAD, top)
+                footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+            }
+            // 2) 위는 진한 색 판 + 큰 날짜, 아래는 밝은 바탕에 제목
+            1 -> {
+                c.drawColor(t.paper)
+                val split = 520f
+                c.drawRect(0f, 0f, W.toFloat(), split, Paint().apply { shader = LinearGradient(0f, 0f, W.toFloat(), split, t.deep, t.deep2, Shader.TileMode.CLAMP) })
+                pill(c, meta.tag, PAD, 120f, t.accent, 0xFFFFFFFF.toInt())
+                val dp = paint(190f, alpha(t.light, 0xE6))
+                c.drawText(SimpleDateFormat("M.d", Locale.KOREA).format(Date(meta.time)), PAD - 8f, split - 70f, dp)
+                val l = fit(headline, paint(100f, t.ink), w, H - split - 360f, 5, 52f)
+                val top = split + 150f + (H - split - 360f - l.height) / 2f
+                c.drawRect(PAD, top - 50f, PAD + 140f, top - 38f, fill(t.accent))
+                c.draw(l, PAD, top)
+                footer(c, meta, GRAY, H - 100f)
+            }
+            // 3) 밝은 바탕 + 굵은 테두리, 제목 크게
+            2 -> {
+                c.drawColor(t.paper)
+                val st = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 16f; color = t.accent }
+                c.drawRect(44f, 44f, W - 44f, H - 44f, st)
+                c.drawRect(44f, 44f, W - 44f, 200f, fill(t.accent))
+                c.drawText(meta.tag, PAD + 20f, 150f, paint(54f, 0xFFFFFFFF.toInt()))
+                val l = fit(headline, paint(98f, t.ink), w - 40, 720f, 6, 56f)
+                val top = 260f + (820f - l.height) / 2f
+                c.draw(l, PAD + 20f, top)
+                c.drawRect(PAD + 20f, top + l.height + 40f, PAD + 220f, top + l.height + 50f, fill(t.accent))
+                c.drawText("${meta.sourceName} · ${date(meta.time)}", PAD + 20f, H - 120f, paint(34f, GRAY, bold = false))
+                Watermark.corner(c, meta.mark, W, H, margin = 80f)
+            }
+            // 4) 진한 바탕 + 비스듬한 띠, 제목은 아래쪽
+            3 -> {
+                c.drawColor(t.deep)
+                val band = android.graphics.Path().apply { moveTo(0f, 520f); lineTo(W.toFloat(), 200f); lineTo(W.toFloat(), 420f); lineTo(0f, 740f); close() }
+                c.drawPath(band, fill(alpha(t.accent, 0xCC)))
+                val band2 = android.graphics.Path().apply { moveTo(0f, 780f); lineTo(W.toFloat(), 460f); lineTo(W.toFloat(), 490f); lineTo(0f, 810f); close() }
+                c.drawPath(band2, fill(alpha(t.light, 0x99)))
+                c.drawText(meta.tag, PAD, 150f, paint(46f, t.light))
+                c.drawRect(PAD, 175f, PAD + paint(46f, t.light).measureText(meta.tag), 181f, fill(t.light))
+                val l = fit(headline, paint(90f, 0xFFFFFFFF.toInt()), w, 420f, 4, 52f)
+                c.draw(l, PAD, H - 200f - l.height)
+                footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+            }
+            // 5) 강조색 통바탕 + 큰 따옴표, 잡지 표지 느낌
+            else -> {
+                c.drawRect(0f, 0f, W.toFloat(), H.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, 0f, H.toFloat(), t.accent, t.deep2, Shader.TileMode.CLAMP) })
+                pill(c, meta.tag, PAD, 120f, t.deep, t.light)
+                val l = fit(headline, paint(100f, 0xFFFFFFFF.toInt()), w, 640f, 6, 56f)
+                val top = 400f + (H - 640f - l.height) / 2f
+                c.drawText("“", PAD - 16f, top + 150f, paint(420f, 0x40FFFFFF))
+                c.draw(l, PAD, top + 40f)
+                c.drawRect(PAD, H - 200f, W - PAD, H - 196f, fill(0x66FFFFFF))
+                footer(c, meta, 0xDDFFFFFF.toInt(), H - 100f)
+            }
+        }
         return bmp
     }
 
     fun points(headline: String, points: List<String>, meta: Meta, page: Int, pages: Int): Bitmap {
+        val (ti, _, pi) = design(meta.design)
+        val t = THEMES[ti]
         val bmp = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        c.drawColor(PAPER)
-        c.drawRect(0f, 0f, W.toFloat(), 18f, Paint().apply { color = BLUE })
+        val label = if (pages > 1) "핵심만 정리 $page/$pages" else "핵심만 정리"
+        val bottomGap = if (meta.mark.isEmpty) 170f else 210f
+        val first = 1 + (page - 1) * MAX_POINTS_PER_CARD
+        when (pi) {
+            // 1) 밝은 바탕 + 번호 동그라미
+            0 -> {
+                c.drawColor(t.paper)
+                c.drawRect(0f, 0f, W.toFloat(), 18f, fill(t.accent))
+                c.drawText(label, PAD, 150f, paint(38f, t.accent))
+                val hl = fit(headline, paint(60f, t.ink), (W - PAD * 2).toInt(), 230f, 3, 44f)
+                c.draw(hl, PAD, 190f)
+                var y = 190f + hl.height + 50f
+                c.drawRect(PAD, y, W - PAD, y + 3f, fill(alpha(t.ink, 0x22)))
+                y += 56f
+                val textW = (W - PAD * 2 - 96f).toInt()
+                val (layouts, size, gap) = shrink(points, H - bottomGap - y, 54f) { l, s -> layout(pointText(l, t.accent), paint(s, t.ink), textW, 1.28f) }
+                val num = paint(size * 0.62f, 0xFFFFFFFF.toInt())
+                layouts.forEachIndexed { i, l ->
+                    val r = size * 0.56f
+                    val cy = y + size * 0.62f
+                    c.drawCircle(PAD + r, cy, r, fill(t.accent))
+                    val n = "${first + i}"
+                    c.drawText(n, PAD + r - num.measureText(n) / 2f, cy + num.textSize * 0.36f, num)
+                    c.draw(l, PAD + 96f, y)
+                    y += l.height + gap
+                }
+                footer(c, meta, GRAY, H - 100f)
+            }
+            // 2) 항목마다 둥근 상자: 위에 작은 항목 이름, 아래 큰 내용
+            1 -> {
+                c.drawColor(t.paper)
+                c.drawRect(0f, 0f, 22f, H.toFloat(), fill(t.accent))
+                c.drawText(label, PAD, 140f, paint(36f, t.accent))
+                val hl = fit(headline, paint(58f, t.ink), (W - PAD * 2).toInt(), 220f, 3, 42f)
+                c.draw(hl, PAD, 175f)
+                var y = 175f + hl.height + 60f
+                val boxW = W - PAD * 2
+                val innerW = (boxW - 64f).toInt()
+                val parts = points.map { splitPoint(it) }
+                var size = 52f
+                var blocks: List<Pair<StaticLayout?, StaticLayout>>
+                var pad: Float
+                while (true) {
+                    val s = size
+                    blocks = parts.map { (k, v) -> k?.let { layout(it, paint(s * 0.7f, t.accent), innerW, 1.1f) } to layout(v, paint(s, t.ink), innerW, 1.2f) }
+                    pad = s * 0.5f
+                    val total = blocks.sumOf { (k, v) -> ((k?.height ?: 0) + v.height).toDouble() + pad * 2 + (if (k != null) s * 0.2f else 0f) } + (blocks.size - 1) * 22.0
+                    if (total <= H - bottomGap - y || size <= 32f) break
+                    size -= 3f
+                }
+                blocks.forEach { (k, v) ->
+                    val h = (k?.height ?: 0) + v.height + pad * 2 + (if (k != null) size * 0.2f else 0f)
+                    c.drawRoundRect(RectF(PAD, y, PAD + boxW, y + h), 28f, 28f, fill(0xFFFFFFFF.toInt()))
+                    c.drawRoundRect(RectF(PAD, y, PAD + boxW, y + h), 28f, 28f, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3f; color = alpha(t.accent, 0x55) })
+                    var yy = y + pad
+                    if (k != null) { c.draw(k, PAD + 32f, yy); yy += k.height + size * 0.2f }
+                    c.draw(v, PAD + 32f, yy)
+                    y += h + 22f
+                }
+                footer(c, meta, GRAY, H - 100f)
+            }
+            // 3) 위는 진한 띠에 제목, 아래는 표 (왼쪽 항목 / 오른쪽 내용)
+            2 -> {
+                c.drawColor(t.paper)
+                val hl = fit(headline, paint(58f, 0xFFFFFFFF.toInt()), (W - PAD * 2).toInt(), 220f, 3, 42f)
+                val bandH = 150f + hl.height + 60f
+                c.drawRect(0f, 0f, W.toFloat(), bandH, Paint().apply { shader = LinearGradient(0f, 0f, W.toFloat(), bandH, t.deep, t.deep2, Shader.TileMode.CLAMP) })
+                c.drawText(label, PAD, 110f, paint(36f, t.light))
+                c.draw(hl, PAD, 150f)
+                var y = bandH + 50f
+                val parts = points.map { splitPoint(it) }
+                val keyW = (W - PAD * 2) * 0.36f
+                val valW = (W - PAD * 2 - keyW - 24f).toInt()
+                var size = 50f
+                var rows: List<Pair<StaticLayout?, StaticLayout>>
+                while (true) {
+                    val s = size
+                    rows = parts.map { (k, v) -> k?.let { layout(it, paint(s * 0.86f, t.accent), keyW.toInt(), 1.15f) } to layout(v, paint(s, t.ink), if (k == null) (W - PAD * 2).toInt() else valW, 1.2f) }
+                    val total = rows.sumOf { (k, v) -> maxOf(k?.height ?: 0, v.height).toDouble() + s * 1.1f }
+                    if (total <= H - bottomGap - y || size <= 32f) break
+                    size -= 3f
+                }
+                rows.forEachIndexed { i, (k, v) ->
+                    val h = maxOf(k?.height ?: 0, v.height).toFloat()
+                    if (i % 2 == 0) c.drawRect(PAD - 20f, y - size * 0.4f, W - PAD + 20f, y + h + size * 0.45f, fill(alpha(t.accent, 0x14)))
+                    if (k != null) { c.draw(k, PAD, y); c.draw(v, PAD + keyW + 24f, y) } else c.draw(v, PAD, y)
+                    y += h + size * 1.1f
+                }
+                footer(c, meta, GRAY, H - 100f)
+            }
+            // 4) 진한 바탕 + 큰 숫자(01, 02 …)
+            else -> {
+                c.drawRect(0f, 0f, W.toFloat(), H.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, W.toFloat(), H.toFloat(), t.deep, t.deep2, Shader.TileMode.CLAMP) })
+                c.drawText(label, PAD, 140f, paint(36f, t.light))
+                val hl = fit(headline, paint(60f, 0xFFFFFFFF.toInt()), (W - PAD * 2).toInt(), 230f, 3, 44f)
+                c.draw(hl, PAD, 175f)
+                var y = 175f + hl.height + 50f
+                c.drawRect(PAD, y, PAD + 120f, y + 8f, fill(t.light))
+                y += 60f
+                val textW = (W - PAD * 2 - 130f).toInt()
+                val (layouts, size, gap) = shrink(points, H - bottomGap - y, 52f) { l, s -> layout(pointText(l, t.light), paint(s, 0xFFFFFFFF.toInt()), textW, 1.26f) }
+                val np = paint(size * 1.05f, t.light)
+                layouts.forEachIndexed { i, l ->
+                    c.drawText("%02d".format(first + i), PAD, y + size * 0.95f, np)
+                    c.draw(l, PAD + 130f, y)
+                    y += l.height + gap
+                    if (i < layouts.size - 1) c.drawRect(PAD + 130f, y - gap / 2f, W - PAD, y - gap / 2f + 2f, fill(0x26FFFFFF))
+                }
+                footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+            }
+        }
+        return bmp
+    }
 
-        c.drawText(if (pages > 1) "핵심만 정리 $page/$pages" else "핵심만 정리", PAD, 150f, paint(38f, BLUE))
-        val hl = fit(headline, paint(60f, INK), (W - PAD * 2).toInt(), 230f, 3, 44f)
-        c.draw(hl, PAD, 190f)
-        var y = 190f + hl.height + 50f
-        c.drawRect(PAD, y, W - PAD, y + 3f, Paint().apply { color = 0xFFDDE3EE.toInt() })
-        y += 56f
-
-        // 항목들: 남은 높이에 다 들어가도록 글자 크기를 함께 줄임
-        val textW = (W - PAD * 2 - 96f).toInt()
-        val avail = H - (if (meta.mark.isEmpty) 170f else 210f) - y
-        var size = 54f
-        var layouts: List<StaticLayout>
-        var gap: Float
+    /** 남은 높이(avail)에 다 들어갈 때까지 글자 크기를 함께 줄임 → (줄들, 글자 크기, 줄 사이) */
+    private fun shrink(points: List<String>, avail: Float, start: Float, make: (String, Float) -> StaticLayout): Triple<List<StaticLayout>, Float, Float> {
+        var size = start
         while (true) {
-            layouts = points.map { layout(pointText(it), paint(size, INK), textW, 1.28f) }
-            gap = size * 0.85f
+            val s = size
+            val layouts = points.map { make(it, s) }
+            val gap = s * 0.85f
             val total = layouts.sumOf { it.height } + gap * (layouts.size - 1)
-            if (total <= avail || size <= 34f) break
+            if (total <= avail || size <= 34f) return Triple(layouts, s, gap)
             size -= 3f
         }
-        val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = BLUE }
-        val num = paint(size * 0.62f, 0xFFFFFFFF.toInt())
-        layouts.forEachIndexed { i, l ->
-            val r = size * 0.56f
-            val cy = y + size * 0.62f
-            c.drawCircle(PAD + r, cy, r, dot)
-            val n = "${i + 1 + (page - 1) * MAX_POINTS_PER_CARD}"
-            c.drawText(n, PAD + r - num.measureText(n) / 2f, cy + num.textSize * 0.36f, num)
-            c.draw(l, PAD + 96f, y)
-            y += l.height + gap
-        }
-
-        footer(c, meta, GRAY, H - 100f)
-        return bmp
     }
 
     /**

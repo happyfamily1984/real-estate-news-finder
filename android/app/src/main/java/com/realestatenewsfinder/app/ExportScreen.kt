@@ -102,6 +102,14 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
     val blogDay = remember { java.time.LocalDate.now(KST) }
     val blogStyle = BlogMix.styleIndex(post.id, account, blogDay, summaryRun)
     var opinion by remember { mutableStateOf("") }
+    // 카드 디자인: 글마다 다르게 시작, '카드 디자인 바꾸기'로 새로 뽑음
+    var design by remember(post.id) { mutableIntStateOf(post.id.hashCode()) }
+    // 오픈톡: 카드에 담긴 내용을 경어체로 풀어 쓴 글 (카드 내용을 고치면 같이 바뀜)
+    LaunchedEffect(platform, headline, pointsText, account) {
+        if (platform != Platform.OPENTALK) return@LaunchedEffect
+        thread = TalkText.news(headline, post.title, pointsText.lines().map { it.trim() }, sourceName,
+            java.text.SimpleDateFormat("yyyy.M.d", java.util.Locale.KOREA).format(java.util.Date(post.time)), Watermark.ACCOUNTS.getOrElse(account) { "중개의 신" })
+    }
     val outText = if (blog) listOfNotNull(BlogMix.withOpinion(thread.trimEnd(), opinion, blogStyle), if (linkOn) "원문 보기: $link" else null, blogTags.trim().ifBlank { null }).joinToString("\n\n")
         else if (linkOn) thread.trimEnd() + "\n\n" + link else thread
     val sendNow = { files: List<File> -> sent = true; UploadLog.mark(ctx, post.id); if (blog) BlogLog.mark(ctx, post.id, account); PlatformKit.send(ctx, platform, files, if (blog) blogTitle else "", outText) }
@@ -154,12 +162,13 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
         if (sum != null) {
             // 표지 제목은 기사 제목 그대로 둠 (AI가 주제를 바꾸지 못하게)
             // 공고(청약·LH)는 카드 내용을 상세 페이지에서 뽑은 정보 그대로 둠 (AI가 줄이거나 바꾸지 않게)
-            thread = sum.thread; if (post.details.isEmpty()) pointsText = sum.points.joinToString("\n"); summaryState = "done"
+            if (platform != Platform.OPENTALK) thread = sum.thread
+            if (post.details.isEmpty()) pointsText = sum.points.joinToString("\n"); summaryState = "done"
         } else summaryState = "요약 실패: ${Summarizer.lastError() ?: "알 수 없는 오류"}"
     }
 
     // 이미지 만들기: 카드(기본) 또는 원문 캡처 분할. 내용을 고치면 잠시 뒤 다시 그림
-    LaunchedEffect(useCapture, mosaicOn, done, headline, pointsText, scanEnded) {
+    LaunchedEffect(useCapture, mosaicOn, done, headline, pointsText, scanEnded, design) {
         // 캡처를 기다리는 중이면 그대로 둠. 원문을 끝내 못 읽었으면 카드로 대신함
         if (useCapture && done == null && !scanEnded) return@LaunchedEffect
         if (!useCapture) delay(500)
@@ -172,7 +181,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
                 // 장수를 줄이려고 한 장을 길게 (가로의 3배까지 한 장, 여러 장이면 2.4배 안팎). 여백에서만 잘라 내용이 끊기지 않게
                 ThreadsKit.split(body, done.imageRects.map { (it.top - c.top)..(it.bottom - c.top) }, maxRatio = 3f, idealRatio = 2.4f)
             } else {
-                val meta = CardMaker.Meta(post.tags.firstOrNull() ?: kindLabel(kind), sourceName, post.time, Watermark.of(ctx))
+                val meta = CardMaker.Meta(post.tags.firstOrNull() ?: kindLabel(kind), sourceName, post.time, Watermark.of(ctx), design)
                 val points = pointsText.lines().map { it.trim() }.filter { it.isNotEmpty() }
                 // 뉴스·정부 글: 1번 이미지는 기사 머리 부분(매체명·제목·날짜·요약) 캡처, 그다음이 핵심 정리
                 val head = if (platform == Platform.THREADS && kind != "community" && done != null) runCatching { CardMaker.articleHeader(done.bitmap, done.titleRect, done.imageRects, meta) }.getOrNull() else null
@@ -278,6 +287,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
                             else "기사 제목 위치를 찾지 못하면 직접 만든 표지 카드가 들어가요.",
                             Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp), fontSize = 12.sp, color = muted,
                         )
+                        if (!useCapture && result != null) OutlinedButton(onClick = { design = kotlin.random.Random.nextInt() }, modifier = Modifier.padding(start = 16.dp, top = 8.dp)) { Text("🎨 카드 디자인 바꾸기") }
                     }
                 }
 

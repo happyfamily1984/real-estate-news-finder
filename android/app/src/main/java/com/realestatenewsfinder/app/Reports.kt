@@ -43,7 +43,8 @@ data class Report(
     data class Card(val title: String, val points: List<String>)
 
     /** 올릴 곳에 맞는 짧은 글 */
-    fun textFor(p: Platform) = if (p == Platform.OPENTALK) talk.ifBlank { thread } else thread
+    /** 올릴 곳에 맞는 짧은 글. 오픈톡은 경어체로 카드 내용을 풀어 쓴 글 (talk를 따로 써 뒀으면 그것) */
+    fun textFor(p: Platform, account: String = "중개의 신") = if (p == Platform.OPENTALK) talk.ifBlank { TalkText.report(this, account) } else thread
 
     /** 블로그 본문: 본문 + 참고 자료 + 태그 */
     fun blogFull(): String = listOfNotNull(
@@ -110,8 +111,8 @@ object Reports {
     fun cached(ctx: Context): List<Report> = runCatching { parse(cacheFile(ctx).readText()) }.getOrDefault(emptyList())
 
     /** 카드뉴스 이미지: 표지 + 장마다 핵심 정리 */
-    fun render(ctx: Context, r: Report, tag: String = "조사 보고서", source: String = "보고서"): List<android.graphics.Bitmap> {
-        val meta = CardMaker.Meta(tag, source, r.time.takeIf { it > 0 } ?: System.currentTimeMillis(), Watermark.of(ctx))
+    fun render(ctx: Context, r: Report, tag: String = "조사 보고서", source: String = "보고서", design: Int = r.id.hashCode()): List<android.graphics.Bitmap> {
+        val meta = CardMaker.Meta(tag, source, r.time.takeIf { it > 0 } ?: System.currentTimeMillis(), Watermark.of(ctx), design)
         return listOf(CardMaker.cover(r.title, meta)) + r.cards.flatMap { CardMaker.pointCards(it.title, it.points, meta) }
     }
 }
@@ -171,11 +172,15 @@ fun ReportShareScreen(
 ) {
     val ctx = LocalContext.current
     val platform = remember { Platform.load(ctx); Platform.current }
-    var text by remember(r.id) { mutableStateOf(r.textFor(platform)) }
+    Account.load(ctx)
+    var text by remember(r.id, Account.current) { mutableStateOf(r.textFor(platform, Watermark.ACCOUNTS.getOrElse(Account.current) { "중개의 신" })) }
+    // 카드 디자인: 보고서마다 다르게 시작, '디자인 바꾸기'를 누르면 새로 뽑음
+    var design by remember(r.id) { mutableIntStateOf(r.id.hashCode()) }
     ThreadShareScreen(
         title = r.title, cacheId = "report-${r.id}", hint = hint,
         text = text, onText = { text = it },
-        renderKey = r.id to Account.current, render = { Reports.render(ctx, r, tag, source) },
+        renderKey = Triple(r.id, Account.current, design), render = { Reports.render(ctx, r, tag, source, design) },
+        onRedesign = { design = kotlin.random.Random.nextInt() },
         onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); onSent() },
         blogTitleText = r.blogTitle, blogBodyText = r.blogFull(), coverFirst = true,
         dataDate = runCatching { LocalDate.parse(r.date) }.getOrNull(),
