@@ -350,7 +350,7 @@ fun App() {
                     },
                     mode = statsMode, onMode = { statsMode = it },
                 )
-                Tab.MY -> MyScreen(my, myError, myLoading, { refreshMy() }, myMode, { myMode = it }, onComplex = { myComplex = it }, onAuction = { myAuction = it })
+                Tab.MY -> MyScreen(my, myError, myLoading, { refreshMy() }, myMode, { myMode = it }, onComplex = { myComplex = it }, onAuction = { myAuction = it }, onShare = { myShare = it to false })
                 Tab.SETTINGS -> SettingsScreen(feed, onBack = { tab = Tab.HOME }, onSetup = { onboarding = true }, onNaverLogin = { naverLogin = true })
             }
         }

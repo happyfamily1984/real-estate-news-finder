@@ -138,3 +138,28 @@ test('네이버 매물 중복: 매물번호가 같으면 하나로, 다르면 �
   assert.match(text, /■ 평촌아크로타워 → acro-tower\.json \(2건\)\n- 매매 · 전용 66㎡ · A동 · 27\/42층 · 3\.95억/);
   assert.equal(suspectPrompt({ a: dedupe([n({ articleNo: '1' })]) }), '');
 });
+
+import { markSeen, freshOf, freshPost, freshLine, manwon } from '../collector/main.js';
+
+test('오늘의 실거래: 처음 본 거래만 새 거래, 신고가·직전 비교', () => {
+  const c = cfg.complexes.find((x) => x.id === 'hangaram-silla');
+  const base = [
+    { type: 'trade', aptNm: '한가람(신라)', umdNm: '관양동', jibun: '1589-1', area: 45.8, floor: 7, date: '2026-10-30', price: 60000 },
+    { type: 'trade', aptNm: '한가람(신라)', umdNm: '관양동', jibun: '1589-1', area: 45.8, floor: 1, date: '2026-11-09', price: 55000 },
+  ];
+  const seen = markSeen({}, c, base, '2026-12-14', true);
+  assert.deepEqual(Object.values(seen), ['', '']); // 처음 기록: 모두 이미 있던 거래
+  const add = { type: 'trade', aptNm: '한가람(신라)', umdNm: '관양동', jibun: '1589-1', area: 45.8, floor: 7, date: '2026-11-17', price: 64000 };
+  markSeen(seen, c, [...base, add], '2026-12-15');
+  markSeen(seen, c, [...base, add], '2026-12-16'); // 다시 봐도 첫날 그대로
+  const fresh = freshOf(c, [...base, add], seen, '2026-12-16');
+  assert.equal(fresh.length, 1);
+  assert.equal(fresh[0].firstSeen, '2026-12-15');
+  assert.equal(fresh[0].high, 60000);
+  assert.equal(freshLine(fresh[0]), '한가람신라 46㎡ 7층 매매: 6억4,000만원 (11/17 계약) ← 신고가 (직전 최고 6억원보다 4,000만원 ↑)');
+  const p = freshPost(fresh, '2026-12-15', '2026-12-16');
+  assert.equal(p.title, '평촌 오늘의 실거래 12/15: 한가람신라 46㎡ 6억4,000만 신고가');
+  assert.ok(p.thread.startsWith('평촌 관양동 12/15 새로 신고된 실거래 1건.'));
+  assert.ok(p.cards.some((k) => k.title === '신고가'));
+  assert.equal(manwon(2000), '2,000만');
+});

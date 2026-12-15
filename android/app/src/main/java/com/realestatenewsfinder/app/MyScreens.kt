@@ -87,13 +87,19 @@ private fun AuctionCard(a: MyAuction, onClick: () -> Unit) {
 fun MyScreen(
     data: MyData?, error: String?, loading: Boolean, onRefresh: () -> Unit,
     mode: Int, onMode: (Int) -> Unit, onComplex: (MyComplex) -> Unit, onAuction: (MyAuction) -> Unit,
+    onShare: (Report) -> Unit = {},
 ) {
+    var freshDay by remember { mutableStateOf<String?>(null) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 16.dp, top = 14.dp, bottom = 6.dp)) {
             Text("내 단지", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
             Text(
-                if (mode == 1) "메인 단지가 경매로 나오면 알림을 받고 ${Platform.current.label}용으로 올려요" else "깊게 보는 단지의 실거래 분석을 보고 ${Platform.current.label}용으로 올려요",
+                when (mode) {
+                    1 -> "메인 단지가 경매로 나오면 알림을 받고 ${Platform.current.label}용으로 올려요"
+                    2 -> "메인 단지에 오늘 새로 신고된 실거래만 모아 ${Platform.current.label}용으로 올려요"
+                    else -> "깊게 보는 단지의 실거래 분석을 보고 ${Platform.current.label}용으로 올려요"
+                },
                 fontSize = 13.sp, color = muted,
             )
             Spacer(Modifier.height(8.dp))
@@ -101,6 +107,7 @@ fun MyScreen(
             Spacer(Modifier.height(10.dp))
             PillRow {
                 ChoicePill("메인 단지", mode == 0) { onMode(0) }
+                ChoicePill("오늘의 실거래" + (data?.freshOn(data.today)?.size?.takeIf { it > 0 }?.let { " $it" } ?: ""), mode == 2) { onMode(2) }
                 ChoicePill("경매정보" + (data?.live?.size?.takeIf { it > 0 }?.let { " $it" } ?: ""), mode == 1) { onMode(1) }
             }
         }
@@ -132,6 +139,34 @@ fun MyScreen(
                     }
                     item { Text("면적별 금액은 최근 1년 매매 중간값, ▲▼는 1년 전 대비예요.", fontSize = 12.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp)) }
                 }
+                if (data != null && mode == 2) {
+                    val days = data.freshDays
+                    val day = freshDay?.takeIf { it in days } ?: data.today
+                    item {
+                        PillRow {
+                            ChoicePill("오늘" + data.freshOn(data.today).size.let { if (it > 0) " $it" else "" }, day == data.today) { freshDay = data.today }
+                            days.filter { it != data.today }.forEach { d -> ChoicePill("${d.drop(5).replace('-', '/')} ${data.freshOn(d).size}", day == d) { freshDay = d } }
+                        }
+                    }
+                    val list = data.freshOn(day)
+                    val label = if (day == data.today) "오늘(${day.drop(5).replace('-', '/')})" else day.drop(5).replace('-', '/')
+                    item {
+                        Text(
+                            if (list.isEmpty()) "$label 새로 신고된 실거래가 아직 없어요." else "$label 새로 신고된 실거래 ${list.size}건",
+                            fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 6.dp, top = 4.dp),
+                        )
+                        if (list.isEmpty()) Text(
+                            if (days.isEmpty()) "새로 신고된 거래가 생기면 여기에 모여요. 수집은 3시간마다 해요." else "위에서 다른 날을 눌러 최근 신고를 볼 수 있어요.",
+                            fontSize = 13.sp, lineHeight = 18.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
+                        )
+                    }
+                    items(list, key = { "f" + it.complexId + it.type + it.date + it.area + it.floor + it.price + it.deposit + it.monthlyRent + it.canceled }) { f -> FreshCard(f) }
+                    val post = data.freshPost(day)
+                    if (list.isNotEmpty() && post != null) item {
+                        GradientButton("${Platform.current.label}에 올릴 글 만들기", null, onClick = { onShare(post) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                    }
+                    item { Text("국토교통부 자료에는 신고한 날이 없어서, 수집기가 처음 본 날을 신고된 날로 써요. 계약일은 그보다 며칠~30일 전이에요.", fontSize = 12.sp, lineHeight = 17.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp)) }
+                }
                 if (data != null && mode == 1) {
                     if (data.auctions.isEmpty()) item {
                         Text("지금 진행 중인 메인 단지 경매 물건이 없어요.\n새 물건이 나오면 알림으로 알려드려요.", fontSize = 14.sp, lineHeight = 20.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp, vertical = 24.dp))
@@ -149,6 +184,24 @@ fun MyScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun FreshCard(f: MyFresh) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    MyCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Tag(if (f.canceled) "해제" else f.typeLabel, if (f.canceled) muted else if (f.type == "trade") MaterialTheme.colorScheme.primary else Color(0xFF0E7C3E))
+            if (f.high != null) { Spacer(Modifier.width(6.dp)); Tag("신고가", AuctionRed) }
+            Spacer(Modifier.width(8.dp))
+            Text(f.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        }
+        Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${DealFmt.area(f.area)}㎡ · ${f.floor}층" + (if (f.contractType.isNotBlank()) " · ${if (f.contractType == "신규") "새 계약" else f.contractType}" else ""), fontSize = 14.sp, color = muted, modifier = Modifier.weight(1f))
+            Text(f.amount(), fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = if (f.canceled) muted else MaterialTheme.colorScheme.onSurface)
+        }
+        Text("계약 ${f.date.drop(5).replace('-', '/')}" + (f.compare()?.let { " · $it" } ?: ""), fontSize = 13.sp, color = if (f.high != null) AuctionRed else muted, modifier = Modifier.padding(top = 3.dp))
     }
 }
 

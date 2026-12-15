@@ -159,3 +159,101 @@ export function refFor(analysis, area) {
   const x = analysis.areas.filter((a) => a.exact.some((e) => Math.abs(e - area) <= 1.5)).sort((p, q) => q.trade.count12 - p.trade.count12)[0];
   return x?.trade.count12 ? { median12: x.trade.median12, count12: x.trade.count12, last: x.trade.last } : null;
 }
+
+// ───────── 오늘의 실거래: 메인 단지에 새로 신고된 거래 ─────────
+// 국토부 자료에는 '신고한 날'이 없어서, 수집기가 처음 본 날(firstSeen)을 신고된 날로 씀.
+// 본 거래 목록은 store 브랜치 main/my-seen.json 에 남김 (한 번 본 거래는 지우지 않음 → 자료가 덜 와도 다시 '새 거래'로 잡히지 않음)
+
+/** 금액(만원)을 "6억4,000만"처럼 */
+export const manwon = (m) => {
+  const e = Math.floor(m / 10000), r = m % 10000;
+  return e ? `${e}억${r ? r.toLocaleString() + '만' : ''}` : `${r.toLocaleString()}만`;
+};
+const TYPE = { trade: '매매', jeonse: '전세', monthly: '월세' };
+const areaOf = (a) => Math.round(a);
+const amountOf = (d) => (d.type === 'trade' ? `${manwon(d.price)}원` : d.type === 'monthly' ? `보증금 ${manwon(d.deposit)}원에 월 ${d.monthlyRent}만원` : `${manwon(d.deposit)}원`);
+const mdShort = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+
+export function dealKey(cfg, d) {
+  return [cfg.id, d.type, d.date, d.area, d.floor, d.price ?? 0, d.deposit ?? 0, d.monthlyRent ?? 0, d.canceled ? 1 : 0].join('|');
+}
+
+/**
+ * seen: { key: firstSeen(YYYY-MM-DD 또는 '' = 처음 기록할 때 이미 있던 거래) }. 바꾼 seen을 돌려줌.
+ * baseline: 처음 기록할 때(본 목록이 없을 때) true → 지금 있는 거래는 모두 '' 로 넣어 새 거래로 치지 않음
+ */
+export function markSeen(seen, cfg, deals, today, baseline = false) {
+  for (const d of deals) { const k = dealKey(cfg, d); if (!(k in seen)) seen[k] = baseline ? '' : today; }
+  return seen;
+}
+
+/** 한 단지에서 최근 days일 안에 처음 본 거래 + 비교값 (직전 같은 평형·같은 종류, 매매는 지난 최고가) */
+export function freshOf(cfg, deals, seen, today, days = 7) {
+  const from = new Date(Date.parse(today + 'T00:00:00Z') - (days - 1) * 86400e3).toISOString().slice(0, 10);
+  const live = deals.filter((d) => !d.canceled);
+  return deals.map((d) => ({ d, seen: seen[dealKey(cfg, d)] })).filter((x) => x.seen && x.seen >= from).map(({ d, seen: s }) => {
+    const same = live.filter((x) => x !== d && x.type === d.type && areaOf(x.area) === areaOf(d.area) && x.date <= d.date && dealKey(cfg, x) !== dealKey(cfg, d));
+    const prev = [...same].sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
+    const before = same.filter((x) => x.type === 'trade');
+    const high = d.type === 'trade' && before.length ? Math.max(...before.map((x) => x.price)) : null;
+    return {
+      complexId: cfg.id, name: cfg.name.replace(/아파트$/, ''), kind: cfg.kind, firstSeen: s,
+      type: d.type, date: d.date, area: d.area, floor: d.floor, price: d.price ?? 0, deposit: d.deposit ?? 0, monthlyRent: d.monthlyRent ?? 0,
+      canceled: !!d.canceled, contractType: d.contractType ?? '', dealingGbn: d.dealingGbn ?? '',
+      prev: prev && { date: prev.date, floor: prev.floor, price: prev.price ?? 0, deposit: prev.deposit ?? 0, monthlyRent: prev.monthlyRent ?? 0 },
+      high: d.type === 'trade' && !d.canceled && high != null && d.price > high ? high : null, // 값이 있으면 신고가 (직전 최고)
+    };
+  }).sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || b.date.localeCompare(a.date));
+}
+
+/** 새 거래 한 줄 (글·카드에 같이 씀) */
+export function freshLine(f) {
+  const what = `${f.name} ${areaOf(f.area)}㎡ ${f.floor}층 ${TYPE[f.type]}${f.contractType ? `(${f.contractType === '신규' ? '새 계약' : f.contractType})` : ''}`;
+  if (f.canceled) return `${what}: ${amountOf(f)} 계약 해제 (${mdShort(f.date)} 계약분)`;
+  let cmp = '';
+  if (f.high != null) cmp = ` ← 신고가 (직전 최고 ${manwon(f.high)}원보다 ${manwon(f.price - f.high)}원 ↑)`;
+  else if (f.prev && f.type === 'trade') { const g = f.price - f.prev.price; cmp = g ? ` (직전 ${mdShort(f.prev.date)} ${f.prev.floor}층 ${manwon(f.prev.price)}원보다 ${manwon(Math.abs(g))}원 ${g > 0 ? '↑' : '↓'})` : ` (직전 ${mdShort(f.prev.date)} ${f.prev.floor}층과 같은 금액)`; }
+  else if (f.prev && f.type === 'jeonse') { const g = f.deposit - f.prev.deposit; cmp = g ? ` (직전 ${manwon(f.prev.deposit)}원보다 ${manwon(Math.abs(g))}원 ${g > 0 ? '↑' : '↓'})` : ''; }
+  return `${what}: ${amountOf(f)} (${mdShort(f.date)} 계약)${cmp}`;
+}
+
+/** 하루치 새 거래를 올릴 글로 (보고서와 같은 꼴). items: 같은 firstSeen 날의 거래들 */
+export function freshPost(items, day, today) {
+  const label = mdShort(day);
+  const trades = items.filter((f) => f.type === 'trade' && !f.canceled);
+  const highs = trades.filter((f) => f.high != null).sort((a, b) => (b.price - b.high) - (a.price - a.high));
+  const top = highs[0] ?? [...trades].sort((a, b) => b.price - a.price)[0] ?? items[0];
+  const headOf = (f) => !f ? '새 신고 없음' : f.high != null ? `${f.name} ${areaOf(f.area)}㎡ ${manwon(f.price)} 신고가` : f.canceled ? `${f.name} ${areaOf(f.area)}㎡ 계약 해제` : `${f.name} ${areaOf(f.area)}㎡ ${TYPE[f.type]} ${f.type === 'trade' ? manwon(f.price) : manwon(f.deposit)}`;
+  const title = `평촌 오늘의 실거래 ${label}: ${headOf(top)}`;
+  const counts = Object.entries(TYPE).map(([t, n]) => [n, items.filter((f) => f.type === t && !f.canceled).length]).filter(([, c]) => c).map(([n, c]) => `${n} ${c}건`).join(' · ');
+  const lines = items.map(freshLine);
+  const byName = [...new Set(items.map((f) => f.name))];
+  const lastDate = items.map((f) => f.date).sort().at(-1) ?? '';
+  const basis = `기준일: 국토교통부 실거래가 공개시스템, ${label} 새로 신고된 거래${lastDate ? ` (계약일은 ${mdShort(lastDate)}까지)` : ''}.`;
+  const why = top?.high != null
+    ? `제가 먼저 보는 건 '같은 평형 직전 최고가와의 차이'입니다. ${top.name} ${areaOf(top.area)}㎡는 직전 최고 ${manwon(top.high)}원보다 ${manwon(top.price - top.high)}원 높게 거래됐습니다. 신고가 한 건이 곧 시세는 아니니, 층과 집 상태가 비슷한 다음 거래가 이어지는지 함께 보셔야 합니다.`
+    : `새로 신고된 거래는 계약한 지 며칠에서 길게는 30일 뒤에 올라옵니다. 그래서 '오늘 신고'는 지난 몇 주 사이 계약의 일부입니다. 같은 평형이라도 층과 수리 상태에 따라 금액 차이가 크니, 비슷한 조건의 거래끼리 비교해 보시길 권합니다.`;
+  const thread = [
+    `평촌 관양동 ${day === today ? '오늘' : label} 새로 신고된 실거래 ${items.length}건. (${label} 기준)`, '',
+    ...(top ? [top.high != null ? `${top.name} ${areaOf(top.area)}㎡ ${top.floor}층 ${manwon(top.price)}, 신고가야. 직전 최고보다 ${manwon(top.price - top.high)} 더 올랐어.` : `${top.name} ${areaOf(top.area)}㎡ ${top.floor}층 ${TYPE[top.type]} ${amountOf(top).replace(/원/g, '')}.`] : []),
+    ...(counts ? [`${counts}.`] : []), '', '여기 사는 분들, 체감은 어때?',
+  ].join('\n');
+  const body = [
+    `[3줄 요약]\n- ${label} 메인 단지(${byName.join('·')})에 새로 신고된 실거래는 ${items.length}건입니다${counts ? ` (${counts})` : ''}.\n- ${top ? freshLine(top) : '새로 신고된 거래가 없습니다.'}\n- 실거래 신고는 계약 후 30일 안에 하게 되어 있어, 최근 계약은 앞으로 더 올라올 수 있습니다.`,
+    basis,
+    `■ ${label} 새로 신고된 거래\n${lines.map((l) => `- ${l}`).join('\n')}`,
+    `■ 중개사 시선\n${why}`,
+    '여기 단지 중 요즘 가장 궁금하신 곳은 어디인가요?',
+  ].join('\n\n');
+  const cards = [];
+  for (let i = 0; i < items.length && cards.length < 3; i += 4) cards.push({ title: cards.length ? '새로 신고된 거래 (이어서)' : `새로 신고된 거래 (${label} 기준)`, points: items.slice(i, i + 4).map((f) => `${f.name} ${areaOf(f.area)}㎡ ${TYPE[f.type]}: ${f.type === 'trade' ? manwon(f.price) : f.type === 'monthly' ? `${manwon(f.deposit)}/월 ${f.monthlyRent}만` : manwon(f.deposit)}${f.high != null ? ' 신고가' : f.canceled ? ' 해제' : ''}`) });
+  if (top?.high != null) cards.push({ title: '신고가', points: [`단지: ${top.name} ${areaOf(top.area)}㎡ ${top.floor}층`, `실거래: ${manwon(top.price)} (${mdShort(top.date)})`, `직전 최고: ${manwon(top.high)}`, `차이: +${manwon(top.price - top.high)}`] });
+  cards.push({ title: '볼 때 주의', points: ['신고 기한: 계약 후 30일', '오늘 신고 = 지난 몇 주 계약', '층·수리 상태 차이가 큼', '같은 조건끼리 비교'] });
+  return {
+    id: `fresh-${day}`, title, date: day,
+    summary: `${label} 새로 신고된 실거래 ${items.length}건${counts ? ` · ${counts}` : ''}${top ? ` · ${headOf(top)}` : ''}`,
+    thread, talk: '',
+    blog: { title, body, tags: ['평촌실거래', '평촌아파트시세', '평촌재건축', '관양동아파트', ...byName.map((n) => n.replace(/\s+/g, '')), '안양아파트'] },
+    cards, sources: [`국토교통부 실거래가 공개시스템 (${today} 받음, ${label} 새로 신고된 거래)`],
+  };
+}
