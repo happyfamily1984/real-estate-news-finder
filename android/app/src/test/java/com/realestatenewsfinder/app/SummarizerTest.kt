@@ -255,6 +255,13 @@ class SummarizerTest {
         assertTrue(hk.contains("[후킹]") && hk.contains("강조 숫자") && hk.contains("배지") && hk.contains("\"신고가\""))
         assertTrue(!CoverPrompt.build("한가람 전세", "· 41㎡ 전세 2억1,000만", 3).contains("배지"))
         assertTrue(CoverPrompt.figures("자료: 2026년\n#태그 3건\n그냥 문장").isEmpty())
+        // 비교 글: 그림이 대비 구도, 대상 이름표가 숫자 순으로 들어감
+        val nt = "■ 1위\n- 평촌 3.3㎡당: 3,524만원 → 5,017만원 (+42.4%)\n- 분당: 5,956만원 → 7,584만원 (+27.3%)\n- 산본: 2,210만원 → 2,707만원 (+22.5%)\n- 일산: 2,025만원 → 1,991만원 (−1.7%)\n■ 59㎡\n- 평촌: 6억7,000만원 → 9억4,000만원 (+40%)"
+        assertEquals(listOf("평촌 +42%", "분당 +27%", "일산 −2%"), CoverPrompt.compares("평촌 재건축 아파트 1년 42%↑, 분당 27%·일산 −2%", nt))
+        val np = CoverPrompt.build("평촌 재건축 아파트 1년 42%↑, 분당 27%·일산 −2%", nt, 7)
+        assertTrue(np.contains("[비교]") && np.contains("\"평촌 +42%\", \"분당 +27%\", \"일산 −2%\"") && CoverPrompt.COMPARE_SCENES.any { it in np } && CoverPrompt.COMPARE_LAYOUTS.any { it in np })
+        assertEquals(listOf("평촌 재건축 분담금 7천", "중동 3억4천"), CoverPrompt.compares("평촌 재건축 분담금 7천 vs 중동 3억4천", "글"))
+        assertTrue(!CoverPrompt.build("한가람 전세", "· 41㎡ 전세 2억1,000만", 3).contains("[비교]"))
         // 오늘의 실거래: 긴 제목은 '핵심'이 큰 제목, 머리말은 윗줄. 괄호가 깨진 조각("새 계약) 보증금")이 나오면 안 되고, 제목 숫자를 되풀이하지 않음
         val fr = "- 공작부영 60㎡ 6층 매매: 9억8,000만원 (11/17 계약) (직전 11/2 12층과 같은 금액)\n- 한가람세경 50㎡ 7층 매매: 8억5,000만원 (11/9 계약)\n- 한가람한양 41㎡ 10층 월세(갱신): 보증금 1억원에 월 34만원 (12/14 계약)\n- 한가람한양 41㎡ 2층 월세(새 계약): 보증금 5,000만원에 월 85만원 (12/5 계약)"
         val ft = "평촌 오늘의 실거래 12/16: 공작부영 60㎡ 매매 9억8,000만"
