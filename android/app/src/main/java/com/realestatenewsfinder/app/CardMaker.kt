@@ -134,9 +134,12 @@ object CardMaker {
         return SpannableString(line).apply { setSpan(ForegroundColorSpan(color), 0, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
     }
 
-    private fun footer(c: Canvas, meta: Meta, color: Int, y: Float) {
+    /** 표지는 네이버 블로그 목록(가운데 정사각형만 보임)에서 잘리지 않게 위·아래 10% 안쪽에 글자·계정 표시를 둠 */
+    private const val SAFE_BOTTOM = H * 0.9f - 40f
+
+    private fun footer(c: Canvas, meta: Meta, color: Int, y: Float, safe: Boolean = false) {
         c.drawText("${meta.sourceName} · ${date(meta.time)}", PAD, y, paint(34f, color, bold = false))
-        Watermark.corner(c, meta.mark, W, H)
+        if (safe) Watermark.corner(c, meta.mark, W, H, bottom = H - y - 8f) else Watermark.corner(c, meta.mark, W, H)
     }
 
     private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
@@ -167,35 +170,35 @@ object CardMaker {
                 val top = 300f + (760f - l.height) / 2f
                 c.drawRect(PAD, top - 44f, PAD + 120f, top - 34f, fill(t.light))
                 c.draw(l, PAD, top)
-                footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+                footer(c, meta, 0xCCFFFFFF.toInt(), SAFE_BOTTOM, safe = true)
             }
             // 2) 위는 진한 색 판 + 큰 날짜, 아래는 밝은 바탕에 제목
             1 -> {
                 c.drawColor(t.paper)
                 val split = 520f
                 c.drawRect(0f, 0f, W.toFloat(), split, Paint().apply { shader = LinearGradient(0f, 0f, W.toFloat(), split, t.deep, t.deep2, Shader.TileMode.CLAMP) })
-                pill(c, meta.tag, PAD, 120f, t.accent, 0xFFFFFFFF.toInt())
+                pill(c, meta.tag, PAD, 165f, t.accent, 0xFFFFFFFF.toInt())
                 val dp = paint(190f, alpha(t.light, 0xE6))
                 c.drawText(SimpleDateFormat("M.d", Locale.KOREA).format(Date(meta.time)), PAD - 8f, split - 70f, dp)
                 val l = fit(headline, paint(100f, t.ink), w, H - split - 360f, 5, 52f)
                 val top = split + 150f + (H - split - 360f - l.height) / 2f
                 c.drawRect(PAD, top - 50f, PAD + 140f, top - 38f, fill(t.accent))
                 c.draw(l, PAD, top)
-                footer(c, meta, GRAY, H - 100f)
+                footer(c, meta, GRAY, SAFE_BOTTOM, safe = true)
             }
             // 3) 밝은 바탕 + 굵은 테두리, 제목 크게
             2 -> {
                 c.drawColor(t.paper)
                 val st = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 16f; color = t.accent }
                 c.drawRect(44f, 44f, W - 44f, H - 44f, st)
-                c.drawRect(44f, 44f, W - 44f, 200f, fill(t.accent))
-                c.drawText(meta.tag, PAD + 20f, 150f, paint(54f, 0xFFFFFFFF.toInt()))
+                c.drawRect(44f, 44f, W - 44f, 270f, fill(t.accent))
+                c.drawText(meta.tag, PAD + 20f, 230f, paint(54f, 0xFFFFFFFF.toInt()))
                 val l = fit(headline, paint(98f, t.ink), w - 40, 720f, 6, 56f)
-                val top = 260f + (820f - l.height) / 2f
+                val top = 320f + (780f - l.height) / 2f
                 c.draw(l, PAD + 20f, top)
                 c.drawRect(PAD + 20f, top + l.height + 40f, PAD + 220f, top + l.height + 50f, fill(t.accent))
-                c.drawText("${meta.sourceName} · ${date(meta.time)}", PAD + 20f, H - 120f, paint(34f, GRAY, bold = false))
-                Watermark.corner(c, meta.mark, W, H, margin = 80f)
+                c.drawText("${meta.sourceName} · ${date(meta.time)}", PAD + 20f, SAFE_BOTTOM, paint(34f, GRAY, bold = false))
+                Watermark.corner(c, meta.mark, W, H, margin = 80f, bottom = H - SAFE_BOTTOM - 8f)
             }
             // 4) 진한 바탕 + 비스듬한 띠, 제목은 아래쪽
             3 -> {
@@ -204,22 +207,22 @@ object CardMaker {
                 c.drawPath(band, fill(alpha(t.accent, 0xCC)))
                 val band2 = android.graphics.Path().apply { moveTo(0f, 780f); lineTo(W.toFloat(), 460f); lineTo(W.toFloat(), 490f); lineTo(0f, 810f); close() }
                 c.drawPath(band2, fill(alpha(t.light, 0x99)))
-                c.drawText(meta.tag, PAD, 150f, paint(46f, t.light))
-                c.drawRect(PAD, 175f, PAD + paint(46f, t.light).measureText(meta.tag), 181f, fill(t.light))
+                c.drawText(meta.tag, PAD, 205f, paint(46f, t.light))
+                c.drawRect(PAD, 230f, PAD + paint(46f, t.light).measureText(meta.tag), 236f, fill(t.light))
                 val l = fit(headline, paint(90f, 0xFFFFFFFF.toInt()), w, 420f, 4, 52f)
-                c.draw(l, PAD, H - 200f - l.height)
-                footer(c, meta, 0xCCFFFFFF.toInt(), H - 100f)
+                c.draw(l, PAD, SAFE_BOTTOM - 110f - l.height)
+                footer(c, meta, 0xCCFFFFFF.toInt(), SAFE_BOTTOM, safe = true)
             }
             // 5) 강조색 통바탕 + 큰 따옴표, 잡지 표지 느낌
             else -> {
                 c.drawRect(0f, 0f, W.toFloat(), H.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, 0f, H.toFloat(), t.accent, t.deep2, Shader.TileMode.CLAMP) })
-                pill(c, meta.tag, PAD, 120f, t.deep, t.light)
+                pill(c, meta.tag, PAD, 165f, t.deep, t.light)
                 val l = fit(headline, paint(100f, 0xFFFFFFFF.toInt()), w, 640f, 6, 56f)
                 val top = 400f + (H - 640f - l.height) / 2f
                 c.drawText("“", PAD - 16f, top + 150f, paint(420f, 0x40FFFFFF))
                 c.draw(l, PAD, top + 40f)
-                c.drawRect(PAD, H - 200f, W - PAD, H - 196f, fill(0x66FFFFFF))
-                footer(c, meta, 0xDDFFFFFF.toInt(), H - 100f)
+                c.drawRect(PAD, SAFE_BOTTOM - 80f, W - PAD, SAFE_BOTTOM - 76f, fill(0x66FFFFFF))
+                footer(c, meta, 0xDDFFFFFF.toInt(), SAFE_BOTTOM, safe = true)
             }
         }
         return bmp

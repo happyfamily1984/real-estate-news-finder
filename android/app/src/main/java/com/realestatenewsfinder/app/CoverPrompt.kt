@@ -280,7 +280,7 @@ object CoverPrompt {
         val layout = if (versus.isNotEmpty()) cmpLayout else layout0
         val hook = pick(HOOKS)
         val lens = pick(LENSES); val grade = pick(GRADES)
-        val badge = BADGES.filter { it in all }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
+        val badge = BADGES.filter { b -> Regex("(?<![\\d,.])" + Regex.escape(b)).containsMatchIn(all) }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
         val (kicker, head) = split(title)
         val headNums = nums(head)
         // 큰 제목에 이미 있는 숫자만 되풀이하는 줄은 빼고, 다음으로 센 숫자를 강조
@@ -315,7 +315,8 @@ object CoverPrompt {
             appendLine("그 밖의 글자, 영어, 지어낸 숫자, 로고, 워터마크는 넣지 마. 위에 적지 않은 지역 이름(시·구·동)도 글자로 넣지 마.")
             appendLine()
             appendLine("[지킬 것]")
-            appendLine("- 오른쪽 아래 모서리(가로 40%, 세로 10%)는 비워 둬. 계정 표시가 들어가.")
+            appendLine("- 네이버 블로그 목록에서는 이 그림의 가운데 정사각형만 보여(위·아래 10%씩 잘림). 제목·숫자·이름표·배지는 모두 위·아래 끝에서 12% 안쪽에 넣고, 위·아래 10%에는 하늘·바닥 같은 배경 그림만 둬.")
+            appendLine("- 아래 끝에서 12~22% 높이의 오른쪽 40%는 비워 둬. 계정 표시가 들어가.")
             appendLine("- 휴대폰 화면에서 작게 봐도 제목이 바로 읽히게 크게.")
             if (date != null) appendLine("- 기준일은 작아도 빠뜨리지 마. 시세 정보는 언제 기준인지가 가장 중요해.")
             if (nums.any { "→" in it }) appendLine("- '→' 앞뒤 숫자는 둘 다 넣어 비교가 보이게 해 줘.")
@@ -350,9 +351,13 @@ object CoverPrompt {
     }
 
     /** 첨부 이미지에 계정 표시를 얹음 (원본은 그대로 두고 새 그림으로) */
+    /** 4:5 그림에서 네이버 목록(정사각형)으로 잘리는 위·아래 몫 */
+    const val SAFE = 0.1f
+
     fun withMark(img: Bitmap, mark: Watermark.Mark): Bitmap {
         val out = img.copy(Bitmap.Config.ARGB_8888, true)
-        Watermark.corner(Canvas(out), mark, out.width, out.height)
+        // 네이버 블로그 목록은 가운데 정사각형만 보여 줌 → 계정 표시를 그 안쪽에
+        Watermark.corner(Canvas(out), mark, out.width, out.height, bottom = SAFE * out.height + 24f)
         return out
     }
 
