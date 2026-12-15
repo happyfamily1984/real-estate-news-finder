@@ -108,11 +108,11 @@ object Watermark {
     }
 
     /** 카드 오른쪽 아래에 알약 하나 (뉴스 카드 등). width 기준으로 크기를 잡음 */
-    fun corner(c: Canvas, mark: Mark, canvasW: Int, canvasH: Int, margin: Float = 56f) {
+    fun corner(c: Canvas, mark: Mark, canvasW: Int, canvasH: Int, margin: Float = 56f, bottom: Float = margin) {
         if (mark.isEmpty) return
         val h = canvasW * 0.088f
         val w = canvasW * (if (mark.tagline.isNotBlank()) 0.40f else 0.30f)
-        draw(c, mark, RectF(canvasW - margin - w, canvasH - margin - h, canvasW - margin, canvasH - margin))
+        draw(c, mark, RectF(canvasW - margin - w, canvasH - bottom - h, canvasW - margin, canvasH - bottom))
     }
 }
 
