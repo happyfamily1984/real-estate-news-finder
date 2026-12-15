@@ -188,7 +188,7 @@ fun ReportShareScreen(
 }
 
 
-/** 30분마다 보고서함을 확인해 새 보고서가 올라오면 알림 (자동 작성된 블로그 초안이 준비됐을 때 바로 알 수 있게) */
+/** 15분마다 보고서함을 확인해 새 보고서가 올라오면 알림 (자동 작성된 블로그 초안이 준비됐을 때 바로 알 수 있게) */
 class ReportWorker(ctx: Context, params: androidx.work.WorkerParameters) : androidx.work.CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         val list = try { Reports.fetch(applicationContext) } catch (e: Exception) { return Result.retry() }
@@ -201,10 +201,10 @@ class ReportWorker(ctx: Context, params: androidx.work.WorkerParameters) : andro
         const val CHANNEL_ID = "report"
 
         fun schedule(ctx: Context) {
-            val req = androidx.work.PeriodicWorkRequestBuilder<ReportWorker>(30, java.util.concurrent.TimeUnit.MINUTES)
+            val req = androidx.work.PeriodicWorkRequestBuilder<ReportWorker>(15, java.util.concurrent.TimeUnit.MINUTES)
                 .setConstraints(androidx.work.Constraints.Builder().setRequiredNetworkType(androidx.work.NetworkType.CONNECTED).build())
                 .build()
-            androidx.work.WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(WORK_NAME, androidx.work.ExistingPeriodicWorkPolicy.KEEP, req)
+            androidx.work.WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(WORK_NAME, androidx.work.ExistingPeriodicWorkPolicy.UPDATE, req)
         }
 
         /** 처음 보는 보고서 id만 골라 냄. seen이 null(처음 설치)이면 지금 있는 것은 모두 본 것으로 침 */
