@@ -176,7 +176,8 @@ object CoverPrompt {
     }
 
     /** 글에서 표지에 넣을 핵심 숫자 줄 (최대 2개, 줄마다 22자 안팎). 목록 줄(·, -)과 %·금액이 든 줄을 먼저 씀 */
-    fun figures(text: String): List<String> {
+    fun figures(text: String, title: String = "", skip: Set<String> = emptySet()): List<String> {
+        val inTitle = nums(title)
         data class Line(val text: String, val listed: Boolean)
         val lines = text.replace(EMOJI, "").lines().map { raw ->
             val t = raw.trim()
@@ -184,27 +185,43 @@ object CoverPrompt {
         }.filter { it.text.isNotEmpty() && NUM.containsMatchIn(it.text) && !it.text.startsWith("자료") && !it.text.startsWith("#") && !it.text.startsWith("http") && !it.text.startsWith("※") }
         fun short(l: String): String {
             // "라벨: 처음 값 → … → 마지막 값 (+14%)" 꼴은 라벨 + '처음 → 마지막' + 괄호 속 %. 비교(실거래 → 호가)가 둘 다 남게
-            val label = l.substringBefore(':', "").trim().takeIf { ':' in l && it.length <= 12 }
+            val label = l.substringBefore(':', "").replace(Regex("\\(.*?\\)"), "").replace(Regex("\\s+"), " ").trim().takeIf { ':' in l && it.length in 1..16 }
             val rest = if (label != null) l.substringAfter(':') else l
             val pct = Regex("\\(([^)]*%[^)]*)\\)").find(rest)?.groupValues?.get(1)?.let { Regex("[+\\-−]?\\d[\\d.]*(~\\d[\\d.]*)?%").find(it)?.value }
             val plain = rest.replace(Regex("\\(.*?\\)"), "")
             val steps = plain.split('→').map { seg -> NUM.find(seg)?.value?.trim() }
-            val value = if (steps.size >= 2 && steps.first() != null && steps.last() != null) "${steps.first()} → ${steps.last()}" else NUM.find(plain)?.value?.trim() ?: plain.trim().take(10)
+            // 월세는 '보증금/월세'가 같이 보여야 뜻이 통함
+            val rent = Regex("월\\s*(\\d[\\d,]*만)").find(plain)?.groupValues?.get(1)
+            val value = if (steps.size >= 2 && steps.first() != null && steps.last() != null) "${steps.first()} → ${steps.last()}"
+                else NUM.find(plain)?.value?.trim()?.let { v -> if (rent != null && !v.endsWith(rent)) "$v/월 $rent" else v } ?: plain.trim().take(10)
             if (label != null) return listOfNotNull(label, value, pct?.let { "($it)" }).joinToString(" ").take(MAX_FIG)
             if (steps.size >= 2 && steps.first() != null && steps.last() != null) return "$value${pct?.let { " ($it)" }.orEmpty()}"
             if (l.length <= 22) return l
             // 쉼표·마침표로 자르되 숫자 속 점·쉼표(6.3억, 3,000만)는 자르지 않음
             val clause = l.split(Regex("(?<!\\d)[,.]|[,.](?!\\d)")).firstOrNull { NUM.containsMatchIn(it) }?.trim().orEmpty()
             if (clause.length in 1..22) return clause
-            val m = NUM.find(l) ?: return l.take(22)
-            val before = l.substring(0, m.range.first).split(Regex("[\\s,:(]+")).filter { it.isNotBlank() }.takeLast(3).joinToString(" ")
+            val m = NUM.find(plain) ?: return plain.trim().take(22)
+            val before = plain.substring(0, m.range.first).split(Regex("[\\s,:(]+")).filter { it.isNotBlank() }.takeLast(3).joinToString(" ")
             return "$before ${m.value.trim()}".trim().take(24)
         }
         // 변화를 말하는 줄(→, 올랐다, 차이…)과 %가 든 줄이 먼저. 점수가 같으면 뒤쪽(최근) 줄이 먼저
         val change = Regex("→|올|오른|내렸|내린|떨어|벌어|차이|보다|상승|하락|증가|감소|뛰")
-        fun score(l: Line) = (if (change.containsMatchIn(l.text)) 3 else 0) + (if ("%" in l.text) 2 else 0) + (if ("억" in l.text || "만" in l.text) 1 else 0) + (if (l.listed) 1 else 0)
+        // 제목에 나온 숫자가 든 줄이 가장 먼저 (제목의 후킹을 표지 숫자가 받쳐 줌)
+        fun score(l: Line) = (if (inTitle.isNotEmpty() && nums(l.text).any { it in inTitle }) 5 else 0) + (if (change.containsMatchIn(l.text)) 3 else 0) + (if ("%" in l.text) 2 else 0) + (if ("억" in l.text || "만" in l.text) 1 else 0) + (if (l.listed) 1 else 0) - (if ("보증금" in l.text && Regex("월\\s*\\d").containsMatchIn(l.text)) 2 else 0)
         val ranked = lines.withIndex().sortedWith(compareByDescending<IndexedValue<Line>> { score(it.value) }.thenByDescending { it.index }).map { it.value }
-        return ranked.map { short(it.text).trimEnd('.', '!', '?', ' ') }.distinct().take(2)
+        return ranked.map { short(it.text).trimEnd('.', '!', '?', ' ') }.distinct().filter { f -> val n = nums(f); n.isEmpty() || !skip.containsAll(n) }.take(2)
+    }
+
+    private fun nums(t: String) = NUM.findAll(t).map { it.value.replace(Regex("[\\s원]"), "") }.toSet()
+
+    /** 긴 '머리말: 핵심' 제목은 핵심을 큰 제목으로, 머리말은 작은 윗줄로 */
+    fun split(title: String): Pair<String?, String> {
+        val clean = title.replace(EMOJI, "").trim()
+        val i = clean.indexOf(':')
+        if (i <= 0 || clean.length <= MAX_HEAD) return null to headline(clean)
+        val tail = headline(clean.substring(i + 1))
+        val kick = clean.substring(0, i).trim()
+        return if (tail.isNotBlank() && kick.isNotBlank()) kick to tail else null to headline(clean)
     }
 
     /** 표지 프롬프트. seed가 바뀌면 그림 꼴·색·구도·장면이 바뀜 */
@@ -222,8 +239,10 @@ object CoverPrompt {
         val hook = pick(HOOKS)
         val lens = pick(LENSES); val grade = pick(GRADES)
         val badge = BADGES.filter { it in all }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
-        val head = headline(title)
-        val nums = figures(text)
+        val (kicker, head) = split(title)
+        val headNums = nums(head)
+        // 큰 제목에 이미 있는 숫자만 되풀이하는 줄은 빼고, 다음으로 센 숫자를 강조
+        val nums = figures(text, title, skip = headNums)
         val date = asOf?.let { "${it.year}.${"%02d".format(it.monthValue)}.${"%02d".format(it.dayOfMonth)} 기준" }
         return buildString {
             appendLine(opening)
@@ -240,6 +259,7 @@ object CoverPrompt {
             appendLine("[곁들일 것] $extra")
             appendLine()
             appendLine("[이미지 안 글자] 아래 줄만, 한글 맞춤법·띄어쓰기·숫자·쉼표까지 한 글자도 틀리지 않게 그대로 넣어 줘.")
+            if (kicker != null) appendLine("- 윗줄 (제목 위에 작게): \"$kicker\"")
             appendLine("- 큰 제목 (가장 크게, 이미지의 주인공): \"$head\"")
             nums.firstOrNull()?.let { appendLine("- 강조 숫자 (제목 다음으로 크게, 빨강·노랑 같은 강한 색이나 박스로 튀게): \"$it\"") }
             nums.drop(1).forEach { appendLine("- 작은 글씨: \"$it\"") }

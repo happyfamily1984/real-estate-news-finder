@@ -255,5 +255,12 @@ class SummarizerTest {
         assertTrue(hk.contains("[후킹]") && hk.contains("강조 숫자") && hk.contains("배지") && hk.contains("\"신고가\""))
         assertTrue(!CoverPrompt.build("한가람 전세", "· 41㎡ 전세 2억1,000만", 3).contains("배지"))
         assertTrue(CoverPrompt.figures("자료: 2026년\n#태그 3건\n그냥 문장").isEmpty())
+        // 오늘의 실거래: 긴 제목은 '핵심'이 큰 제목, 머리말은 윗줄. 괄호가 깨진 조각("새 계약) 보증금")이 나오면 안 되고, 제목 숫자를 되풀이하지 않음
+        val fr = "- 공작부영 60㎡ 6층 매매: 9억8,000만원 (11/17 계약) (직전 11/2 12층과 같은 금액)\n- 한가람세경 50㎡ 7층 매매: 8억5,000만원 (11/9 계약)\n- 한가람한양 41㎡ 10층 월세(갱신): 보증금 1억원에 월 34만원 (12/14 계약)\n- 한가람한양 41㎡ 2층 월세(새 계약): 보증금 5,000만원에 월 85만원 (12/5 계약)"
+        val ft = "평촌 오늘의 실거래 12/16: 공작부영 60㎡ 매매 9억8,000만"
+        assertEquals("공작부영 60㎡ 6층 매매 9억8,000만", CoverPrompt.figures(fr, ft).first())
+        assertTrue(CoverPrompt.figures(fr).none { ")" in it && "(" !in it })
+        val fp = CoverPrompt.build(ft, fr, 4)
+        assertTrue(fp.contains("\"공작부영 60㎡ 매매 9억8,000만\"") && fp.contains("\"평촌 오늘의 실거래 12/16\"") && fp.contains("\"한가람세경 50㎡ 7층 매매 8억5,000만\""))
     }
 }
