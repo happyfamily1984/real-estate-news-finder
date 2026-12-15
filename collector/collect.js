@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { searchCourt, matchComplex, normalizeItem, fetchDetail } from './auction.js';
 import { readInbox, summarizeListings, listingInsights, suspectPrompt, expectedDate } from './listings.js';
-import { analyze, dealsOf, insights, complexPost, auctionPost, refFor } from './main.js';
+import { analyze, dealsOf, insights, complexPost, auctionPost, refFor, markSeen, freshOf, freshPost } from './main.js';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const opt = {};
@@ -94,6 +94,17 @@ if (cmd === 'molit' || cmd === 'summary') {
   const expected = expectedDate(now);
   const missing = cfg.complexes.filter((c) => (inbox.out[c.id]?.capturedAt ?? '') < expected).map((c) => `${c.name}(${inbox.out[c.id]?.capturedAt?.slice(5) || '없음'})`);
   if (missing.length) notes.push(`네이버 매물 ${expected.slice(5)} 치가 안 들어온 단지: ${missing.join(', ')}`);
+  // 오늘의 실거래: 처음 보는 거래 = 새로 신고된 거래 (본 목록은 main/my-seen.json)
+  const seenFile = join(store.dir, 'main/my-seen.json');
+  // 처음(store에 본 목록이 없을 때)은 config/my-seen-seed.json 에서 시작 (없으면 지금 있는 거래를 모두 '이미 본 것'으로)
+  const seedFile = new URL('../config/my-seen-seed.json', import.meta.url);
+  const seenPrev = existsSync(seenFile) ? JSON.parse(readFileSync(seenFile, 'utf8')) : existsSync(seedFile) ? JSON.parse(readFileSync(seedFile, 'utf8')) : null;
+  const seen = seenPrev?.seen ?? {};
+  // 오피스텔 자료를 못 받은 회차는 오피스텔 거래가 0건이라 표시만 안 될 뿐, 본 목록은 그대로 둠
+  for (const c of cfg.complexes) markSeen(seen, c, dealsOf(c, deals[c.kind]), today, !seenPrev);
+  const fresh = cfg.complexes.flatMap((c) => freshOf(c, dealsOf(c, deals[c.kind]), seen, today));
+  const freshDays = [...new Set(fresh.map((f) => f.firstSeen))].sort().reverse();
+  const freshPosts = freshDays.map((day) => freshPost(fresh.filter((f) => f.firstSeen === day), day, today));
   const complexes = cfg.complexes.map((c) => {
     const a = analyze(c, dealsOf(c, deals[c.kind]), today);
     const has = a.areas.length > 0;
@@ -125,9 +136,10 @@ if (cmd === 'molit' || cmd === 'summary') {
   } catch (e) { notes.push(`경매 정보를 새로 받지 못해 이전 자료를 보여줘요: ${e.message}`); console.log(e.message); }
 
   mkdirSync(join(store.dir, 'main'), { recursive: true });
-  const out = { version: 1, generatedAt: now.toISOString(), today, court: cfg.court.name, notes, complexes: complexes.map((c) => ({ ...c, auctionCount: auctions.filter((a) => a.complexId === c.id && !a.gone).length })), auctions };
+  writeFileSync(seenFile, JSON.stringify({ updatedAt: now.toISOString(), seen }));
+  const out = { version: 1, generatedAt: now.toISOString(), today, court: cfg.court.name, notes, fresh, freshPosts, complexes: complexes.map((c) => ({ ...c, auctionCount: auctions.filter((a) => a.complexId === c.id && !a.gone).length })), auctions };
   writeFileSync(file, JSON.stringify(out));
-  store.index.items = store.index.items.filter((i) => i.path !== 'main/my.json');
+  store.index.items = store.index.items.filter((i) => i.path !== 'main/my.json' && i.path !== 'main/my-seen.json');
   store.index.items.push({ path: 'main/my.json', kind: 'main', label: '메인 단지 분석·경매', count: complexes.length, fetchedAt: now.toISOString() });
   store.prune();
   store.save();

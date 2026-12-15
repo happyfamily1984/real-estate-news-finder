@@ -82,7 +82,39 @@ data class MyAuction(
     }
 }
 
-data class MyData(val generatedAt: String, val today: String, val court: String, val notes: List<String>, val complexes: List<MyComplex>, val auctions: List<MyAuction>) {
+/** 오늘의 실거래: 메인 단지에 새로 신고된 거래 하나. firstSeen = 수집기가 처음 본 날(= 신고가 올라온 날). high가 있으면 신고가(직전 최고) */
+data class MyFresh(
+    val complexId: String, val name: String, val kind: String, val firstSeen: String,
+    val type: String, val date: String, val area: Double, val floor: Int, val price: Long, val deposit: Long, val monthlyRent: Long,
+    val canceled: Boolean, val contractType: String, val prevDate: String?, val prevFloor: Int?, val prevAmount: Long?, val high: Long?,
+) {
+    val typeLabel: String get() = when (type) { "trade" -> "매매"; "jeonse" -> "전세"; else -> "월세" }
+    fun amount(): String = when (type) {
+        "trade" -> DealFmt.manwon(price)
+        "monthly" -> "보증금 " + DealFmt.manwon(deposit) + " / 월 " + monthlyRent + "만"
+        else -> DealFmt.manwon(deposit)
+    }
+    /** 비교 한 줄: 신고가 / 직전 같은 평형보다 얼마 */
+    fun compare(): String? {
+        if (canceled) return "계약 해제 신고"
+        if (high != null) return "신고가 · 직전 최고 ${DealFmt.manwon(high)} 대비 ▲${DealFmt.manwon(price - high)}"
+        val p = prevAmount ?: return null
+        val now = if (type == "trade") price else deposit
+        if (type == "monthly") return null
+        val g = now - p
+        val when_ = "직전 ${prevDate?.drop(5)?.replace('-', '/')} ${prevFloor}층"
+        return if (g == 0L) "${when_}과 같은 금액" else "$when_ ${DealFmt.manwon(p)} 대비 ${if (g > 0) "▲" else "▼"}${DealFmt.manwon(kotlin.math.abs(g))}"
+    }
+}
+
+data class MyData(
+    val generatedAt: String, val today: String, val court: String, val notes: List<String>, val complexes: List<MyComplex>, val auctions: List<MyAuction>,
+    val fresh: List<MyFresh> = emptyList(), val freshPosts: List<Report> = emptyList(),
+) {
+    /** 새 신고가 있었던 날들 (최근 날 먼저) */
+    val freshDays: List<String> get() = fresh.map { it.firstSeen }.distinct().sortedDescending()
+    fun freshOn(day: String) = fresh.filter { it.firstSeen == day }
+    fun freshPost(day: String) = freshPosts.firstOrNull { it.date == day }
     /** 진행 중인 경매 (매각기일 빠른 순) */
     val live: List<MyAuction> get() = auctions.filter { !it.gone }
     val time: Long get() = runCatching { java.time.Instant.parse(generatedAt).toEpochMilli() }.getOrDefault(0L)
@@ -151,7 +183,19 @@ object My {
                 post = o.optJSONObject("post")?.let { Reports.one(it, "auction-$id-${o.optLong("minPrice")}", today) },
             )
         }
-        return MyData(root.str("generatedAt"), today, root.str("court"), strings(root.optJSONArray("notes")), complexes, auctions)
+        val fresh = objects(root.optJSONArray("fresh")).map { f ->
+            val pv = f.optJSONObject("prev")
+            MyFresh(
+                complexId = f.str("complexId"), name = f.str("name"), kind = f.str("kind"), firstSeen = f.str("firstSeen"),
+                type = f.str("type"), date = f.str("date"), area = f.optDouble("area"), floor = f.optInt("floor"),
+                price = f.optLong("price"), deposit = f.optLong("deposit"), monthlyRent = f.optLong("monthlyRent"),
+                canceled = f.optBoolean("canceled"), contractType = f.str("contractType"),
+                prevDate = pv?.str("date"), prevFloor = pv?.optInt("floor"), prevAmount = pv?.let { if (f.str("type") == "trade") it.optLong("price") else it.optLong("deposit") },
+                high = if (f.isNull("high") || !f.has("high")) null else f.optLong("high"),
+            )
+        }
+        val freshPosts = objects(root.optJSONArray("freshPosts")).mapNotNull { o -> Reports.one(o, "fresh-${o.str("date")}", o.str("date")) }
+        return MyData(root.str("generatedAt"), today, root.str("court"), strings(root.optJSONArray("notes")), complexes, auctions, fresh, freshPosts)
     }
 
     private fun deal(d: JSONObject) = MyDeal(d.optString("type"), d.optString("date"), d.optDouble("area"), d.optInt("floor"), d.optLong("price"), d.optLong("deposit"), d.optLong("monthlyRent"), d.optBoolean("canceled"))

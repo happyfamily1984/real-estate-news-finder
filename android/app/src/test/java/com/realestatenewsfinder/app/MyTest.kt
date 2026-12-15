@@ -89,6 +89,19 @@ class MyTest {
     }
 
     @Test
+    fun `오늘의 실거래 - 새로 신고된 거래와 올릴 글`() {
+        val d = My.parse(javaClass.getResource("/my-fresh.json")!!.readText())
+        assertEquals(listOf("2026-12-16", "2026-12-15"), d.freshDays)
+        assertEquals(4, d.freshOn("2026-12-15").size)
+        val high = d.freshOn("2026-12-15").first { it.high != null }
+        assertEquals("한가람신라", high.name); assertEquals(64000L, high.price)
+        assertTrue(high.compare()!!.startsWith("신고가"))
+        val post = d.freshPost("2026-12-15")!!
+        assertTrue(post.title.contains("신고가")); assertTrue(post.cards.isNotEmpty())
+        assertTrue(post.textFor(Platform.OPENTALK).startsWith("안녕하세요"))
+    }
+
+    @Test
     fun `수집기가 실제로 만든 자료도 읽힘`() {
         val f = java.io.File(System.getenv("MY_JSON") ?: return)
         if (!f.exists()) return

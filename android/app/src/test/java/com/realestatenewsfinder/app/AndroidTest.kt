@@ -197,6 +197,18 @@ class AndroidTest {
         java.io.File(app.filesDir, "my.json").delete()
     }
 
+    @Test
+    fun myFresh() {
+        val data = My.parse(javaClass.getResource("/my-fresh.json")!!.readText())
+        compose.setContent { AppTheme(dark = false) { MyScreen(data, null, false, {}, 2, {}, {}, {}) } }
+        compose.onNodeWithText("오늘(12/16) 새로 신고된 실거래 4건").assertExists()
+        compose.onRoot().captureRoboImage("build/screens/my-fresh.png")
+        compose.onNodeWithText("12/15 4").performClick()
+        compose.onNodeWithText("신고가").assertExists()
+        compose.onRoot().captureRoboImage("build/screens/my-fresh-1215.png")
+        Reports.render(app, data.freshPost("2026-12-15")!!).forEachIndexed { i, b -> save("my-fresh-card-${i + 1}", b) }
+    }
+
     /** 내 단지 탭: 수집기가 실제로 만든 자료(2026-11-21)로 화면을 그림 */
     @Test
     fun myScreens() {
