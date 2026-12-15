@@ -139,6 +139,44 @@ object CoverPrompt {
             "가격표가 붙은 아파트 모형들이 나란히 선 장면", "창문 불빛이 켜진 아파트와 떠 있는 숫자 말풍선", "공원 너머로 보이는 아파트 단지의 오후")
     }
 
+    /** 비교 글이면 그림 자체가 대비가 되게 (반반 화면, 높이가 다른 건물 막대, 시상대…) */
+    val COMPARE_SCENES = listOf(
+        "화면을 세로로 반 갈라 한쪽은 밝고 활기찬 아파트, 다른 쪽은 어둡고 가라앉은 아파트로 정반대 분위기",
+        "높이가 서로 다른 아파트 건물들이 막대그래프처럼 나란히 서서, 건물 높이가 곧 숫자 크기",
+        "1·2·3등 시상대 위에 각각 아파트 모형이 올라선 장면, 꼴찌는 시상대 아래 바닥에",
+        "커다란 저울 양쪽에 아파트 모형, 한쪽으로 확 기운 저울",
+        "결승선을 먼저 통과하는 아파트와 한참 뒤처진 아파트의 달리기 경주",
+        "같은 출발선에서 하나는 로켓처럼 치솟고 하나는 아래로 꺾이는 두 개의 굵은 화살표",
+        "엘리베이터 층수 표시판처럼 대상마다 다른 층에 멈춘 숫자판이 나란히",
+    )
+
+    val COMPARE_LAYOUTS = listOf(
+        "맨 위에 제목, 그 아래 화면 전체를 비교 그림으로 (대상들이 가로로 나란히)",
+        "가운데 굵은 'VS' 선으로 좌우를 가르고 제목은 맨 위 띠에",
+        "왼쪽에서 오른쪽으로 순위대로 늘어선 비교 그림, 제목은 위쪽 3분의 1",
+        "위쪽 절반은 제목과 강조 숫자, 아래쪽 절반은 대상들을 한 줄로 세운 비교 그림",
+    )
+
+    /** 글에서 비교 대상과 숫자를 뽑음: '- 평촌 3.3㎡당: 3,524만 → 5,017만 (+42.4%)' → "평촌 +42%". 제목의 'A vs B'도 */
+    fun compares(title: String, text: String): List<String> {
+        val out = linkedMapOf<String, String>()
+        val line = Regex("^[-·•]?\\s*([가-힣A-Za-z]{2,6})(?:\\s+[^:]{0,10})?:[^\\n]*?\\(([+\\-−]?\\d[\\d.]*)%\\)")
+        for (raw in text.lines()) {
+            val m = line.find(raw.trim()) ?: continue
+            val name = m.groupValues[1]
+            if (name in out) break // 같은 이름이 다시 나오면 다음 표가 시작된 것
+            val v = m.groupValues[2].replace('−', '-').toDoubleOrNull() ?: continue
+            out[name] = (if (v > 0) "+" else if (v < 0) "−" else "") + "%.0f".format(kotlin.math.abs(v)) + "%"
+        }
+        if (out.size >= 2) {
+            val l = out.entries.toList()
+            val pick = if (l.size <= 3) l else listOf(l[0], l[1], l.last())
+            return pick.map { "${it.key} ${it.value}" }
+        }
+        val vs = title.replace(EMOJI, "").split(Regex("\\s+(vs|VS|대)\\s+"))
+        return if (vs.size == 2) vs.map { it.substringAfter(':').replace(Regex("\\(.*?\\)"), "").trim().take(14).trim() } else emptyList()
+    }
+
     /** 지역이 드러나는 배경 (실제 건물을 똑같이 그리지는 않게) */
     private fun place(all: String): String = when {
         Regex("평촌|관양|안양|한가람|공작부영|아크로타워|더퍼스트").containsMatchIn(all) -> "안양 평촌역 일대 고층 아파트·오피스텔이 있는 도시 풍경 (실제 건물을 똑같이 그리지 말고 분위기만)"
@@ -233,9 +271,13 @@ object CoverPrompt {
         val r = java.util.Random(seed.toLong() * 2654435761L)
         fun <T> pick(l: List<T>) = l[r.nextInt(l.size)]
         val opening = pick(OPENINGS)
-        val style = pick(STYLES); val palette = pick(PALETTES); val layout = pick(LAYOUTS)
+        val style = pick(STYLES); val palette = pick(PALETTES); val layout0 = pick(LAYOUTS)
         val mood = pick(MOODS); val light = pick(LIGHTS); val view = pick(VIEWS); val font = pick(FONTS); val extra = pick(EXTRAS)
-        val scene = pick(scenes(all))
+        val versus = compares(title, text)
+        val cmpScene = pick(COMPARE_SCENES)
+        val cmpLayout = pick(COMPARE_LAYOUTS)
+        val scene = if (versus.isNotEmpty()) cmpScene else pick(scenes(all))
+        val layout = if (versus.isNotEmpty()) cmpLayout else layout0
         val hook = pick(HOOKS)
         val lens = pick(LENSES); val grade = pick(GRADES)
         val badge = BADGES.filter { it in all }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
@@ -257,16 +299,20 @@ object CoverPrompt {
             appendLine("[구도] $layout. 여백과 정렬을 그리드에 맞춰 정돈하고, 시선이 제목 → 강조 숫자 → 기준일 순으로 흐르게.")
             appendLine("[후킹] $hook. 피드를 넘기다 손가락이 멈추는 첫 이미지로, 점잖은 보고서 표지가 아니라 눈에 확 띄게.")
             appendLine("[곁들일 것] $extra")
+            if (versus.isNotEmpty()) {
+                appendLine("[비교] 비교하는 글이라 글씨가 아니라 그림만 봐도 대비가 한눈에 보여야 해. 대상마다 크기·높이·색을 숫자 크기 순서대로 확실히 다르게, 마이너스는 아래로 꺾이게. 같은 모양을 나란히 놓아 차이가 바로 보이게.")
+            }
             appendLine()
             appendLine("[이미지 안 글자] 아래 줄만, 한글 맞춤법·띄어쓰기·숫자·쉼표까지 한 글자도 틀리지 않게 그대로 넣어 줘.")
             if (kicker != null) appendLine("- 윗줄 (제목 위에 작게): \"$kicker\"")
             appendLine("- 큰 제목 (가장 크게, 이미지의 주인공): \"$head\"")
             nums.firstOrNull()?.let { appendLine("- 강조 숫자 (제목 다음으로 크게, 빨강·노랑 같은 강한 색이나 박스로 튀게): \"$it\"") }
             nums.drop(1).forEach { appendLine("- 작은 글씨: \"$it\"") }
+            if (versus.isNotEmpty()) appendLine("- 비교 이름표 (그림 속 각 대상 바로 옆이나 위에 하나씩): " + versus.joinToString(", ") { "\"$it\"" })
             if (badge != null) appendLine("- 배지 (도장·스티커처럼 살짝 기울여 붙이기): \"$badge\"")
             if (date != null) appendLine("- 기준일 (작게, 한쪽 구석에 꼭): \"$date\"")
             appendLine("[글씨체] 제목은 $font. 글자는 또렷한 벡터 품질로, 획이 번지거나 깨지지 않게. 글자 뒤에 대비가 충분해 작은 화면에서도 바로 읽히게.")
-            appendLine("그 밖의 글자, 영어, 지어낸 숫자, 로고, 워터마크는 넣지 마. 지역 이름(시·구·동)도 글자로 넣지 마.")
+            appendLine("그 밖의 글자, 영어, 지어낸 숫자, 로고, 워터마크는 넣지 마. 위에 적지 않은 지역 이름(시·구·동)도 글자로 넣지 마.")
             appendLine()
             appendLine("[지킬 것]")
             appendLine("- 오른쪽 아래 모서리(가로 40%, 세로 10%)는 비워 둬. 계정 표시가 들어가.")
