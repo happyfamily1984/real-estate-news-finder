@@ -270,6 +270,11 @@ class SummarizerTest {
         val fr = "- 공작부영 60㎡ 6층 매매: 9억8,000만원 (11/17 계약) (직전 11/2 12층과 같은 금액)\n- 한가람세경 50㎡ 7층 매매: 8억5,000만원 (11/9 계약)\n- 한가람한양 41㎡ 10층 월세(갱신): 보증금 1억원에 월 34만원 (12/14 계약)\n- 한가람한양 41㎡ 2층 월세(새 계약): 보증금 5,000만원에 월 85만원 (12/5 계약)"
         val ft = "평촌 오늘의 실거래 12/16: 공작부영 60㎡ 매매 9억8,000만"
         assertEquals("공작부영 60㎡ 6층 매매 9억8,000만", CoverPrompt.figures(fr, ft).first())
+        // 화살표 앞은 '직전 값'을 씀 (같은 값 → 같은 값 표지 방지)
+        val dd = "- 한가람(신라) 38㎡ 4층 (11/27): 5억3,000만원. 직전 5억6,000만원(10/31, 11층) → 5억3,000만원\n- 한가람(세경) 50㎡ 7층 (11/9): 8억5,000만원. 직전 8억5,000만원 → 8억5,000만원"
+        val df = CoverPrompt.figures(dd, "평촌 실거래 데일리")
+        assertTrue(df.toString(), df.contains("한가람 38㎡ 4층 5억6,000만 → 5억3,000만"))
+        assertTrue(df.toString(), df.none { Regex("(\\S+) → \\1").containsMatchIn(it) })
         assertTrue(CoverPrompt.figures(fr).none { ")" in it && "(" !in it })
         val fp = CoverPrompt.build(ft, fr, 4)
         assertTrue(fp.contains("\"공작부영 60㎡ 매매 9억8,000만\"") && fp.contains("\"평촌 오늘의 실거래 12/16\"") && fp.contains("\"한가람세경 50㎡ 7층 매매 8억5,000만\""))

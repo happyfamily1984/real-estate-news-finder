@@ -8,7 +8,7 @@
 - `DATE` = 오늘(한국). id는 `<DATE>-daily`. 이미 있으면 `<DATE>-daily2`.
 
 ## 1. 어제 새로 신고된 거래 찾기 (6개 단지)
-- 아파트: `collector/molit.js`의 `fetchMonth(api, '41173', ym, { key: '' })`로 trade·rent 최근 6개월, `aptNm`이 `한가람(세경)`·`한가람(신라)`·`한가람(한양)`·`공작아파트`인 것만.
+- 아파트: `collector/molit.js`의 `fetchMonth(api, '41173', ym, { key: '' })`로 trade·rent 최근 6개월, `aptNm`이 `한가람(세경)`·`한가람(신라)`·`한가람(한양)`·`공작아파트`인 것만. 글·카드·스레드에는 `공작아파트`를 **공작부영**으로 바꿔 씀.
 - 오피스텔: `store` 브랜치 `molit/offi-trade/41173/<ym>.json`, `molit/offi-rent/41173/<ym>.json`(최근 6개월)의 `rows` 중 `aptNm`이 `힐스테이트 평촌역 더 퍼스트`·`평촌아크로타워`.
 - `pickle/state/daily-deals.json`(지난 실행 때 본 거래)과 비교해 처음 보이는 거래 = **어제 새로 신고된 거래**. 비교 열쇠: type·aptNm·area·floor·date·price·deposit·monthlyRent·canceled.
 - 받은 자료가 지난번보다 눈에 띄게 적으면(중계 서버가 덜 준 것) 한 번 더 받고, 그래도 적으면 새 거래 0건으로 보고 상태 파일은 덮어쓰지 않음.
