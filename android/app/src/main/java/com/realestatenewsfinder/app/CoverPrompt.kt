@@ -220,7 +220,7 @@ object CoverPrompt {
         val lines = text.replace(EMOJI, "").lines().map { raw ->
             val t = raw.trim()
             Line(t.trimStart('·', '-', '•', '✔', '■', '▶', '◆', '▣', '→', ' ').trim(), t.isNotEmpty() && t[0] in "·-•✔")
-        }.filter { it.text.isNotEmpty() && NUM.containsMatchIn(it.text) && !it.text.startsWith("자료") && !it.text.startsWith("#") && !it.text.startsWith("http") && !it.text.startsWith("※") }
+        }.filter { it.text.isNotEmpty() && NUM.containsMatchIn(it.text) && !GLOSS.containsMatchIn(it.text) && !it.text.startsWith("자료") && !it.text.startsWith("#") && !it.text.startsWith("http") && !it.text.startsWith("※") }
         fun short(l: String): String {
             // "라벨: 처음 값 → … → 마지막 값 (+14%)" 꼴은 라벨 + '처음 → 마지막' + 괄호 속 %. 비교(실거래 → 호가)가 둘 다 남게
             val label = l.substringBefore(':', "").replace(Regex("\\(.*?\\)"), "").replace(Regex("\\s+"), " ").trim().takeIf { ':' in l && it.length in 1..16 }
@@ -253,12 +253,25 @@ object CoverPrompt {
         return ranked.map { short(it.text).trimEnd('.', '!', '?', ' ') }.distinct().filter { f -> val n = nums(f); n.isEmpty() || !skip.containsAll(n) }.take(2)
     }
 
+    /** 용어 풀이 줄 ("식: 대출 한도 = …", "내 돈: …", "뜻: …"). 표지에 "식 6억"처럼 뜻 없는 숫자가 나오지 않게 뺌 */
+    private val GLOSS = Regex("^(뜻|식|계산식|공식|예|예시|내 돈|의미|주의)\\s*:")
+
+    /** 긴 제목의 쉼표 뒤 (후킹 부분): "평촌 리모델링 한가람세경 8억4천, 연봉 5천이면 현금 6억4천" → 큰 제목은 앞, 이건 강조 숫자로 */
+    fun rest(title: String): String? {
+        val clean = title.replace(EMOJI, "").replace(Regex("\\(.*?\\)"), "").replace(Regex("\\s+"), " ").trim()
+        if (':' in clean || clean.length <= MAX_HEAD) return null
+        val i = Regex("(?<!\\d),|,(?!\\d)").find(clean)?.range?.first ?: return null
+        val head = clean.substring(0, i).trim(); val tail = clean.substring(i + 1).trim()
+        return tail.takeIf { head.length in 6..MAX_HEAD && tail.isNotBlank() && tail.length <= MAX_FIG }
+    }
+
     private fun nums(t: String) = NUM.findAll(t).map { it.value.replace(Regex("[\\s원]"), "") }.toSet()
 
     /** 긴 '머리말: 핵심' 제목은 핵심을 큰 제목으로, 머리말은 작은 윗줄로 */
     fun split(title: String): Pair<String?, String> {
         val clean = title.replace(EMOJI, "").trim()
         val i = clean.indexOf(':')
+        if (i <= 0 && rest(clean) != null) return null to headline(clean.substring(0, Regex("(?<!\\d),|,(?!\\d)").find(clean)!!.range.first))
         if (i <= 0 || clean.length <= MAX_HEAD) return null to headline(clean)
         val tail = headline(clean.substring(i + 1))
         val kick = clean.substring(0, i).trim()
@@ -287,7 +300,7 @@ object CoverPrompt {
         val (kicker, head) = split(title)
         val headNums = nums(head)
         // 큰 제목에 이미 있는 숫자만 되풀이하는 줄은 빼고, 다음으로 센 숫자를 강조
-        val nums = figures(text, title, skip = headNums)
+        val nums = (listOfNotNull(rest(title)) + figures(text, title, skip = headNums + rest(title)?.let { nums(it) }.orEmpty())).distinct().take(2)
         val date = asOf?.let { "${it.year}.${"%02d".format(it.monthValue)}.${"%02d".format(it.dayOfMonth)} 기준" }
         return buildString {
             appendLine(opening)
