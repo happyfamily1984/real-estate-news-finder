@@ -57,7 +57,12 @@ data class Report(
 }
 
 object Reports {
-    private fun strings(a: org.json.JSONArray?) = (0 until (a?.length() ?: 0)).map { a!!.optString(it) }.filter { it.isNotBlank() }
+    /** 문자열 목록. {"name","url"} 꼴 출처도 "이름 주소" 글자로 바꿈 (그냥 두면 JSON 글자가 그대로 보임) */
+    internal fun strings(a: org.json.JSONArray?) = (0 until (a?.length() ?: 0)).map { i ->
+        a!!.optJSONObject(i)?.let { o ->
+            listOf(o.optString("name").ifBlank { o.optString("title") }, o.optString("url")).filter { it.isNotBlank() }.joinToString(" ")
+        } ?: a.optString(i)
+    }.map { it.trim() }.filter { it.isNotBlank() }
 
     /** 보고서 하나 (보고서함, 내 단지의 단지 분석·경매 글이 같은 꼴을 씀). 제목이 없으면 null */
     fun one(o: JSONObject, fallbackId: String, fallbackDate: String = ""): Report? {
