@@ -2,6 +2,7 @@ package com.realestatenewsfinder.app
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -270,6 +271,13 @@ class SummarizerTest {
         val fr = "- 공작부영 60㎡ 6층 매매: 9억8,000만원 (11/17 계약) (직전 11/2 12층과 같은 금액)\n- 한가람세경 50㎡ 7층 매매: 8억5,000만원 (11/9 계약)\n- 한가람한양 41㎡ 10층 월세(갱신): 보증금 1억원에 월 34만원 (12/14 계약)\n- 한가람한양 41㎡ 2층 월세(새 계약): 보증금 5,000만원에 월 85만원 (12/5 계약)"
         val ft = "평촌 오늘의 실거래 12/16: 공작부영 60㎡ 매매 9억8,000만"
         assertEquals("공작부영 60㎡ 6층 매매 9억8,000만", CoverPrompt.figures(fr, ft).first())
+        // 용어 풀이 줄(식:/내 돈:)은 표지에 안 씀, 쉼표 뒤 후킹은 강조 숫자로
+        val segT = "평촌 리모델링 한가람세경 8억4천, 연봉 5천이면 현금 6억4천"
+        val segB = "- 식: 대출 한도 = 집값 × LTV\n- 내 돈: 조정대상지역에서 2주택이 되면 8%로 뛰어 약 6,720만원이 됩니다.\n- 식: 6억원 이하 1%, 9억원 초과 3%\n- 연봉 5,000만원: 약 2억2,713만원\n- 연봉 1억원: 약 5억3,172만원"
+        val segP = CoverPrompt.build(segT, segB, 3)
+        assertTrue(segP, segP.contains("큰 제목 (가장 크게, 이미지의 주인공): \"평촌 리모델링 한가람세경 8억4천\""))
+        assertTrue(segP, segP.contains("강조 숫자 (제목 다음으로 크게, 빨강·노랑 같은 강한 색이나 박스로 튀게): \"연봉 5천이면 현금 6억4천\""))
+        assertFalse(segP, segP.contains("식 6억") || segP.contains("내 돈"))
         // 화살표 앞은 '직전 값'을 씀 (같은 값 → 같은 값 표지 방지)
         val dd = "- 한가람(신라) 38㎡ 4층 (11/27): 5억3,000만원. 직전 5억6,000만원(10/31, 11층) → 5억3,000만원\n- 한가람(세경) 50㎡ 7층 (11/9): 8억5,000만원. 직전 8억5,000만원 → 8억5,000만원"
         val df = CoverPrompt.figures(dd, "평촌 실거래 데일리")
