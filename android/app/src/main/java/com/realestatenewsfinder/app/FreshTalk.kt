@@ -1,0 +1,96 @@
+package com.realestatenewsfinder.app
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+
+/**
+ * 메인 6개 단지에 새 실거래가 뜨면 "오픈톡에 올리기" 알림. 누르면 카카오톡 공유 화면이 글이 담긴 채로 열림
+ * (공식 공유 기능만 씀: 방을 고르고 보내기는 직접 누름).
+ */
+object FreshTalk {
+    const val CHANNEL_ID = "fresh-talk"
+    private const val NOTIFY_ID = 7301
+
+    /** 이미 알림을 보낸 거래 표시 */
+    fun stamp(f: MyFresh) = "${f.complexId}|${f.type}|${f.date}|${f.area}|${f.floor}|${f.price}|${f.deposit}|${f.monthlyRent}|${f.canceled}"
+
+    /** 거래 한 줄: "공작부영 60㎡ 6층 매매 9억8,000만 (11/17)" */
+    fun line(f: MyFresh): String {
+        val amount = when (f.type) {
+            "trade" -> money(f.price)
+            "jeonse" -> money(f.deposit)
+            else -> "${money(f.deposit)}/월 ${"%,d".format(f.monthlyRent)}만"
+        }
+        val kind = f.typeLabel + when { f.contractType.contains("갱신") -> "(갱신)"; f.type != "trade" && f.contractType.contains("신규") -> "(신규)"; else -> "" }
+        val d = f.date.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
+        val tag = when {
+            f.canceled -> " 해제"
+            f.high != null -> " 🔺신고가"
+            else -> ""
+        }
+        return "${f.name} ${f.area.toInt()}㎡ ${f.floor}층 $kind $amount ($d)$tag"
+    }
+
+    /** 직전 같은 평형과 비교 (짧게). 없으면 null */
+    fun sub(f: MyFresh): String? {
+        if (f.canceled || f.type == "monthly") return null
+        val now = if (f.type == "trade") f.price else f.deposit
+        f.high?.let { return "직전 최고 ${money(it)}" }
+        val p = f.prevAmount ?: return null
+        val g = now - p
+        return if (g == 0L) "직전과 같음" else "직전 ${money(p)} ${if (g > 0) "▲" else "▼"}${money(kotlin.math.abs(g))}"
+    }
+
+    /** 오픈톡에 올릴 글: 머리줄 + 거래 줄 + 출처 한 줄. 인사·경어체 없이 내용만 */
+    fun text(list: List<MyFresh>, day: String): String = buildString {
+        val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
+        appendLine("[평촌 새 실거래 $md · ${list.size}건]")
+        list.sortedWith(compareBy({ it.type != "trade" }, { it.name })).forEach { f ->
+            appendLine("• ${line(f)}")
+            sub(f)?.let { appendLine("  └ $it") }
+        }
+        append("자료: 국토교통부 실거래가")
+    }
+
+    /** "9억8,000만" 꼴 (표지·글과 같은 꼴) */
+    fun money(v: Long): String {
+        val eok = v / 10000; val rest = v % 10000
+        return when { eok > 0 && rest > 0 -> "${eok}억${"%,d".format(rest)}만"; eok > 0 -> "${eok}억"; else -> "${"%,d".format(rest)}만" }
+    }
+
+    /** 카카오톡 공유 화면 (카카오톡이 없으면 일반 공유 창) */
+    fun shareIntent(ctx: Context, text: String): Intent {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        val kakao = Intent(send).setPackage(Platform.OPENTALK.pkg)
+        val ok = runCatching { ctx.packageManager.getLaunchIntentForPackage(Platform.OPENTALK.pkg) != null }.getOrDefault(false)
+        return (if (ok) kakao else Intent.createChooser(send, "오픈톡에 올리기")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    /** 새로 뜬 거래를 찾아 알림. 처음 실행 때는 표시만 하고 알림은 안 보냄 */
+    fun check(ctx: Context, data: MyData): List<MyFresh> {
+        val prefs = Prefs(ctx)
+        val seen = prefs.freshSeen
+        prefs.freshSeen = (seen.orEmpty() + data.fresh.map { stamp(it) }).let { all -> all.toList().takeLast(400).toSet() }
+        if (seen == null || !prefs.freshTalk) return emptyList()
+        val news = data.fresh.filter { stamp(it) !in seen }
+        if (news.isEmpty() || !HotPostWorker.canNotify(ctx)) return news
+        val day = news.maxOf { it.firstSeen }.ifBlank { data.today }
+        val text = text(news, day)
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "새 실거래 오픈톡 알림", NotificationManager.IMPORTANCE_HIGH))
+        val tap = PendingIntent.getActivity(ctx, NOTIFY_ID, shareIntent(ctx, text), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = NotificationCompat.Builder(ctx, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notify).setColor(0xFFFEE500.toInt())
+            .setContentTitle("새 실거래 ${news.size}건 · 눌러서 오픈톡에 올리기")
+            .setContentText(line(news.first()))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(tap).setAutoCancel(true).build()
+        try { NotificationManagerCompat.from(ctx).notify(NOTIFY_ID, n) } catch (_: SecurityException) {}
+        return news
+    }
+}

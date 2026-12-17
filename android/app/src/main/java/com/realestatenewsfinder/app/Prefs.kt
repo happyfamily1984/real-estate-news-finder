@@ -186,6 +186,14 @@ class Prefs(ctx: Context) {
     var reportSeen: Set<String>?
         get() = sp.getStringSet("reportSeen", null)
         set(v) = sp.edit().putStringSet("reportSeen", v).apply()
+    /** 오픈톡 알림을 보낸 새 실거래 표시. null이면 처음 */
+    var freshSeen: Set<String>?
+        get() = sp.getStringSet("freshSeen", null)
+        set(v) = sp.edit().putStringSet("freshSeen", v).apply()
+    /** 새 실거래 오픈톡 알림 켜기 (기본 켬) */
+    var freshTalk: Boolean
+        get() = sp.getBoolean("freshTalk", true)
+        set(v) = sp.edit().putBoolean("freshTalk", v).apply()
     var auctionSeen: Set<String>?
         get() = sp.getStringSet("auctionSeen", null)
         set(v) = sp.edit().putStringSet("auctionSeen", v).apply()

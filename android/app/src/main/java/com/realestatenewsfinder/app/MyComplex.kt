@@ -240,11 +240,12 @@ object My {
     ).joinToString("\n")
 }
 
-/** 3시간마다 내 단지 자료를 받아, 메인 단지의 새 경매 물건을 알림으로 띄움 */
+/** 1시간마다 내 단지 자료를 받아, 메인 단지의 새 경매 물건과 새 실거래(오픈톡 올리기)를 알림으로 띄움 */
 class AuctionWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         val data = try { My.fetch(applicationContext) } catch (e: Exception) { return Result.retry() }
         check(applicationContext, data)
+        runCatching { FreshTalk.check(applicationContext, data) }
         return Result.success()
     }
 
@@ -253,10 +254,10 @@ class AuctionWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         const val CHANNEL_ID = "auction"
 
         fun schedule(ctx: Context) {
-            val req = PeriodicWorkRequestBuilder<AuctionWorker>(3, TimeUnit.HOURS)
+            val req = PeriodicWorkRequestBuilder<AuctionWorker>(1, TimeUnit.HOURS)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
-            WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, req)
+            WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, req)
         }
 
         /** 새 경매를 찾아 알림. 반환값: 알림 대상 (앱 화면에서 받아 왔을 때도 같이 씀) */

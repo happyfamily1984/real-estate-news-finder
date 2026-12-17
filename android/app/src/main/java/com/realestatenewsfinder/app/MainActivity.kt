@@ -247,7 +247,7 @@ fun App() {
     fun refreshMy(then: (MyData) -> Unit = {}) {
         scope.launch {
             myLoading = true
-            try { val d = My.fetch(ctx); my = d; myError = null; AuctionWorker.check(ctx, d); then(d) } catch (e: Exception) { myError = e.message ?: "불러오기 실패" }
+            try { val d = My.fetch(ctx); my = d; myError = null; AuctionWorker.check(ctx, d); runCatching { FreshTalk.check(ctx, d) }; then(d) } catch (e: Exception) { myError = e.message ?: "불러오기 실패" }
             myLoading = false
         }
     }
