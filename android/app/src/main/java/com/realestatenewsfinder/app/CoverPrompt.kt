@@ -227,7 +227,10 @@ object CoverPrompt {
             val rest = if (label != null) l.substringAfter(':') else l
             val pct = Regex("\\(([^)]*%[^)]*)\\)").find(rest)?.groupValues?.get(1)?.let { Regex("[+\\-−]?\\d[\\d.]*(~\\d[\\d.]*)?%").find(it)?.value }
             val plain = rest.replace(Regex("\\(.*?\\)"), "")
-            val steps = plain.split('→').map { seg -> NUM.find(seg)?.value?.trim() }
+            // 화살표 바로 앞 숫자가 '처음 값' (앞쪽 숫자는 오늘 값일 수 있음: "5억3,000만원. 직전 5억6,000만원 → 5억3,000만원")
+            val segs = plain.split('→')
+            val steps = segs.mapIndexed { i, seg -> (if (i == 0) NUM.findAll(seg).lastOrNull() else NUM.find(seg))?.value?.trim() }
+                .let { st -> if (st.size >= 2 && st.first() != null && st.first() == st.last()) listOf(st.last()) else st }
             // 월세는 '보증금/월세'가 같이 보여야 뜻이 통함
             val rent = Regex("월\\s*(\\d[\\d,]*만)").find(plain)?.groupValues?.get(1)
             val value = if (steps.size >= 2 && steps.first() != null && steps.last() != null) "${steps.first()} → ${steps.last()}"
