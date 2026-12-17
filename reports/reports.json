@@ -114,46 +114,16 @@
         }
       ],
       "sources": [
-        {
-          "name": "국토교통부 아파트 매매·전월세 실거래가 (2026-12-17 받음, 매매 11/30·전세 12/16 계약분까지)",
-          "url": "https://rt.molit.go.kr/"
-        },
-        {
-          "name": "데일리하우징 (2026-06-16) 민백블럭 용적률 상향, 비례율 106%대",
-          "url": "https://www.dailyhousing.kr/news/articleView.html?idxno=358"
-        },
-        {
-          "name": "위클리한국주택경제신문 (2025-08-27) 민백블럭 특별정비계획 설명회",
-          "url": "https://www.arunews.com/news/articleView.html?idxno=50301"
-        },
-        {
-          "name": "하우징헤럴드 (2026-11-03) 선도지구 시공자 선정",
-          "url": "https://www.housingherald.co.kr/news/articleView.html?idxno=63273"
-        },
-        {
-          "name": "디벨로퍼뉴스 (2026-12-10) 민백블럭 시공사 선정 절차",
-          "url": "https://www.dpnews.co.kr/news/articleView.html?idxno=2933"
-        },
-        {
-          "name": "MTN (2026-12-11) 건설사 올해 성적표·내년 전망",
-          "url": "https://news.mtn.co.kr/article/2026121102404856253"
-        },
-        {
-          "name": "입찰빈자리 한국자산신탁 진행 공고 (나라장터 공공데이터, 2026-12-17 조회)",
-          "url": "https://ipchal.kr/org/%ED%95%9C%EA%B5%AD%EC%9E%90%EC%82%B0%EC%8B%A0%ED%83%81(%EC%A3%BC)"
-        },
-        {
-          "name": "땅집고 (2026-10-20) 평촌 재건축 상가 소유주 반발",
-          "url": "https://realty.chosun.com/site/data/html_dir/2026/10/19/2026101902763.html"
-        },
-        {
-          "name": "Sky Rich Dad (2026-11-05) 1기 신도시 재건축 상가 산정비율",
-          "url": "https://www.skyrichdad.com/new-town-reconstruction-commercial-owners.html"
-        },
-        {
-          "name": "디벨로퍼뉴스 (2026-07-15) 민백블럭 전체회의",
-          "url": "https://www.dpnews.co.kr/news/articleView.html?idxno=2091"
-        }
+        "국토교통부 아파트 매매·전월세 실거래가 (2026-12-17 받음, 매매 11/30·전세 12/16 계약분까지) https://rt.molit.go.kr/",
+        "데일리하우징 (2026-06-16) 민백블럭 용적률 상향, 비례율 106%대 https://www.dailyhousing.kr/news/articleView.html?idxno=358",
+        "위클리한국주택경제신문 (2025-08-27) 민백블럭 특별정비계획 설명회 https://www.arunews.com/news/articleView.html?idxno=50301",
+        "하우징헤럴드 (2026-11-03) 선도지구 시공자 선정 https://www.housingherald.co.kr/news/articleView.html?idxno=63273",
+        "디벨로퍼뉴스 (2026-12-10) 민백블럭 시공사 선정 절차 https://www.dpnews.co.kr/news/articleView.html?idxno=2933",
+        "MTN (2026-12-11) 건설사 올해 성적표·내년 전망 https://news.mtn.co.kr/article/2026121102404856253",
+        "입찰빈자리 한국자산신탁 진행 공고 (나라장터 공공데이터, 2026-12-17 조회) https://ipchal.kr/org/%ED%95%9C%EA%B5%AD%EC%9E%90%EC%82%B0%EC%8B%A0%ED%83%81(%EC%A3%BC)",
+        "땅집고 (2026-10-20) 평촌 재건축 상가 소유주 반발 https://realty.chosun.com/site/data/html_dir/2026/10/19/2026101902763.html",
+        "Sky Rich Dad (2026-11-05) 1기 신도시 재건축 상가 산정비율 https://www.skyrichdad.com/new-town-reconstruction-commercial-owners.html",
+        "디벨로퍼뉴스 (2026-07-15) 민백블럭 전체회의 https://www.dpnews.co.kr/news/articleView.html?idxno=2091"
       ]
     },
     {
@@ -225,42 +195,15 @@
         }
       ],
       "sources": [
-        {
-          "name": "국토교통부 아파트 매매 실거래가 (12/16 받음)",
-          "url": "https://rt.molit.go.kr/"
-        },
-        {
-          "name": "디벨로퍼뉴스 (2026-12-10) 평촌 민백블럭 시공사 선정 절차",
-          "url": "https://www.dpnews.co.kr/news/articleView.html?idxno=2933"
-        },
-        {
-          "name": "위클리한국주택경제신문 (2026-12-04)",
-          "url": "https://www.arunews.com/news/articleView.html?idxno=70381"
-        },
-        {
-          "name": "SBS Biz·서플 (2026-10-06) 1기 신도시 재건축 상가 패싱",
-          "url": "https://supple.kr/news/cmuwhrlph007yafh7catt8xt4"
-        },
-        {
-          "name": "경인일보 (2026-04-28) 귀인·민백블록 사업시행자 지정 고시",
-          "url": "https://www.kyeongin.com/article/1762669"
-        },
-        {
-          "name": "머니투데이 (2026-04-28) 한국자산신탁 민간 최초 사업시행자",
-          "url": "https://www.mt.co.kr/estate/2026/04/28/2026042810473429482"
-        },
-        {
-          "name": "대한경제 (2026-07-09) 평촌 A-18 설계 수주전",
-          "url": "https://m.dnews.co.kr/m_home/view.jsp?idxno=202607091544387510610"
-        },
-        {
-          "name": "하우징헤럴드 (2026-11-03) 선도지구 시공자 선정",
-          "url": "https://www.housingherald.co.kr/news/articleView.html?idxno=63273"
-        },
-        {
-          "name": "땅집고 유튜브 「추PD가 간다」 평촌 민백지구 편",
-          "url": "https://www.youtube.com/@ddangzipgo"
-        }
+        "국토교통부 아파트 매매 실거래가 (12/16 받음) https://rt.molit.go.kr/",
+        "디벨로퍼뉴스 (2026-12-10) 평촌 민백블럭 시공사 선정 절차 https://www.dpnews.co.kr/news/articleView.html?idxno=2933",
+        "위클리한국주택경제신문 (2026-12-04) https://www.arunews.com/news/articleView.html?idxno=70381",
+        "SBS Biz·서플 (2026-10-06) 1기 신도시 재건축 상가 패싱 https://supple.kr/news/cmuwhrlph007yafh7catt8xt4",
+        "경인일보 (2026-04-28) 귀인·민백블록 사업시행자 지정 고시 https://www.kyeongin.com/article/1762669",
+        "머니투데이 (2026-04-28) 한국자산신탁 민간 최초 사업시행자 https://www.mt.co.kr/estate/2026/04/28/2026042810473429482",
+        "대한경제 (2026-07-09) 평촌 A-18 설계 수주전 https://m.dnews.co.kr/m_home/view.jsp?idxno=202607091544387510610",
+        "하우징헤럴드 (2026-11-03) 선도지구 시공자 선정 https://www.housingherald.co.kr/news/articleView.html?idxno=63273",
+        "땅집고 유튜브 「추PD가 간다」 평촌 민백지구 편 https://www.youtube.com/@ddangzipgo"
       ]
     },
     {
@@ -408,10 +351,7 @@
         }
       ],
       "sources": [
-        {
-          "name": "국토교통부 아파트 매매 실거래가 (2025·2026년 9~11월 계약분, 12/16 받음)",
-          "url": "https://rt.molit.go.kr/"
-        }
+        "국토교통부 아파트 매매 실거래가 (2025·2026년 9~11월 계약분, 12/16 받음) https://rt.molit.go.kr/"
       ]
     },
     {

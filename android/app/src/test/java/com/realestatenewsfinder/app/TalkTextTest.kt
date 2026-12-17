@@ -32,4 +32,12 @@ class TalkTextTest {
         assertEquals("국토교통부 보도자료", TalkText.sourceName("국토교통부 보도자료 '공동주택 리모델링' (정책브리핑 2026-11-17) — https://x"))
         assertEquals("자료 출처: 국토교통부 실거래가 공개시스템 아파트 매매, 네이버 부동산 매물", TalkText.sourceLine(listOf("국토교통부 실거래가 공개시스템 아파트 매매 (관양동, 2026-12-12 받음)", "네이버 부동산 매물 (2026-12-12 기준)")))
     }
+
+    @Test
+    fun objectSources() {
+        val a = org.json.JSONArray("""[{"name":"데일리하우징 (12/1)","url":"https://x"},"국토교통부 실거래가 (12/17 받음)"]""")
+        val s = Reports.strings(a)
+        assertEquals(listOf("데일리하우징 (12/1) https://x", "국토교통부 실거래가 (12/17 받음)"), s)
+        assertEquals("자료 출처: 데일리하우징, 국토교통부 실거래가", TalkText.sourceLine(s))
+    }
 }
