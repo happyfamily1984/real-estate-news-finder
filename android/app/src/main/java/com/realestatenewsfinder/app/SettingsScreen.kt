@@ -142,7 +142,7 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                             Text("새 실거래 오픈톡 알림", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(Modifier.height(2.dp))
                             Text(
-                                "6개 단지에 새 실거래가 뜨면 알려드려요.\n알림을 누르면 거래 내용이 담긴 카카오톡 공유 화면이 열려요.",
+                                "6개 단지에 새 실거래가 뜨면 알려드려요 (오전 8시~저녁 8시).\n알림을 누르면 거래 내용이 담긴 카카오톡 공유 화면이 열려요.",
                                 fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }

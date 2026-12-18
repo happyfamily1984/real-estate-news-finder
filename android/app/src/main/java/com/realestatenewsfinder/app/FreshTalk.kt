@@ -72,9 +72,14 @@ object FreshTalk {
     }
 
     /** 새로 뜬 거래를 찾아 알림. 처음 실행 때는 표시만 하고 알림은 안 보냄 */
-    fun check(ctx: Context, data: MyData): List<MyFresh> {
+    /** 알림 보내는 시간: 오전 8시 ~ 저녁 8시 (한국 시각). 그 밖에 뜬 거래는 모아 두었다가 8시 이후 첫 확인 때 한 번에 */
+    fun quiet(hour: Int) = hour < 8 || hour >= 20
+
+    fun check(ctx: Context, data: MyData, hour: Int = java.time.ZonedDateTime.now(java.time.ZoneId.of("Asia/Seoul")).hour): List<MyFresh> {
         val prefs = Prefs(ctx)
         val seen = prefs.freshSeen
+        // 조용한 시간에는 '본 것'으로 표시하지 않음 → 아침에 알림으로 나감 (처음 실행 때만 표시)
+        if (seen != null && quiet(hour)) return emptyList()
         prefs.freshSeen = (seen.orEmpty() + data.fresh.map { stamp(it) }).let { all -> all.toList().takeLast(400).toSet() }
         if (seen == null || !prefs.freshTalk) return emptyList()
         val news = data.fresh.filter { stamp(it) !in seen }
