@@ -22,4 +22,10 @@ class FreshTalkTest {
         assertFalse(t.contains("습니다"))
         assertEquals("공작부영 60㎡ 6층 월세 5,000만/월 85만 (11/7)", FreshTalk.line(f("monthly", deposit = 5000, rent = 85)))
     }
+
+    @Test
+    fun quietHours() {
+        assert(FreshTalk.quiet(5)); assert(FreshTalk.quiet(7)); assert(FreshTalk.quiet(20)); assert(FreshTalk.quiet(23))
+        assert(!FreshTalk.quiet(8)); assert(!FreshTalk.quiet(19))
+    }
 }
