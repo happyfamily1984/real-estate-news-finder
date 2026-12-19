@@ -134,6 +134,45 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                     }
                 }
 
+                // 오픈톡 방 링크 넣기 (스레드·블로그 따로)
+                SettingsCard {
+                    val pf = remember { Prefs(ctx) }
+                    var tOn by remember { mutableStateOf(pf.threadPromo) }
+                    var tCmt by remember { mutableStateOf(pf.threadPromoComment) }
+                    var bOn by remember { mutableStateOf(pf.blogPromo) }
+                    Text("오픈톡 방 링크 넣기", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("스레드", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text("글에 오픈톡 방 홍보와 링크를 넣어요", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        PurpleSwitch(tOn) { tOn = it; pf.threadPromo = it }
+                    }
+                    if (tOn) {
+                        Spacer(Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                                Text("첫 댓글로 넣기", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(
+                                    if (tCmt) "본문에는 링크 없이, '스레드에 추가' 칸(첫 댓글)에 넣어요.\n자동 입력(접근성)이 켜져 있어야 해요."
+                                    else "본문 끝에 링크를 넣어요.",
+                                    fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            PurpleSwitch(tCmt) { tCmt = it; pf.threadPromoComment = it }
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("블로그", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text("본문 태그 앞에 오픈톡 방 안내와 링크를 넣어요", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        PurpleSwitch(bOn) { bOn = it; pf.blogPromo = it }
+                    }
+                }
+
                 // 새 실거래 → 오픈톡 올리기 알림
                 SettingsCard {
                     var freshTalk by remember { mutableStateOf(Prefs(ctx).freshTalk) }

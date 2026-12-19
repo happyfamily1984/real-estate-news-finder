@@ -11,7 +11,8 @@ import android.widget.Toast
 
 /** 스레드 자동 입력 작업 (내보내기 화면에서 '스레드에 올리기'를 누르면 30초 동안 유효, 한 번만 입력) */
 object ThreadsAuto {
-    class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var composeClicked: Boolean = false)
+    /** comment: 본문 다음 칸('스레드에 추가')에 넣을 첫 댓글. stage 0 본문 전, 1 '스레드에 추가' 누를 차례, 2 둘째 칸에 넣을 차례 */
+    class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var composeClicked: Boolean = false, val comment: String? = null, var stage: Int = 0, var addAt: Long = 0)
 
     /**
      * 계정 확인·전환 작업: 스레드가 target 계정이면 아무것도 하지 않고, 다른 계정이면 로그아웃 후 target으로 로그인.
@@ -40,7 +41,13 @@ object ThreadsAuto {
     @Volatile var pending: Job? = null
     @Volatile var switching: Switch? = null
 
-    fun start(text: String) { pending = Job(text) }
+    /** 다음 스레드 올리기 때 첫 댓글로 넣을 글 (start에서 한 번 쓰고 비움) */
+    @Volatile var nextComment: String? = null
+
+    fun start(text: String) { pending = Job(text, comment = nextComment?.takeIf { it.isNotBlank() }); nextComment = null }
+
+    /** '스레드에 추가' 버튼 이름 */
+    val addLabels = listOf("스레드에 추가", "Add to thread", "답글 또 달기")
 
     /** 스레드 앱을 열고 계정 확인·전환을 시작. 스레드를 열 수 없으면 false */
     fun startSwitch(ctx: Context, target: String, files: List<java.io.File>? = null, text: String? = null): Boolean {
@@ -140,16 +147,44 @@ class ThreadsAutoService : AccessibilityService() {
         BlogAuto.pending?.let { runCatching { runBlog(it) }; return }
         val job = ThreadsAuto.pending ?: return
         val elapsed = System.currentTimeMillis() - job.startedAt
-        if (elapsed > 30_000) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: 30초 안에 스레드 글쓰기 칸을 찾지 못함"); return }
+        if (elapsed > (if (job.stage > 0) 45_000 else 30_000)) {
+            ThreadsAuto.pending = null
+            ThreadsAuto.note(if (job.stage > 0) "끝: 첫 댓글 칸을 못 찾음" else "끝: 30초 안에 스레드 글쓰기 칸을 찾지 못함")
+            if (job.stage > 0) { job.comment?.let { ThreadsKit.copy(this, "첫 댓글", it) }; Toast.makeText(this, "첫 댓글 칸을 못 찾았어요. 링크 문구를 복사해 뒀으니 '스레드에 추가'에 붙여 주세요.", Toast.LENGTH_LONG).show() }
+            return
+        }
         val root = rootInActiveWindow ?: return
         if (root.packageName != ThreadsKit.THREADS_PACKAGE) return
+
+        // 첫 댓글: 본문을 넣은 뒤 '스레드에 추가'를 눌러 둘째 칸을 열고 링크 문구를 넣음 (게시는 직접)
+        if (job.stage == 1) {
+            val btn = find(root) { n -> val l = label(n).trim(); l.isNotEmpty() && ThreadsAuto.addLabels.any { l.equals(it, true) || l.startsWith(it, true) } }
+            var t = btn; while (t != null && !t.isClickable) t = t.parent
+            if (t?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) { job.stage = 2; job.addAt = System.currentTimeMillis(); ThreadsAuto.note("스레드에 추가 → 누름") }
+            return
+        }
+        if (job.stage == 2) {
+            val edits = all(root).filter { it.isEditable }
+            val second = edits.drop(1).lastOrNull { it.isShowingHintText || it.text.isNullOrBlank() } ?: return
+            val c = job.comment.orEmpty()
+            second.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+            ThreadsKit.copy(this, "첫 댓글", c)
+            val ok = setText(second, c) || second.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+            ThreadsAuto.note("첫 댓글 넣기 → ${if (ok) "됨" else "실패"}")
+            ThreadsAuto.pending = null
+            Toast.makeText(this, if (ok) "본문과 첫 댓글(오픈톡 링크)을 넣었어요. 확인 후 게시를 눌러주세요." else "첫 댓글을 못 넣었어요. 복사해 뒀으니 붙여 주세요.", Toast.LENGTH_LONG).show()
+            return
+        }
 
         val input = find(root) { it.isEditable }
         if (input != null) {
             // 딱 한 번만 넣음. 계속 다시 넣으면 사용자가 고친 내용·줄바꿈이 덮어써져서 수정이 안 먹는 것처럼 보임
             ThreadsAuto.pending = null
             val current = if (input.isShowingHintText) "" else input.text?.toString().orEmpty()
-            if (current.contains(job.text.take(15))) return // 스레드가 이미 본문을 받아 넣은 경우
+            if (current.contains(job.text.take(15))) { // 스레드가 이미 본문을 받아 넣은 경우
+                if (job.comment != null) { job.stage = 1; ThreadsAuto.pending = job }
+                return
+            }
             input.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
             ThreadsAuto.note("글쓰기 칸 찾음 (${elapsed / 100 / 10.0}초, 사진 ${all(root).count { it.className?.toString()?.contains("Image") == true }}개 요소)")
             // 붙여넣기로 입력 (본문은 올리기 직전에 클립보드에 복사해 둠).
@@ -161,6 +196,7 @@ class ThreadsAutoService : AccessibilityService() {
                 input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
             }
             ThreadsAuto.note("본문 넣기 → ${if (ok) "됨" else "실패"}")
+            if (ok && job.comment != null) { job.stage = 1; ThreadsAuto.pending = job; return }
             if (ok) finish()
             return
         }

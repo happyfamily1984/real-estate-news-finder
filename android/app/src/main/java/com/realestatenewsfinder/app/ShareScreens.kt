@@ -125,9 +125,11 @@ fun ThreadShareScreen(
         }
     }
     // 오픈톡 방 홍보: 글 끝에 붙음 (열 때마다 문구가 바뀜, '다른 홍보 문구'로 다시 뽑기)
-    var promoOn by remember { mutableStateOf(Prefs(ctx).promoOn) }
+    var promoOn by remember(platform) { mutableStateOf(Promo.isOn(Prefs(ctx), platform)) }
     var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
-    val outText = (if (blog) BlogMix.withOpinion(blogBody, opinion, style) else text).let { if (promoOn) Promo.apply(platform, it, promoSeed) else it }
+    val baseText = if (blog) BlogMix.withOpinion(blogBody, opinion, style) else text
+    val outText = Promo.body(Prefs(ctx), platform, baseText, promoSeed, promoOn)
+    val comment = Promo.comment(Prefs(ctx), platform, baseText, promoSeed, promoOn)
     var dupAsk by remember { mutableStateOf<BlogLog.Sent?>(null) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -158,7 +160,7 @@ fun ThreadShareScreen(
         pieces = p; files = f
     }
 
-    fun shareNow() { files?.let { sent = true; if (blog) BlogLog.mark(ctx, blogId, account); PlatformKit.send(ctx, platform, it, if (blog) blogTitle else "", outText) } }
+    fun shareNow() { files?.let { sent = true; if (blog) BlogLog.mark(ctx, blogId, account); PlatformKit.send(ctx, platform, it, if (blog) blogTitle else "", outText, comment) } }
     // 같은 자료를 다른 계정 블로그에 올린 적이 있으면 먼저 알려 줌
     fun share() { val other = if (blog) BlogLog.otherAccount(ctx, blogId, account) else null; if (other != null) dupAsk = other else shareNow() }
     dupAsk?.let { d -> BlogDupDialog(d, onGo = { dupAsk = null; shareNow() }, onCancel = { dupAsk = null }) }
@@ -229,7 +231,7 @@ fun ThreadShareScreen(
                         BlogExtras(opinion, { opinion = it }, style, account, evalNote,
                             onNextStyle = { shift++ }, onEvalAgain = { blogBody = blogBase; evalRun++ })
                     } else OutlinedTextField(text, onText, Modifier.fillMaxWidth(), textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 21.sp))
-                    PromoRow(platform, promoOn, { promoOn = it; Prefs(ctx).promoOn = it }, promoSeed) { promoSeed = kotlin.random.Random.nextInt() }
+                    PromoRow(platform, promoOn, { promoOn = it; Promo.setOn(Prefs(ctx), platform, it) }, promoSeed, { promoSeed = kotlin.random.Random.nextInt() }, asComment = Promo.asComment(Prefs(ctx), platform, promoOn))
                     Spacer(Modifier.height(8.dp))
                     Text(hint + when (platform) {
                         Platform.BLOG -> "\n블로그용으로 제목·소제목·태그를 붙였어요. 올리면 네이버 블로그 글쓰기 화면에 사진이 들어가고, 본문은 붙여넣기 하면 돼요."

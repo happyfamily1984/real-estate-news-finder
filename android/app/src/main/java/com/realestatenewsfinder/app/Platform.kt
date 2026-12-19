@@ -105,8 +105,12 @@ object PlatformKit {
      * - 블로그: 네이버 블로그 앱 글쓰기 화면에 사진을 넣은 상태까지. 제목과 본문은 차례로 복사해 둠(본문이 맨 위) → 붙여넣기
      * 앱이 없으면 공유할 앱 목록을 띄움
      */
-    fun send(ctx: Context, p: Platform, files: List<File>, title: String, text: String) {
-        if (p == Platform.THREADS) { ThreadsKit.upload(ctx, files, text); return }
+    fun send(ctx: Context, p: Platform, files: List<File>, title: String, text: String, comment: String? = null) {
+        if (p == Platform.THREADS) {
+            ThreadsAuto.nextComment = comment
+            if (comment != null && !ThreadsAuto.isEnabled(ctx)) android.widget.Toast.makeText(ctx, "첫 댓글 링크는 자동 입력(접근성)이 켜져 있어야 들어가요.", android.widget.Toast.LENGTH_LONG).show()
+            ThreadsKit.upload(ctx, files, text); return
+        }
         if (p == Platform.BLOG && title.isNotBlank()) ThreadsKit.copy(ctx, "제목", title)
         ThreadsKit.copy(ctx, "본문", text)
         // 접근성 자동 입력이 켜져 있으면 블로그 글쓰기 화면에 제목·본문을 넣어 줌

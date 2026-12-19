@@ -85,6 +85,20 @@ object Promo {
         else "$b\n\n$promo"
     }
 
+    /** 설정에서 고른 올릴 곳별 켜기 */
+    fun isOn(prefs: Prefs, p: Platform) = when (p) { Platform.THREADS -> prefs.threadPromo; Platform.BLOG -> prefs.blogPromo; else -> false }
+    fun setOn(prefs: Prefs, p: Platform, v: Boolean) { when (p) { Platform.THREADS -> prefs.threadPromo = v; Platform.BLOG -> prefs.blogPromo = v; else -> {} } }
+
+    /** 스레드 링크를 첫 댓글로 넣는지 */
+    fun asComment(prefs: Prefs, p: Platform, on: Boolean) = on && p == Platform.THREADS && prefs.threadPromoComment
+
+    /** 본문 (첫 댓글 방식이면 본문에는 안 붙임) */
+    fun body(prefs: Prefs, p: Platform, text: String, seed: Int, on: Boolean) = if (!on || asComment(prefs, p, on)) text else apply(p, text, seed)
+
+    /** 첫 댓글로 넣을 홍보 문구 (첫 댓글 방식이 아니면 null) */
+    fun comment(prefs: Prefs, p: Platform, text: String, seed: Int, on: Boolean) =
+        if (asComment(prefs, p, on) && !text.contains("open.kakao.com")) thread(seed) else null
+
     /** 올릴 곳에 맞춰 붙임 (오픈톡은 그대로) */
     fun apply(p: Platform, text: String, seed: Int): String = when (p) {
         Platform.THREADS -> withThread(text, seed)
@@ -95,13 +109,13 @@ object Promo {
 
 /** 글 칸 아래: 오픈톡 홍보 문구 켜고 끄기 + 지금 붙을 문구 + '다른 문구' */
 @Composable
-fun PromoRow(platform: Platform, on: Boolean, onToggle: (Boolean) -> Unit, seed: Int, onNext: () -> Unit) {
+fun PromoRow(platform: Platform, on: Boolean, onToggle: (Boolean) -> Unit, seed: Int, onNext: () -> Unit, asComment: Boolean = false) {
     if (platform == Platform.OPENTALK) return
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("오픈톡 방 홍보 넣기", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(if (on) (if (platform == Platform.BLOG) Promo.blog(seed) else Promo.thread(seed)) else "글 끝에 오픈톡 방 홍보를 붙이지 않아요", fontSize = 12.sp, lineHeight = 17.sp, color = muted)
+            Text(if (on && asComment) "오픈톡 방 홍보 넣기 (첫 댓글로)" else "오픈톡 방 홍보 넣기", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(if (on) (if (platform == Platform.BLOG) Promo.blog(seed) else (if (asComment) "첫 댓글: " else "") + Promo.thread(seed)) else "글 끝에 오픈톡 방 홍보를 붙이지 않아요", fontSize = 12.sp, lineHeight = 17.sp, color = muted)
         }
         Switch(checked = on, onCheckedChange = onToggle)
     }
