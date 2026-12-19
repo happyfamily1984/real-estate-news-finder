@@ -110,13 +110,14 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
         thread = TalkText.news(headline, post.title, pointsText.lines().map { it.trim() }, sourceName,
             java.text.SimpleDateFormat("yyyy.M.d", java.util.Locale.KOREA).format(java.util.Date(post.time)), Watermark.ACCOUNTS.getOrElse(account) { "중개의 신" })
     }
-    var promoOn by remember { mutableStateOf(prefs.promoOn) }
+    var promoOn by remember(platform) { mutableStateOf(Promo.isOn(prefs, platform)) }
     var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
     val rawText = if (blog) listOfNotNull(BlogMix.withOpinion(thread.trimEnd(), opinion, blogStyle), if (linkOn) "원문 보기: $link" else null, blogTags.trim().ifBlank { null }).joinToString("\n\n")
         else if (linkOn) thread.trimEnd() + "\n\n" + link else thread
     // 오픈톡 방 홍보: 스레드는 끝에, 블로그는 태그 앞에
-    val outText = if (promoOn) Promo.apply(platform, rawText, promoSeed) else rawText
-    val sendNow = { files: List<File> -> sent = true; UploadLog.mark(ctx, post.id); if (blog) BlogLog.mark(ctx, post.id, account); PlatformKit.send(ctx, platform, files, if (blog) blogTitle else "", outText) }
+    val outText = Promo.body(prefs, platform, rawText, promoSeed, promoOn)
+    val comment = Promo.comment(prefs, platform, rawText, promoSeed, promoOn)
+    val sendNow = { files: List<File> -> sent = true; UploadLog.mark(ctx, post.id); if (blog) BlogLog.mark(ctx, post.id, account); PlatformKit.send(ctx, platform, files, if (blog) blogTitle else "", outText, comment) }
     var dupAsk by remember { mutableStateOf<BlogLog.Sent?>(null) }
 
     if (showAutoHelp) {
@@ -328,7 +329,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
                             Spacer(Modifier.height(8.dp))
                             BlogExtras(opinion, { opinion = it }, blogStyle, account, "", onNextStyle = { if (scanEnded && summaryState != "working") summaryRun++ }, onEvalAgain = null, nextLabel = "다른 틀로 다시 쓰기")
                         }
-                        PromoRow(platform, promoOn, { promoOn = it; prefs.promoOn = it }, promoSeed) { promoSeed = kotlin.random.Random.nextInt() }
+                        PromoRow(platform, promoOn, { promoOn = it; Promo.setOn(prefs, platform, it) }, promoSeed, { promoSeed = kotlin.random.Random.nextInt() }, asComment = Promo.asComment(prefs, platform, promoOn))
                         if (kind != "community") {
                             Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {

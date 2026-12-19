@@ -93,6 +93,18 @@ class Prefs(ctx: Context) {
     var promoOn: Boolean
         get() = sp.getBoolean("promoOn", true)
         set(v) = sp.edit().putBoolean("promoOn", v).apply()
+    /** 스레드에 오픈톡 링크 넣기 (기본: 예전 설정 따라감) */
+    var threadPromo: Boolean
+        get() = sp.getBoolean("threadPromo", promoOn)
+        set(v) = sp.edit().putBoolean("threadPromo", v).apply()
+    /** 스레드 링크를 본문 대신 첫 댓글(스레드에 추가)로 넣기. 본문 링크는 노출에 불리하다는 말이 있어 기본 켬 */
+    var threadPromoComment: Boolean
+        get() = sp.getBoolean("threadPromoComment", true)
+        set(v) = sp.edit().putBoolean("threadPromoComment", v).apply()
+    /** 블로그에 오픈톡 링크 넣기 */
+    var blogPromo: Boolean
+        get() = sp.getBoolean("blogPromo", promoOn)
+        set(v) = sp.edit().putBoolean("blogPromo", v).apply()
 
     var includeLink: Boolean
         get() = sp.getBoolean("includeLink", true)
