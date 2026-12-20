@@ -79,9 +79,13 @@ export async function fetchMonth(api, lawdCd, ym, { key = process.env.MOLIT_API_
   for (let page = 1; page <= 50; page++) {
     const params = `LAWD_CD=${lawdCd}&DEAL_YMD=${ym}&pageNo=${page}&numOfRows=1000`;
     const k = /%[0-9A-Fa-f]{2}/.test(key) ? key : encodeURIComponent(key);
-    const url = key ? `${DIRECT[api]}?serviceKey=${k}&${params}` : `${PROXY}/molit/${api}?${params}`;
+    const direct = key ? `${DIRECT[api]}?serviceKey=${k}&${params}` : '';
+    const proxied = `${PROXY}/molit/${api}?${params}`;
+    // 국토부 서버가 GitHub 쪽 연결을 끊는 때가 있음 → 직접 받기가 두 번 실패하면 중계 서버로 (매매·전월세만 있음)
+    const canProxy = api === 'trade' || api === 'rent';
     let body = '';
     for (let tries = 0; ; tries++) {
+      const url = !direct || (canProxy && tries >= 2) ? proxied : direct;
       try {
         const res = await fetchFn(url, { signal: AbortSignal.timeout(30000) });
         body = (await res.text()).trimStart();
