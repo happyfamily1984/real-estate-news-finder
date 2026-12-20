@@ -100,7 +100,7 @@ object BlogAuto {
     class Job(
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
         var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
-        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
+        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var entered: Boolean = false, var okTries: Int = 0, var pubTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
     )
@@ -119,7 +119,7 @@ object BlogAuto {
  * - 계정 확인·전환: 올릴 계정이 아니면 로그아웃하고 저장된 계정 목록에서 올릴 계정을 선택 (설정에서 켠 경우)
  * - 글쓰기 화면이 아니면 '새 스레드/만들기' 버튼을 눌러 글쓰기 화면을 엶
  * - 본문 입력칸에 본문을 한 번 붙여넣음
- * - 게시 버튼은 누르지 않음 (사용자가 확인 후 직접 게시)
+ * - 스레드 게시 버튼은 누르지 않음. 블로그는 본문·링크를 넣은 뒤 등록을 누르고 홈 화면으로 나감
  */
 class ThreadsAutoService : AccessibilityService() {
     private val composeLabels = listOf("새 스레드", "새로운 스레드", "만들기", "작성", "New thread", "Create", "Compose")
@@ -244,7 +244,7 @@ class ThreadsAutoService : AccessibilityService() {
     private fun runBlog(job: BlogAuto.Job) {
         val now = System.currentTimeMillis()
         fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
-        if (now - job.startedAt > 75_000) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
+        if (now - job.startedAt > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
         val root = rootInActiveWindow ?: return
         if (root.packageName != BlogAuto.PACKAGE) return
@@ -371,27 +371,56 @@ class ThreadsAutoService : AccessibilityService() {
     /** 본문을 넣은 뒤: 오픈톡 주소가 있으면 그 글자를 링크로 바꾸는 단계로, 없으면 끝 */
     private fun bodyDone(job: BlogAuto.Job, end: (String) -> Unit) {
         if (BlogAuto.linkUrl(job.body) != null) { job.linkStage = 1; job.lastAt = System.currentTimeMillis(); ThreadsAuto.note("링크 걸기 시작") }
-        else end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
+        else { job.linkStage = PUBLISH; job.lastAt = System.currentTimeMillis() }
     }
+
+    private val PUBLISH = 20
+    private fun isId(n: AccessibilityNodeInfo, id: String) = n.viewIdResourceName?.endsWith(id) == true
 
     /**
      * 본문 속 오픈톡 주소를 하이퍼링크로: ① 주소 글자 선택 ② 아래 도구 줄 '더보기' ③ '링크' ④ 주소 칸에 주소 ⑤ '확인'.
      * (화면 기록으로 확인한 네이버 블로그 편집기 버튼 이름 기준)
      */
     private fun runLink(job: BlogAuto.Job, nodes: List<AccessibilityNodeInfo>, edits: List<AccessibilityNodeInfo>, end: (String) -> Unit) {
-        val url = BlogAuto.linkUrl(job.body) ?: return end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
+        // ⑥ 등록 누르기 → ⑦ 글이 올라가면 홈으로
+        if (job.linkStage >= PUBLISH) {
+            if (nodes.any { isId(it, "post.home.screen") || isId(it, "write.publish_dialog.screen") }) {
+                if (nodes.any { isId(it, "write.publish_dialog.screen") }) return // 등록 중
+                ThreadsAuto.note("등록 끝 → 홈으로")
+                performGlobalAction(GLOBAL_ACTION_HOME)
+                return end("블로그에 등록했어요.")
+            }
+            if (job.linkStage > PUBLISH && ++job.pubTries < 10) return // 눌렀으니 잠깐 기다림
+            val pub = nodes.firstOrNull { isId(it, "write.editor.publish") } ?: nodes.firstOrNull { label(it).trim() == "등록" }
+            val ok = pub != null && (click(pub) || press(pub))
+            ThreadsAuto.note("등록 → ${if (ok) "누름" else "없음"}")
+            if (ok) { job.linkStage = PUBLISH + 1; job.pubTries = 0 }
+            else if (++job.linkTries > 40) end("본문을 넣었어요. 등록 버튼을 못 찾았으니 직접 눌러주세요.")
+            return
+        }
+        val url = BlogAuto.linkUrl(job.body) ?: return run { job.linkStage = PUBLISH }
         fun fail(why: String) { ThreadsAuto.note("링크 걸기 실패: $why"); end("본문을 넣었어요. 오픈톡 주소는 글자로 들어갔어요(링크 걸기 실패: $why).") }
+        fun linkDone() { ThreadsAuto.note("링크 걸기 됨"); job.linkStage = PUBLISH }
         if (++job.linkTries > 30) return fail("시간 초과")
-        // 주소 입력 창이 떠 있으면 ④·⑤
+        // 주소 입력 창이 떠 있으면 ④ 주소 ⑤ 입력(엔터: 미리보기) ⑥ 확인
         val urlBox = edits.firstOrNull { hintOf(it).contains("URL") || label(it).contains("URL을 입력") }
         if (urlBox != null) {
             val cur = if (urlBox.isShowingHintText) "" else urlBox.text?.toString().orEmpty()
             if (cur.trim() != url) { ThreadsAuto.note("주소 넣기 → ${if (setText(urlBox, url)) "됨" else "실패"}"); return }
+            val preview = nodes.any { label(it).trim() == "open.kakao.com" }
+            if (!preview && !job.entered) {
+                job.entered = true
+                val ok = android.os.Build.VERSION.SDK_INT >= 30 && urlBox.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
+                ThreadsAuto.note("입력(엔터) → ${if (ok) "누름" else "안 됨"}")
+                return
+            }
+            if (!preview && ++job.okTries < 5) return // 미리보기가 뜰 때까지 조금 기다림
             val ok = nodes.firstOrNull { label(it).trim() == "확인" }?.let { click(it) || press(it) } == true
-            ThreadsAuto.note("확인 → ${if (ok) "누름" else "없음"}")
-            if (ok) { ThreadsAuto.note("끝: 링크 걸기 됨"); end("제목과 본문을 넣고 오픈톡 주소에 링크를 걸었어요. 확인 후 등록을 눌러주세요.") }
+            ThreadsAuto.note("확인 → ${if (ok) "누름" else "없음"}${if (preview) "" else " (미리보기 없음)"}")
+            if (ok) job.linkStage = 5
             return
         }
+        if (job.linkStage == 5) return linkDone() // 주소 창이 닫힘
         when (job.linkStage) {
             1 -> {
                 val body = edits.lastOrNull { it.text?.toString()?.contains(url) == true } ?: return run { if (job.linkTries > 6) fail("본문 칸에서 주소를 못 찾음") }
