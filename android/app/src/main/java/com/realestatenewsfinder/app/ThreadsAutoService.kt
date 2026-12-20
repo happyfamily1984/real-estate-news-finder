@@ -251,7 +251,10 @@ class ThreadsAutoService : AccessibilityService() {
         val nodes = all(root)
         val edits = nodes.filter { it.isEditable }
         if (job.linkStage > 0) { job.lastAt = now; runLink(job, nodes, edits, ::end); return }
-        if (edits.isEmpty() && nodes.none { label(it).trim() == "제목" }) {
+        // 글쓰기 화면인지: 위쪽 '등록'(write.editor.publish)이나 아래 도구 줄이 보이면 글쓰기 화면.
+        // (사진이 많아 제목·본문 칸이 둘 다 화면 밖이면 입력칸이 하나도 안 보임 → 그래도 아래로 넘겨야 함)
+        val inEditor = nodes.any { isId(it, "write.editor.publish") || label(it).trim() == "사진, 동영상, 버튼" }
+        if (!inEditor && edits.isEmpty() && nodes.none { label(it).trim() == "제목" }) {
             // 쓰던 글이 있다고 묻는 창이 뜨면 새 글로 시작 (창의 글자는 기록에 남김)
             val labels = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }
             if (!job.asked && labels.any { it.contains("작성 중") || it.contains("작성중") || it.contains("임시저장") || it.contains("이어서") }) {
