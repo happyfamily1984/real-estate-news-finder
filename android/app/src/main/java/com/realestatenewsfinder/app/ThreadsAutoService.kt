@@ -100,7 +100,7 @@ object BlogAuto {
     class Job(
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
         var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
-        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var entered: Boolean = false, var okTries: Int = 0, var pubTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
+        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var entered: Boolean = false, var okRect: android.graphics.Rect? = null, var okTries: Int = 0, var pubTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
     )
@@ -375,6 +375,8 @@ class ThreadsAutoService : AccessibilityService() {
     }
 
     private val PUBLISH = 20
+    /** 버튼 자리를 손가락처럼 직접 터치 */
+    private fun touch(n: AccessibilityNodeInfo): Boolean { val b = bounds(n); return b.width() > 0 && b.height() > 0 && tapAt(b.exactCenterX(), b.exactCenterY()) }
     private fun isId(n: AccessibilityNodeInfo, id: String) = n.viewIdResourceName?.endsWith(id) == true
 
     /**
@@ -392,7 +394,8 @@ class ThreadsAutoService : AccessibilityService() {
             }
             if (job.linkStage > PUBLISH && ++job.pubTries < 10) return // 눌렀으니 잠깐 기다림
             val pub = nodes.firstOrNull { isId(it, "write.editor.publish") } ?: nodes.firstOrNull { label(it).trim() == "등록" }
-            val ok = pub != null && (click(pub) || press(pub))
+            // 편집기는 접근성 '누르기'를 받고도 무시함 → 버튼 자리를 직접 터치
+            val ok = pub != null && touch(pub)
             ThreadsAuto.note("등록 → ${if (ok) "누름" else "없음"}")
             if (ok) { job.linkStage = PUBLISH + 1; job.pubTries = 0 }
             else if (++job.linkTries > 40) end("본문을 넣었어요. 등록 버튼을 못 찾았으니 직접 눌러주세요.")
@@ -415,7 +418,11 @@ class ThreadsAutoService : AccessibilityService() {
                 return
             }
             if (!preview && ++job.okTries < 5) return // 미리보기가 뜰 때까지 조금 기다림
-            val ok = nodes.firstOrNull { label(it).trim() == "확인" }?.let { click(it) || press(it) } == true
+            val okBtn = nodes.lastOrNull { label(it).trim() == "확인" } ?: return
+            // 미리보기가 뜨면 창이 움직이므로 같은 자리에 멈춘 뒤 직접 터치
+            val r = bounds(okBtn)
+            if (r != job.okRect) { job.okRect = r; return }
+            val ok = touch(okBtn)
             ThreadsAuto.note("확인 → ${if (ok) "누름" else "없음"}${if (preview) "" else " (미리보기 없음)"}")
             if (ok) job.linkStage = 5
             return
