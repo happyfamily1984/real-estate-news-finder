@@ -9,6 +9,12 @@
         <package android:name="com.instagram.barcelona" />
         <package android:name="com.kakao.talk" />
         <package android:name="com.nhn.android.blog" />
+        <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.google.android.googlequicksearchbox" />
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
