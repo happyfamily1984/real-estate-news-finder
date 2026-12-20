@@ -100,7 +100,7 @@ object BlogAuto {
     class Job(
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
         var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
-        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
+        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
     )
@@ -108,6 +108,9 @@ object BlogAuto {
     fun start(title: String, body: String) { pending = Job(title.trim(), body); ThreadsAuto.log = ""; ThreadsAuto.note("블로그 자동 입력 시작") }
 
     /** 입력칸이 제목 칸인지: 안내 글자(또는 비어 있을 때 보이는 글자)가 '제목' */
+    /** 본문에 든 오픈톡 주소 (링크로 바꿀 대상) */
+    fun linkUrl(body: String): String? = Regex("https://open\\.kakao\\.com/o/[A-Za-z0-9]+").find(body)?.value
+
     fun isTitleField(hint: String, text: String, showingHint: Boolean) = hint.trim() == "제목" || (showingHint && text.trim() == "제목") || hint.contains("제목을")
 }
 
@@ -247,6 +250,7 @@ class ThreadsAutoService : AccessibilityService() {
         if (root.packageName != BlogAuto.PACKAGE) return
         val nodes = all(root)
         val edits = nodes.filter { it.isEditable }
+        if (job.linkStage > 0) { job.lastAt = now; runLink(job, nodes, edits, ::end); return }
         if (edits.isEmpty() && nodes.none { label(it).trim() == "제목" }) {
             // 쓰던 글이 있다고 묻는 창이 뜨면 새 글로 시작 (창의 글자는 기록에 남김)
             val labels = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }
@@ -303,22 +307,22 @@ class ThreadsAutoService : AccessibilityService() {
         val body = edits.firstOrNull { !isTitle(it) }
         if (body != null) {
             val current = if (body.isShowingHintText) "" else body.text?.toString().orEmpty()
-            if (current.contains(job.body.take(15))) { end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요."); return }
+            if (current.contains(job.body.take(15))) { bodyDone(job, ::end); return }
             // 링크가 있으면 붙여넣기 먼저 (복사본에 하이퍼링크가 담겨 있음). 글자 바꿔 넣기는 링크가 그냥 글자가 됨
             val hasLink = job.body.contains("http")
             val ok = if (hasLink && current.isBlank()) body.performAction(AccessibilityNodeInfo.ACTION_PASTE) || setText(body, job.body)
                 else setText(body, if (current.isBlank()) job.body else current + "\n" + job.body) || body.performAction(AccessibilityNodeInfo.ACTION_PASTE)
             ThreadsAuto.note("본문 넣기 → ${if (ok) "됨" else "실패"}")
-            if (ok) end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
+            if (ok) bodyDone(job, ::end)
             else if (++job.bodyTries >= 3) end("본문 칸에 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요.")
             return
         }
         // 본문 칸이 입력칸으로 안 잡히는 경우(블로그 편집기): 커서가 놓인 곳(제목 칸이 아닌 곳)에 붙여넣기. 본문은 복사돼 있음
         val focused = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
-        if (focused != null && !isTitle(focused)) {
+        if (focused != null && !isTitle(focused) && (focused.isEditable || focused.className?.toString()?.contains("EditText") == true)) {
             val ok = focused.performAction(AccessibilityNodeInfo.ACTION_PASTE) || setText(focused, job.body)
             ThreadsAuto.note("커서 자리(${focused.className?.toString()?.substringAfterLast('.')})에 붙여넣기 → ${if (ok) "됨" else "실패"}")
-            if (ok) { end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요."); return }
+            if (ok) { bodyDone(job, ::end); return }
             if (++job.bodyTries >= 5) {
                 ThreadsAuto.note("  화면 요소: " + nodes.mapNotNull { it.className?.toString()?.substringAfterLast('.') }.groupingBy { it }.eachCount().entries.joinToString(" ") { "${it.key}×${it.value}" }.take(400))
                 end("본문을 넣지 못했어요. 커서 자리를 길게 눌러 붙여넣기 해주세요.")
@@ -361,6 +365,59 @@ class ThreadsAutoService : AccessibilityService() {
                 ThreadsAuto.note("  화면 요소: " + nodes.mapNotNull { it.className?.toString()?.substringAfterLast('.') }.groupingBy { it }.eachCount().entries.joinToString(" ") { "${it.key}×${it.value}" }.take(400))
                 end("본문 칸을 찾지 못했어요. 사진 아래를 누르고 붙여넣기 해주세요.")
             }
+        }
+    }
+
+    /** 본문을 넣은 뒤: 오픈톡 주소가 있으면 그 글자를 링크로 바꾸는 단계로, 없으면 끝 */
+    private fun bodyDone(job: BlogAuto.Job, end: (String) -> Unit) {
+        if (BlogAuto.linkUrl(job.body) != null) { job.linkStage = 1; job.lastAt = System.currentTimeMillis(); ThreadsAuto.note("링크 걸기 시작") }
+        else end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
+    }
+
+    /**
+     * 본문 속 오픈톡 주소를 하이퍼링크로: ① 주소 글자 선택 ② 아래 도구 줄 '더보기' ③ '링크' ④ 주소 칸에 주소 ⑤ '확인'.
+     * (화면 기록으로 확인한 네이버 블로그 편집기 버튼 이름 기준)
+     */
+    private fun runLink(job: BlogAuto.Job, nodes: List<AccessibilityNodeInfo>, edits: List<AccessibilityNodeInfo>, end: (String) -> Unit) {
+        val url = BlogAuto.linkUrl(job.body) ?: return end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
+        fun fail(why: String) { ThreadsAuto.note("링크 걸기 실패: $why"); end("본문을 넣었어요. 오픈톡 주소는 글자로 들어갔어요(링크 걸기 실패: $why).") }
+        if (++job.linkTries > 30) return fail("시간 초과")
+        // 주소 입력 창이 떠 있으면 ④·⑤
+        val urlBox = edits.firstOrNull { hintOf(it).contains("URL") || label(it).contains("URL을 입력") }
+        if (urlBox != null) {
+            val cur = if (urlBox.isShowingHintText) "" else urlBox.text?.toString().orEmpty()
+            if (cur.trim() != url) { ThreadsAuto.note("주소 넣기 → ${if (setText(urlBox, url)) "됨" else "실패"}"); return }
+            val ok = nodes.firstOrNull { label(it).trim() == "확인" }?.let { click(it) || press(it) } == true
+            ThreadsAuto.note("확인 → ${if (ok) "누름" else "없음"}")
+            if (ok) { ThreadsAuto.note("끝: 링크 걸기 됨"); end("제목과 본문을 넣고 오픈톡 주소에 링크를 걸었어요. 확인 후 등록을 눌러주세요.") }
+            return
+        }
+        when (job.linkStage) {
+            1 -> {
+                val body = edits.lastOrNull { it.text?.toString()?.contains(url) == true } ?: return run { if (job.linkTries > 6) fail("본문 칸에서 주소를 못 찾음") }
+                val t = body.text.toString(); val i = t.lastIndexOf(url)
+                body.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+                val ok = body.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
+                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, i); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, i + url.length)
+                })
+                ThreadsAuto.note("주소 글자 선택 → ${if (ok) "됨" else "실패"}")
+                job.linkStage = 2
+            }
+            2 -> {
+                // 링크 버튼이 이미 보이면 바로 ③
+                if (nodes.any { label(it).trim().let { l -> l == "링크" || l.startsWith("링크,") } }) { job.linkStage = 3; return }
+                val more = nodes.firstOrNull { label(it).let { l -> l.contains("더보기, 버튼") } }
+                val ok = more != null && click(more)
+                ThreadsAuto.note("더보기 → ${if (ok) "누름" else "없음"}")
+                if (ok) job.linkStage = 3 else if (job.linkTries > 8) fail("더보기 버튼 없음")
+            }
+            3 -> {
+                val link = nodes.firstOrNull { label(it).trim().let { l -> l == "링크, 버튼" || l == "링크" } }
+                val ok = link != null && press(link)
+                ThreadsAuto.note("링크 → ${if (ok) "누름" else "없음"}")
+                if (ok) job.linkStage = 4 else if (job.linkTries > 12) fail("링크 버튼 없음")
+            }
+            else -> if (job.linkTries > 20) fail("주소 입력 창이 안 뜸")
         }
     }
 

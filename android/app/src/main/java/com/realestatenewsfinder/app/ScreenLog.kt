@@ -70,6 +70,19 @@ object ScreenLog {
         f.appendText("=== $time ${root.packageName} ($event) 요소 ${rows.size}개\n" + rows.joinToString("\n") + "\n\n")
     }
 
+    /** 채팅에 붙여 넣을 글: 머리말 + 자동 입력 기록 + 최근 화면들 (클립보드 한도 때문에 뒤에서부터 약 9만 자) */
+    fun text(ctx: Context, limit: Int = 90_000): String {
+        val head = "부동산뉴스파인더 ${BuildConfig.VERSION_NAME} 화면 기록\n기기: ${android.os.Build.MODEL} (Android ${android.os.Build.VERSION.RELEASE})\n\n[자동 입력 기록]\n${ThreadsAuto.log.ifBlank { "없음" }}\n\n[화면 (최근 것)]\n"
+        val f = file(ctx)
+        val blocks = if (f.exists()) f.readText().split("\n\n").filter { it.isNotBlank() && !it.contains("요소 0개") } else emptyList()
+        val kept = ArrayList<String>(); var n = head.length
+        for (b in blocks.asReversed()) { val c = b.lines().joinToString("\n") { it.trimStart().let { t -> "  ".repeat(((it.length - t.length) / 2).coerceAtMost(4)) + t } }; if (n + c.length > limit) break; kept += c; n += c.length + 2 }
+        return head + (if (kept.isEmpty()) "(화면 기록 없음)" else kept.asReversed().joinToString("\n\n"))
+    }
+
+    /** 기록을 복사 (채팅에 붙여넣기만 하면 됨) */
+    fun copy(ctx: Context) = ThreadsKit.copy(ctx, "화면 기록", text(ctx))
+
     /** 기록 파일 + 자동 입력 기록을 공유 (채팅에 첨부해서 보내면 됨) */
     fun share(ctx: Context) {
         val f = file(ctx)
