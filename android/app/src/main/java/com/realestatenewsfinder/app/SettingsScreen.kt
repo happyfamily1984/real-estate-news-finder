@@ -397,7 +397,7 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                         Column(Modifier.weight(1f)) {
                             Text("화면 읽고 기록하기", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             Text(
-                                if (recOn) "기록 중 · 화면 ${recInfo}개. 스레드·블로그에서 안 되는 동작을 해 본 뒤 '기록 보내기'로 채팅에 첨부해 주세요."
+                                if (recOn) "기록 중 · 화면 ${recInfo}개. 스레드·블로그에서 안 되는 동작을 해 본 뒤 '기록 복사'를 누르고 채팅에 붙여넣기 하세요."
                                 else "켜면 스레드·네이버 블로그 화면의 버튼·글칸 이름과 위치를 적어 둬요 (비밀번호는 안 적음).",
                                 fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -405,7 +405,8 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                         PurpleSwitch(recOn) { recOn = it; ScreenLog.set(ctx, it); recInfo = ScreenLog.screens(ctx) }
                     }
                     Row {
-                        TextButton(onClick = { recInfo = ScreenLog.screens(ctx); ScreenLog.share(ctx) }) { Text("기록 보내기") }
+                        TextButton(onClick = { recInfo = ScreenLog.screens(ctx); ScreenLog.copy(ctx); android.widget.Toast.makeText(ctx, "화면 기록을 복사했어요. 채팅에 붙여넣기 하세요.", android.widget.Toast.LENGTH_SHORT).show() }) { Text("기록 복사") }
+                        TextButton(onClick = { ScreenLog.share(ctx) }) { Text("파일로 보내기") }
                         TextButton(onClick = { ScreenLog.clear(ctx); recInfo = 0 }) { Text("기록 지우기") }
                     }
                     Text("앱 버전 ${BuildConfig.VERSION_NAME}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
