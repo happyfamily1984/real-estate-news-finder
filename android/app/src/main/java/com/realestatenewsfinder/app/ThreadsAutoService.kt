@@ -94,6 +94,19 @@ object ThreadsAuto {
     }
 }
 
+/** 제미나이에 이미지 프롬프트 보내기: 공유 승인 → (프롬프트가 입력칸에 들어간 걸 확인) → 보내기 */
+object GeminiAuto {
+    const val PACKAGE = "com.google.android.apps.bard"
+    val packages = setOf(PACKAGE, "com.google.android.googlequicksearchbox")
+    class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0)
+    @Volatile var pending: Job? = null
+    fun start(prompt: String) { pending = Job(prompt); ThreadsAuto.log = ""; ThreadsAuto.note("제미나이 자동 보내기 시작") }
+    /** 공유를 허락하는 버튼 이름 (정확히 같을 때만) */
+    val approveLabels = listOf("공유 승인", "승인", "공유", "공유하기", "허용", "계속", "동의", "확인", "Share", "Allow", "Continue", "Approve", "OK")
+    /** 보내기 버튼 이름 (일부만 같아도 됨) */
+    val sendLabels = listOf("보내기", "전송", "제출", "Send", "Submit")
+}
+
 /** 네이버 블로그 글쓰기 화면에 제목·본문 넣기 ('블로그에 올리기'를 누르면 40초 동안 유효, 한 번만 입력) */
 object BlogAuto {
     const val PACKAGE = "com.nhn.android.blog"
@@ -130,6 +143,7 @@ class ThreadsAutoService : AccessibilityService() {
         override fun run() {
             ThreadsAuto.switching?.let { runCatching { runSwitch(it) } }
             BlogAuto.pending?.let { runCatching { runBlog(it) } }
+            GeminiAuto.pending?.let { runCatching { runGemini(it) } }
             ThreadsAuto.pending?.takeIf { it.stage >= 3 }?.let { runCatching { runPost(it) } }
             handler.postDelayed(this, 250)
         }
@@ -151,6 +165,7 @@ class ThreadsAutoService : AccessibilityService() {
         if (ScreenLog.on) runCatching { rootInActiveWindow?.let { ScreenLog.capture(this, it, if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) "새 화면" else "바뀜") } }
         ThreadsAuto.switching?.let { runSwitch(it); return }
         BlogAuto.pending?.let { runCatching { runBlog(it) }; return }
+        GeminiAuto.pending?.let { runCatching { runGemini(it) }; return }
         val job = ThreadsAuto.pending ?: return
         val elapsed = System.currentTimeMillis() - job.startedAt
         if (job.stage >= 3) { runPost(job); return }
@@ -697,6 +712,49 @@ class ThreadsAutoService : AccessibilityService() {
                 }
             }
         }
+    }
+
+    // ---------- 제미나이: 공유 승인 → 보내기 ----------
+    private fun runGemini(job: GeminiAuto.Job) {
+        val now = System.currentTimeMillis()
+        fun end(msg: String) { GeminiAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+        if (now - job.startedAt > 45_000) return end("제미나이에서 보내기를 못 눌렀어요. 프롬프트는 복사돼 있으니 직접 보내 주세요.")
+        if (now - job.lastAt < 700) return
+        val root = rootInActiveWindow ?: return
+        if (root.packageName?.toString() !in GeminiAuto.packages) return
+        job.lastAt = now
+        val nodes = all(root)
+        val head = job.prompt.trim().take(12)
+        val edits = nodes.filter { it.isEditable }
+        val box = edits.firstOrNull { !it.isShowingHintText && it.text?.toString()?.contains(head) == true }
+        if (job.stage == 1) {
+            // 보냈음: 입력칸에서 프롬프트가 빠지면 생성이 시작된 것
+            if (box == null) return end("제미나이에 프롬프트를 보냈어요. 이미지가 생성되는 중이에요.")
+            if (now - job.sentAt < 3_000) return
+            job.stage = 0 // 아직 그대로면 다시 누름
+        }
+        if (box == null) {
+            // ① 공유 승인 창 (입력칸이 아직 없음)
+            val ok = nodes.firstOrNull { n -> label(n).trim().let { l -> GeminiAuto.approveLabels.any { l.equals(it, true) } } && n.isEnabled }
+            if (ok != null && job.approved < 3) { val r = click(ok) || touch(ok); job.approved++; ThreadsAuto.note("공유 승인(${label(ok).trim()}) → ${if (r) "누름" else "실패"}"); return }
+            // ② 입력칸이 비어 있으면 프롬프트 붙여넣기 (복사돼 있음)
+            val empty = edits.firstOrNull()
+            if (empty != null && !job.pasted && now - job.startedAt > 3_000) {
+                job.pasted = true
+                val r = empty.performAction(AccessibilityNodeInfo.ACTION_PASTE) || setText(empty, job.prompt)
+                ThreadsAuto.note("입력칸에 프롬프트 넣기 → ${if (r) "됨" else "실패"}")
+                return
+            }
+            if (job.tries++ == 4) ThreadsAuto.note("  보이는 글자: " + nodes.map { label(it).trim() }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(14) })
+            return
+        }
+        // ③ 보내기
+        val send = nodes.filter { n -> label(n).trim().let { l -> l.length <= 20 && GeminiAuto.sendLabels.any { l.contains(it, true) } } && n.isEnabled }
+            .maxByOrNull { bounds(it).bottom }
+        if (send == null) { if (job.tries++ == 4) ThreadsAuto.note("  보내기 버튼 없음: " + nodes.map { label(it).trim() }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(14) }); return }
+        val r = if (job.stage == 0 && job.sentAt == 0L) click(send) || touch(send) else touch(send)
+        ThreadsAuto.note("보내기(${label(send).trim()}) → ${if (r) "누름" else "실패"}")
+        if (r) { job.stage = 1; job.sentAt = now }
     }
 
     /** 본문(과 첫 댓글)을 다 넣은 뒤: 잠깐 기다렸다가 '게시'를 누르고, 글쓰기 화면이 닫히면 홈 화면으로 */
