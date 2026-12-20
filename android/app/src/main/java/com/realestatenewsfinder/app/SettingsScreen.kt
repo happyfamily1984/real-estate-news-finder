@@ -389,6 +389,25 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                         TextButton(onClick = { showLog = !showLog }) { Text(if (showLog) "전환 기록 닫기" else "전환 기록 보기") }
                         TextButton(onClick = { ThreadsKit.copy(ctx, "전환 기록", ThreadsAuto.log.ifBlank { "기록 없음" }) }) { Text("기록 복사") }
                     }
+                    // 화면 읽고 기록하기: 자동 입력이 안 될 때 화면 구조를 기록해서 보냄
+                    var recOn by remember { mutableStateOf(Prefs(ctx).screenLog) }
+                    var recInfo by remember { mutableStateOf(ScreenLog.screens(ctx)) }
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("화면 읽고 기록하기", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                if (recOn) "기록 중 · 화면 ${recInfo}개. 스레드·블로그에서 안 되는 동작을 해 본 뒤 '기록 보내기'로 채팅에 첨부해 주세요."
+                                else "켜면 스레드·네이버 블로그 화면의 버튼·글칸 이름과 위치를 적어 둬요 (비밀번호는 안 적음).",
+                                fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        PurpleSwitch(recOn) { recOn = it; ScreenLog.set(ctx, it); recInfo = ScreenLog.screens(ctx) }
+                    }
+                    Row {
+                        TextButton(onClick = { recInfo = ScreenLog.screens(ctx); ScreenLog.share(ctx) }) { Text("기록 보내기") }
+                        TextButton(onClick = { ScreenLog.clear(ctx); recInfo = 0 }) { Text("기록 지우기") }
+                    }
                     Text("앱 버전 ${BuildConfig.VERSION_NAME}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (showLog) Text(ThreadsAuto.log.ifBlank { "아직 기록이 없어요." }, fontSize = 11.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
