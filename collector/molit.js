@@ -88,8 +88,8 @@ export async function fetchMonth(api, lawdCd, ym, { key = process.env.MOLIT_API_
         if (body.startsWith('<')) break;
         throw new Error(body.startsWith('{') ? (JSON.parse(body).error ?? body) : `HTTP ${res.status}`);
       } catch (e) {
-        if (tries >= 2) throw new Error(`실거래 받기 실패 (${api} ${lawdCd} ${ym}): ${e.message}`);
-        await new Promise((r) => setTimeout(r, 1500 * (tries + 1)));
+        if (tries >= 4) throw new Error(`실거래 받기 실패 (${api} ${lawdCd} ${ym}): ${e.message}`);
+        await new Promise((r) => setTimeout(r, 3000 * (tries + 1)));
       }
     }
     const p = parseXml(body);

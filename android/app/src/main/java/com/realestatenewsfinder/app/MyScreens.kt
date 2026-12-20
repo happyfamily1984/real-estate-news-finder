@@ -156,7 +156,7 @@ fun MyScreen(
                             fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 6.dp, top = 4.dp),
                         )
                         if (list.isEmpty()) Text(
-                            if (days.isEmpty()) "새로 신고된 거래가 생기면 여기에 모여요. 수집은 3시간마다 해요." else "위에서 다른 날을 눌러 최근 신고를 볼 수 있어요.",
+                            if (days.isEmpty()) "새로 신고된 거래가 생기면 여기에 모여요. 수집은 1시간마다 해요." else "위에서 다른 날을 눌러 최근 신고를 볼 수 있어요.",
                             fontSize = 13.sp, lineHeight = 18.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
                         )
                     }
@@ -177,7 +177,7 @@ fun MyScreen(
                     items(data.notes, key = { "n$it" }) { n -> Text("※ $n", fontSize = 12.sp, lineHeight = 17.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp)) }
                     item {
                         Text(
-                            "자료: 국토교통부 실거래가 공개시스템, 법원경매정보(${data.court}) · 확인 ${ago(data.time)} · 3시간마다 새로 받아요",
+                            "자료: 국토교통부 실거래가 공개시스템, 법원경매정보(${data.court}) · 확인 ${ago(data.time)} · 1시간마다 새로 받아요",
                             fontSize = 12.sp, lineHeight = 17.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp),
                         )
                     }

@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * 내 단지: 깊게 보는 메인 단지들의 실거래 분석과 경매 물건.
- * 이 저장소의 수집기(collector/, Actions 'my')가 3시간마다 만들어 store 브랜치의 main/my.json에 올리고, 앱은 그걸 받아 보여줌.
+ * 이 저장소의 수집기(collector/, Actions 'my')가 1시간마다 만들어 store 브랜치의 main/my.json에 올리고, 앱은 그걸 받아 보여줌.
  * 단지 분석·경매 물건마다 올릴 글(post)이 보고서함과 같은 꼴로 들어 있음.
  */
 data class MyArea(
