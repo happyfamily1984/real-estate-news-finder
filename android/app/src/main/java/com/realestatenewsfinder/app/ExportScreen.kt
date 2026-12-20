@@ -367,7 +367,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
                             OutlinedButton(enabled = scanEnded && summaryState != "working", onClick = { summaryRun++ }) {
                                 Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("다시 요약")
                             }
-                            Button(onClick = { ThreadsKit.copy(ctx, "본문", outText) }) {
+                            Button(onClick = { (if (blog) ThreadsKit.copyRich(ctx, "본문", outText) else ThreadsKit.copy(ctx, "본문", outText)) }) {
                                 Icon(Icons.Filled.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("복사하기")
                             }
                             if (blog) OutlinedButton(onClick = { ThreadsKit.copy(ctx, "제목", blogTitle) }) { Text("제목 복사") }
@@ -392,7 +392,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
             ) { Text("갤러리 저장") }
             val go = {
                 if (files != null) {
-                    ThreadsKit.copy(ctx, "본문", outText) // 자동 입력이 안 되면 붙여넣기만 하면 되도록
+                    (if (blog) ThreadsKit.copyRich(ctx, "본문", outText) else ThreadsKit.copy(ctx, "본문", outText)) // 자동 입력이 안 되면 붙여넣기만 하면 되도록
                     // 자동 입력이 켜져 있으면: (설정에 따라) 계정 확인·전환 → 보내기 → 본문 붙여넣기
                     val other = if (blog) BlogLog.otherAccount(ctx, post.id, account) else null
                     if (other != null) dupAsk = other

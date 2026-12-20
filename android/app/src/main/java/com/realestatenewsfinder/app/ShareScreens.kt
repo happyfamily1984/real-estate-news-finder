@@ -240,7 +240,7 @@ fun ThreadShareScreen(
                     }, fontSize = 12.sp, lineHeight = 17.sp, color = muted)
                     Spacer(Modifier.height(6.dp))
                     if (blog) OutlinedButton(onClick = { ThreadsKit.copy(ctx, "제목", blogTitle) }) { Text("제목 복사") }
-                    Button(onClick = { ThreadsKit.copy(ctx, "본문", outText) }) {
+                    Button(onClick = { (if (blog) ThreadsKit.copyRich(ctx, "본문", outText) else ThreadsKit.copy(ctx, "본문", outText)) }) {
                         Icon(Icons.Filled.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("복사하기")
                     }
                 }
@@ -257,7 +257,7 @@ fun ThreadShareScreen(
             }) { Text("갤러리 저장") }
             GradientButton("${platform.label}에 올리기", null, onClick = {
                 if (ready) {
-                    ThreadsKit.copy(ctx, "본문", outText)
+                    (if (blog) ThreadsKit.copyRich(ctx, "본문", outText) else ThreadsKit.copy(ctx, "본문", outText))
                     if (platform != Platform.THREADS || ThreadsAuto.isEnabled(ctx)) share() else showAutoHelp = true
                 }
             }, modifier = Modifier.weight(1f))
