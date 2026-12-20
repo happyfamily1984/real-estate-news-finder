@@ -302,7 +302,10 @@ class ThreadsAutoService : AccessibilityService() {
         if (body != null) {
             val current = if (body.isShowingHintText) "" else body.text?.toString().orEmpty()
             if (current.contains(job.body.take(15))) { end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요."); return }
-            val ok = setText(body, if (current.isBlank()) job.body else current + "\n" + job.body) || body.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+            // 링크가 있으면 붙여넣기 먼저 (복사본에 하이퍼링크가 담겨 있음). 글자 바꿔 넣기는 링크가 그냥 글자가 됨
+            val hasLink = job.body.contains("http")
+            val ok = if (hasLink && current.isBlank()) body.performAction(AccessibilityNodeInfo.ACTION_PASTE) || setText(body, job.body)
+                else setText(body, if (current.isBlank()) job.body else current + "\n" + job.body) || body.performAction(AccessibilityNodeInfo.ACTION_PASTE)
             ThreadsAuto.note("본문 넣기 → ${if (ok) "됨" else "실패"}")
             if (ok) end("제목과 본문을 넣었어요. 확인 후 등록을 눌러주세요.")
             else if (++job.bodyTries >= 3) end("본문 칸에 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요.")

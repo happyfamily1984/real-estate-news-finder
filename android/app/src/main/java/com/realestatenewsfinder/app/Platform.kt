@@ -112,7 +112,7 @@ object PlatformKit {
             ThreadsKit.upload(ctx, files, text); return
         }
         if (p == Platform.BLOG && title.isNotBlank()) ThreadsKit.copy(ctx, "제목", title)
-        ThreadsKit.copy(ctx, "본문", text)
+        if (p == Platform.BLOG) ThreadsKit.copyRich(ctx, "본문", text) else ThreadsKit.copy(ctx, "본문", text)
         // 접근성 자동 입력이 켜져 있으면 블로그 글쓰기 화면에 제목·본문을 넣어 줌
         val auto = p == Platform.BLOG && ThreadsAuto.isEnabled(ctx)
         if (auto) BlogAuto.start(title, text)

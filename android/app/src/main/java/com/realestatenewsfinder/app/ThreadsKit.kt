@@ -133,6 +133,29 @@ object ThreadsKit {
 
     // ---------- 복사 · 저장 · 공유 ----------
 
+    /** 글 속 주소를 누를 수 있는 링크(<a>)로 바꾼 HTML. 블로그 편집기에 붙여 넣을 때 하이퍼링크로 들어가게 */
+    fun linkHtml(text: String): String {
+        fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        val url = Regex("https?://[^\\s<>\"]+")
+        val sb = StringBuilder(); var last = 0
+        url.findAll(text).forEach { m ->
+            sb.append(esc(text.substring(last, m.range.first)))
+            val u = m.value.trimEnd('.', ',', ')')
+            sb.append("<a href=\"").append(esc(u)).append("\">").append(esc(u)).append("</a>")
+            sb.append(esc(m.value.substring(u.length)))
+            last = m.range.last + 1
+        }
+        sb.append(esc(text.substring(last)))
+        return sb.toString().split("\n").joinToString("") { if (it.isEmpty()) "<p><br></p>" else "<p>$it</p>" }
+    }
+
+    /** 주소가 링크로 살아 있게 복사 (일반 글자도 같이 담아서, HTML을 못 받는 앱은 그냥 글자로) */
+    fun copyRich(ctx: Context, label: String, text: String) {
+        val cm = ctx.getSystemService(ClipboardManager::class.java)
+        cm.setPrimaryClip(if (text.contains("http")) ClipData.newHtmlText(label, text, linkHtml(text)) else ClipData.newPlainText(label, text))
+        if (Build.VERSION.SDK_INT < 33) Toast.makeText(ctx, "$label 복사했어요", Toast.LENGTH_SHORT).show()
+    }
+
     fun copy(ctx: Context, label: String, text: String) {
         val cm = ctx.getSystemService(ClipboardManager::class.java)
         cm.setPrimaryClip(ClipData.newPlainText(label, text))

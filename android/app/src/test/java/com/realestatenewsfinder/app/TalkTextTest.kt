@@ -40,4 +40,10 @@ class TalkTextTest {
         assertEquals(listOf("데일리하우징 (12/1) https://x", "국토교통부 실거래가 (12/17 받음)"), s)
         assertEquals("자료 출처: 데일리하우징, 국토교통부 실거래가", TalkText.sourceLine(s))
     }
+
+    @Test
+    fun linkHtml() {
+        val h = ThreadsKit.linkHtml("방 안내\n\n👉 https://open.kakao.com/o/pW1L16Xi.")
+        assertEquals("<p>방 안내</p><p><br></p><p>👉 <a href=\"https://open.kakao.com/o/pW1L16Xi\">https://open.kakao.com/o/pW1L16Xi</a>.</p>", h)
+    }
 }
