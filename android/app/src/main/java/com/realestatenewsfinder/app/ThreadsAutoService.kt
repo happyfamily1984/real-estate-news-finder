@@ -12,7 +12,7 @@ import android.widget.Toast
 /** 스레드 자동 입력 작업 (내보내기 화면에서 '스레드에 올리기'를 누르면 30초 동안 유효, 한 번만 입력) */
 object ThreadsAuto {
     /** comment: 본문 다음 칸('스레드에 추가')에 넣을 첫 댓글. stage 0 본문 전, 1 '스레드에 추가' 누를 차례, 2 둘째 칸에 넣을 차례 */
-    class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var composeClicked: Boolean = false, val comment: String? = null, var stage: Int = 0, var addAt: Long = 0)
+    class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var composeClicked: Boolean = false, val comment: String? = null, var stage: Int = 0, var addAt: Long = 0, var postAt: Long = 0, var postTries: Int = 0)
 
     /**
      * 계정 확인·전환 작업: 스레드가 target 계정이면 아무것도 하지 않고, 다른 계정이면 로그아웃 후 target으로 로그인.
@@ -119,7 +119,7 @@ object BlogAuto {
  * - 계정 확인·전환: 올릴 계정이 아니면 로그아웃하고 저장된 계정 목록에서 올릴 계정을 선택 (설정에서 켠 경우)
  * - 글쓰기 화면이 아니면 '새 스레드/만들기' 버튼을 눌러 글쓰기 화면을 엶
  * - 본문 입력칸에 본문을 한 번 붙여넣음
- * - 스레드 게시 버튼은 누르지 않음. 블로그는 본문·링크를 넣은 뒤 등록을 누르고 홈 화면으로 나감
+ * - 스레드는 본문(과 첫 댓글)을 넣은 뒤 게시를 누르고 홈 화면으로 나감. 블로그는 본문·링크를 넣은 뒤 등록을 누르고 홈 화면으로 나감
  */
 class ThreadsAutoService : AccessibilityService() {
     private val composeLabels = listOf("새 스레드", "새로운 스레드", "만들기", "작성", "New thread", "Create", "Compose")
@@ -130,6 +130,7 @@ class ThreadsAutoService : AccessibilityService() {
         override fun run() {
             ThreadsAuto.switching?.let { runCatching { runSwitch(it) } }
             BlogAuto.pending?.let { runCatching { runBlog(it) } }
+            ThreadsAuto.pending?.takeIf { it.stage >= 3 }?.let { runCatching { runPost(it) } }
             handler.postDelayed(this, 250)
         }
     }
@@ -152,6 +153,7 @@ class ThreadsAutoService : AccessibilityService() {
         BlogAuto.pending?.let { runCatching { runBlog(it) }; return }
         val job = ThreadsAuto.pending ?: return
         val elapsed = System.currentTimeMillis() - job.startedAt
+        if (job.stage >= 3) { runPost(job); return }
         if (elapsed > (if (job.stage > 0) 45_000 else 30_000)) {
             ThreadsAuto.pending = null
             ThreadsAuto.note(if (job.stage > 0) "끝: 첫 댓글 칸을 못 찾음" else "끝: 30초 안에 스레드 글쓰기 칸을 찾지 못함")
@@ -161,7 +163,7 @@ class ThreadsAutoService : AccessibilityService() {
         val root = rootInActiveWindow ?: return
         if (root.packageName != ThreadsKit.THREADS_PACKAGE) return
 
-        // 첫 댓글: 본문을 넣은 뒤 '스레드에 추가'를 눌러 둘째 칸을 열고 링크 문구를 넣음 (게시는 직접)
+        // 첫 댓글: 본문을 넣은 뒤 '스레드에 추가'를 눌러 둘째 칸을 열고 링크 문구를 넣음 (그다음 게시까지 자동)
         if (job.stage == 1) {
             val btn = find(root) { n -> val l = label(n).trim(); l.isNotEmpty() && ThreadsAuto.addLabels.any { l.equals(it, true) || l.startsWith(it, true) } }
             var t = btn; while (t != null && !t.isClickable) t = t.parent
@@ -176,8 +178,9 @@ class ThreadsAutoService : AccessibilityService() {
             ThreadsKit.copy(this, "첫 댓글", c)
             val ok = setText(second, c) || second.performAction(AccessibilityNodeInfo.ACTION_PASTE)
             ThreadsAuto.note("첫 댓글 넣기 → ${if (ok) "됨" else "실패"}")
+            if (ok) { startPost(job); return }
             ThreadsAuto.pending = null
-            Toast.makeText(this, if (ok) "본문과 첫 댓글(오픈톡 링크)을 넣었어요. 확인 후 게시를 눌러주세요." else "첫 댓글을 못 넣었어요. 복사해 뒀으니 붙여 주세요.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "첫 댓글을 못 넣었어요. 복사해 뒀으니 붙여 주세요.", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -187,7 +190,7 @@ class ThreadsAutoService : AccessibilityService() {
             ThreadsAuto.pending = null
             val current = if (input.isShowingHintText) "" else input.text?.toString().orEmpty()
             if (current.contains(job.text.take(15))) { // 스레드가 이미 본문을 받아 넣은 경우
-                if (job.comment != null) { job.stage = 1; ThreadsAuto.pending = job }
+                if (job.comment != null) { job.stage = 1; ThreadsAuto.pending = job } else startPost(job)
                 return
             }
             input.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
@@ -202,7 +205,7 @@ class ThreadsAutoService : AccessibilityService() {
             }
             ThreadsAuto.note("본문 넣기 → ${if (ok) "됨" else "실패"}")
             if (ok && job.comment != null) { job.stage = 1; ThreadsAuto.pending = job; return }
-            if (ok) finish()
+            if (ok) startPost(job)
             return
         }
         // 글쓰기 화면이 아직 아니면 (공유로 바로 안 열렸을 때) 새 글 버튼을 한 번 누름
@@ -696,9 +699,31 @@ class ThreadsAutoService : AccessibilityService() {
         }
     }
 
-    private fun finish() {
-        ThreadsAuto.pending = null
-        Toast.makeText(this, "본문을 입력했어요. 확인 후 게시를 눌러주세요.", Toast.LENGTH_LONG).show()
+    /** 본문(과 첫 댓글)을 다 넣은 뒤: 잠깐 기다렸다가 '게시'를 누르고, 글쓰기 화면이 닫히면 홈 화면으로 */
+    private fun startPost(job: ThreadsAuto.Job) { job.stage = 3; job.postAt = System.currentTimeMillis(); ThreadsAuto.pending = job }
+
+    private val postLabels = listOf("게시", "Post")
+    private fun runPost(job: ThreadsAuto.Job) {
+        val now = System.currentTimeMillis()
+        fun end(msg: String) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+        if (now - job.postAt > 40_000) return end("게시 버튼을 못 눌렀어요. 직접 게시를 눌러주세요.")
+        val root = rootInActiveWindow ?: return
+        val inThreads = root.packageName == ThreadsKit.THREADS_PACKAGE
+        val nodes = if (inThreads) all(root) else emptyList()
+        val composing = inThreads && nodes.any { it.isEditable }
+        if (job.stage == 4) {
+            if (!composing) { ThreadsAuto.note("게시 끝 → 홈으로"); performGlobalAction(GLOBAL_ACTION_HOME); return end("스레드에 게시했어요.") }
+            if (now - job.addAt < 5_000) return // 눌렀으니 글쓰기 화면이 닫히길 기다림
+            job.stage = 3; job.postTries++ // 안 닫혔으면 다시 (이번엔 직접 터치)
+        }
+        if (!inThreads || now - job.postAt < 1_500) return // 사진·글이 다 붙을 때까지 잠깐
+        if (now - job.addAt < 800) return
+        val btn = nodes.firstOrNull { n -> label(n).trim().let { l -> postLabels.any { l.equals(it, true) } } && (n.isEnabled) }
+        if (btn == null) { job.addAt = now; return }
+        val ok = if (job.postTries == 0) click(btn) || touch(btn) else touch(btn)
+        ThreadsAuto.note("게시 → ${if (ok) "누름" else "실패"}")
+        job.addAt = now
+        if (ok) job.stage = 4 else if (++job.postTries > 5) end("게시 버튼을 못 눌렀어요. 직접 게시를 눌러주세요.")
     }
 
     private fun find(root: AccessibilityNodeInfo, match: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
