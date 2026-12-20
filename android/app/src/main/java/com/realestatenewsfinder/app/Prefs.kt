@@ -203,6 +203,9 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("freshSeen", null)
         set(v) = sp.edit().putStringSet("freshSeen", v).apply()
     /** 새 실거래 오픈톡 알림 켜기 (기본 켬) */
+    var screenLog: Boolean
+        get() = sp.getBoolean("screenLog", false)
+        set(v) = sp.edit().putBoolean("screenLog", v).apply()
     var freshTalk: Boolean
         get() = sp.getBoolean("freshTalk", true)
         set(v) = sp.edit().putBoolean("freshTalk", v).apply()

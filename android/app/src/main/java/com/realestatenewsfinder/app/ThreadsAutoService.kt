@@ -132,6 +132,7 @@ class ThreadsAutoService : AccessibilityService() {
     }
 
     override fun onServiceConnected() {
+        ScreenLog.load(this)
         super.onServiceConnected()
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, 250)
@@ -143,6 +144,7 @@ class ThreadsAutoService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (ScreenLog.on) runCatching { rootInActiveWindow?.let { ScreenLog.capture(this, it, if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) "새 화면" else "바뀜") } }
         ThreadsAuto.switching?.let { runSwitch(it); return }
         BlogAuto.pending?.let { runCatching { runBlog(it) }; return }
         val job = ThreadsAuto.pending ?: return
