@@ -100,7 +100,7 @@ object BlogAuto {
     class Job(
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
         var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
-        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
+        var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
     )
@@ -239,7 +239,7 @@ class ThreadsAutoService : AccessibilityService() {
     private fun runBlog(job: BlogAuto.Job) {
         val now = System.currentTimeMillis()
         fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
-        if (now - job.startedAt > 40_000) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
+        if (now - job.startedAt > 75_000) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
         val root = rootInActiveWindow ?: return
         if (root.packageName != BlogAuto.PACKAGE) return
@@ -325,6 +325,15 @@ class ThreadsAutoService : AccessibilityService() {
         }
         // 본문 자리에 커서가 없음 (사진만 있고 글 칸이 아직 없음) → 한 번에 한 가지씩 시도해서 사진 아래에 커서를 놓음
         val win = bounds(root).takeIf { it.height() > 0 } ?: resources.displayMetrics.let { android.graphics.Rect(0, 0, it.widthPixels, it.heightPixels) }
+        // ③ 사진이 많으면 글 칸이 한참 아래 → 더 안 내려갈 때까지(최대 25번) 넘긴 뒤 다음 단계로
+        if (job.stage == 2) {
+            val sc = nodes.filter { it.isScrollable }.maxByOrNull { bounds(it).let { b -> b.width().toLong() * b.height() } }
+            val ok = sc?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) == true
+            job.scrolls++
+            if (job.scrolls == 1 || !ok || job.scrolls % 5 == 0) ThreadsAuto.note("아래로 넘기기 ${job.scrolls}번 → ${if (ok) "됨" else "끝"}")
+            if (!ok || job.scrolls >= 25) job.stage = 5
+            return
+        }
         when (job.stage++) {
             0 -> {
                 // ① 제목 칸에서 '다음/엔터' → 본문으로 넘어감
@@ -338,11 +347,6 @@ class ThreadsAutoService : AccessibilityService() {
                 ThreadsAuto.note("  도구 줄: " + bar.take(8).joinToString(" | ") { "${label(it).take(8)}@${bounds(it).centerX() * 100 / win.width().coerceAtLeast(1)}%" })
                 val btn = nodes.firstOrNull { n -> label(n).trim().let { it == "텍스트" || it == "텍스트 추가" || it == "글" || it == "글쓰기" || it.equals("Text", true) } } ?: bar.getOrNull(1)
                 ThreadsAuto.note("글자 버튼 → ${if (btn != null && click(btn)) "누름" else "없음"}")
-            }
-            2, 3, 4 -> {
-                // ③ 맨 아래까지 넘김 (사진 아래 빈 자리가 보이게)
-                val ok = nodes.lastOrNull { it.isScrollable }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) == true
-                ThreadsAuto.note("아래로 넘기기 → ${if (ok) "됨" else "끝"}")
             }
             5 -> {
                 // ④ 도구 줄 바로 위 빈 자리를 눌러 커서를 놓음 ('등록'·'위치 추가'와는 먼 곳)
