@@ -80,7 +80,8 @@ object FreshTalk {
         val seen = prefs.freshSeen
         // 조용한 시간에는 '본 것'으로 표시하지 않음 → 아침에 알림으로 나감 (처음 실행 때만 표시)
         if (seen != null && quiet(hour)) return emptyList()
-        prefs.freshSeen = (seen.orEmpty() + data.fresh.map { stamp(it) }).let { all -> all.toList().takeLast(400).toSet() }
+        // 지금 자료에 있는 거래만 기억 (목록에서 빠진 옛 거래 표시는 버림 → 크기가 자료 크기를 넘지 않음)
+        prefs.freshSeen = data.fresh.map { stamp(it) }.toSet()
         if (seen == null || !prefs.freshTalk) return emptyList()
         val news = data.fresh.filter { stamp(it) !in seen }
         if (news.isEmpty() || !HotPostWorker.canNotify(ctx)) return news
