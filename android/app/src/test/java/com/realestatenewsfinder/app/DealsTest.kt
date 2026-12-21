@@ -48,7 +48,7 @@ class DealsTest {
             trade("2026-09-01", 150000, area = 59.97), trade("2026-10-30", 200000, canceled = true),
         )
         val t = DealText.summary("래미안슈르", "경기도 과천시", "원문동", "trade", DealPeriod.Y1, deals, casual = true)
-        assertTrue(t, t.startsWith("같은 래미안슈르 84㎡인데 매매 2억원 차이?") && t.lines()[1] == "래미안슈르 최근 1년 매매 실거래 정리 (과천시 원문동)")
+        assertTrue(t, t.startsWith("😱 같은 래미안슈르 84㎡인데 매매 2억원 차이!\n누구는 비싸게") && t.lines()[2] == "래미안슈르 최근 1년 매매 실거래 정리 (과천시 원문동)")
         assertTrue(t, t.contains("거래 5건, 평균 17억 3,200만원")) // 해제 거래는 빼고 계산
         assertTrue(t, t.contains("최고 19억원 (84㎡ 12층, 10/19)"))
         assertTrue(t, t.contains("59㎡ 15억원 (1건)"))
@@ -67,11 +67,11 @@ class DealsTest {
         assertTrue(c.isRecordHigh)
         assertEquals("2026-08-20", c.last!!.date)
         val t = DealText.fresh("래미안슈르", "경기도 과천시", "원문동", listOf(fresh), history + fresh, DealPeriod.Y1, casual = true)
-        assertTrue(t, t.startsWith("🔥 래미안슈르 84㎡ 신고가 떴어. 19억원\n최근 래미안슈르 실거래 발생 (과천시 원문동)"))
+        assertTrue(t, t.startsWith("🔥[속보] 래미안슈르 84㎡ 신고가 터졌다! 19억원\n기존 최고 18억 2,000만원 깨고 8,000만원 더 줬어. 또 오르는 거야?\n최근 래미안슈르 실거래 발생 (과천시 원문동)"))
         assertTrue(t, t.contains("[매매] 84㎡ 12층 19억원 (계약 10/19)"))
-        assertTrue(t, t.contains("같은 면적 최근 1년 평균 17억 5,333만원(3건)보다 1억 4,667만원 높음 (+8.4%)"))
-        assertTrue(t, t.contains("기간 내 최고가 18억 2,000만원을 넘은 신고가"))
-        assertTrue(t, t.contains("직전 거래(8/20 10층 18억 2,000만원)보다 8,000만원 올랐음"))
+        assertTrue(t, t.contains("👉 최근 1년 평균 17억 5,333만원(3건)보다 1억 4,667만원 비싸게 샀어 (+8.4%)"))
+        assertTrue(t, t.contains("🔺 기존 최고가 18억 2,000만원 깨고 신고가"))
+        assertTrue(t, t.contains("👉 직전(8/20 10층 18억 2,000만원)보다 8,000만원 올랐어"))
         // 비교할 같은 면적 거래가 없을 때
         val alone = DealText.fresh("래미안슈르", "경기도 과천시", "원문동", listOf(trade("2026-10-01", 99000, area = 40.0, key = "x")), history, DealPeriod.M6, casual = false)
         assertTrue(alone, alone.contains("최근 6개월 동안 같은 면적 매매 거래가 없어서 비교할 값이 없어요"))

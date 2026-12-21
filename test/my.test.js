@@ -159,7 +159,7 @@ test('오늘의 실거래: 처음 본 거래만 새 거래, 신고가·직전 �
   assert.equal(freshLine(fresh[0]), '한가람신라 46㎡ 7층 매매: 6억4,000만원 (11/17 계약) ← 신고가 (직전 최고 6억원보다 4,000만원 ↑)');
   const p = freshPost(fresh, '2026-12-15', '2026-12-16');
   assert.equal(p.title, '평촌 오늘의 실거래 12/15: 한가람신라 46㎡ 6억4,000만 신고가');
-  assert.ok(p.thread.startsWith('평촌 관양동 12/15 새로 신고된 실거래 1건.'));
+  assert.ok(/^(🔥|🏠|⚠️|📢)/.test(p.thread) && p.thread.includes('평촌 관양동 12/15 새 실거래 1건'), p.thread);
   assert.ok(p.cards.some((k) => k.title === '신고가'));
   assert.equal(manwon(2000), '2,000만');
 });
