@@ -223,6 +223,17 @@ class ThreadsAutoService : AccessibilityService() {
             ThreadsAuto.pending = null
             val current = if (input.isShowingHintText) "" else input.text?.toString().orEmpty()
             if (current.contains(job.text.take(15))) { // 스레드가 이미 본문을 받아 넣은 경우
+                // 글만 공유하면 스레드가 줄바꿈을 빼고 넣음 → 전체를 골라 줄바꿈 있는 본문으로 다시 붙여넣기
+                if (job.text.contains('\n') && !current.contains('\n')) {
+                    ThreadsKit.copy(this, "본문", job.text)
+                    input.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+                    input.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, current.length)
+                    })
+                    val ok = input.performAction(AccessibilityNodeInfo.ACTION_PASTE) || setText(input, job.text)
+                    ThreadsAuto.note("줄바꿈 살려 다시 넣기 → ${if (ok) "됨" else "실패"}")
+                }
                 if (job.comment != null) { job.stage = 1; ThreadsAuto.pending = job } else startPost(job)
                 return
             }
