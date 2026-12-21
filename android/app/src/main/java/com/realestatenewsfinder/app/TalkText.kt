@@ -37,12 +37,11 @@ object TalkText {
     fun hookLine(head: String, points: List<String> = emptyList()): String {
         val h = shorten(head.replace(Regex("^[📌🔥🚨📢⚡]\\s*"), ""), 40)
         val all = h + " " + points.joinToString(" ")
-        val icon = when {
-            Regex("신고가|최고|역대|급등|폭등|폭락|급락|막힌|막혀|끝나|D-\\d|마감|첫|처음").containsMatchIn(all) -> "🔥"
-            all.any(Char::isDigit) -> "🚨"
-            else -> "📢"
-        }
-        return "$icon $h"
+        if (Regex("^\\p{So}").containsMatchIn(head.trim()) && !head.trim().startsWith("📌")) return shorten(head.trim(), 44) // AI가 이미 이모지로 시작한 후킹이면 그대로
+        val strong = Regex("신고가|최고|역대|급등|폭등|폭락|급락|막힌|막혀|끝나|D-\\d|마감|첫|처음|속보|충격|비상").containsMatchIn(all)
+        val icon = when { strong -> "🔥"; all.any(Char::isDigit) -> "🚨"; else -> "⚡" }
+        val end = if (h.lastOrNull() in listOf('!', '?', '.', '…')) "" else "!"
+        return "$icon $h$end"
     }
 
     /** 이미 써 둔 긴 글을 3줄로: 인사·출처·태그·주소·빈 줄을 빼고 첫 줄 + 숫자 든 줄 */

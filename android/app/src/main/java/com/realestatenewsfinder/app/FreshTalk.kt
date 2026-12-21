@@ -64,32 +64,43 @@ object FreshTalk {
     private fun amt(f: MyFresh) = if (f.type == "trade") f.price else f.deposit
 
     /**
-     * 후킹 한 줄 (가장 센 사실 하나): 신고가 → 직전보다 크게 오르내린 거래 → 매매 → 건수.
-     * polite = 오픈톡(존댓말), 아니면 스레드(반말). 숫자는 자료 그대로
+     * 후킹 두 줄 (가장 센 사실 하나를 세게): 신고가 → 직전보다 크게 오르내린 거래 → 같은 값 → 매매 → 건수.
+     * 첫 줄 = 눈을 끄는 한 방, 둘째 줄 = 그 숫자가 왜 센지 + 찌르는 질문. polite = 오픈톡(존댓말), 아니면 스레드(반말). 숫자는 자료 그대로
      */
-    fun hook(list: List<MyFresh>, polite: Boolean): String {
+    fun hooks(list: List<MyFresh>, polite: Boolean): Pair<String, String> {
         fun e(c: String, p: String) = if (polite) p else c
         val ok = list.filter { !it.canceled }
-        ok.filter { it.high != null && it.type != "monthly" }.maxByOrNull { amt(it) }?.let { f ->
-            return "🔥 ${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} 신고가 " + e("떴어", "나왔습니다") + "! ${money(amt(f))}"
+        ok.filter { it.high != null && it.type != "monthly" }.maxByOrNull { amt(it) - it.high!! }?.let { f ->
+            return "🔥[속보] ${f.name} ${f.area.toInt()}㎡ 신고가 " + e("터졌다", "터졌습니다") + "! ${money(amt(f))}" to
+                "직전 최고 ${money(f.high!!)}보다 ${money(amt(f) - f.high)} 더 주고 " + e("샀어. 평촌 다시 불붙는 거야?", "샀습니다. 평촌 다시 불붙나요?")
         }
         ok.filter { it.type != "monthly" && it.prevAmount != null && amt(it) != it.prevAmount }.maxByOrNull { kotlin.math.abs(amt(it) - it.prevAmount!!) }?.let { f ->
             val g = amt(f) - f.prevAmount!!
-            return "🚨 ${f.name} ${f.typeLabel}, 직전보다 ${money(kotlin.math.abs(g))} " + if (g > 0) e("올랐어", "올랐습니다") else e("떨어졌어", "내렸습니다")
+            return if (g > 0) "🚨 ${f.name} ${f.area.toInt()}㎡ ${f.typeLabel}, ${money(g)} " + e("뛰었다", "뛰었습니다") + "!" to
+                "직전 ${money(f.prevAmount)} → 이번 ${money(amt(f))}. " + e("이 가격 실화냐?", "이 가격 실화인가요?")
+            else "😱 ${f.name} ${f.area.toInt()}㎡ ${f.typeLabel}, ${money(-g)} " + e("빠졌다", "빠졌습니다") + "!" to
+                "직전 ${money(f.prevAmount)} → 이번 ${money(amt(f))}. " + e("기회야, 함정이야?", "기회일까요, 함정일까요?")
         }
-        ok.firstOrNull { it.type == "trade" }?.let { f -> return "🏠 ${f.name} ${f.area.toInt()}㎡ ${money(f.price)}에 " + e("팔렸어", "팔렸습니다") }
-        return "📢 평촌 새 실거래 ${list.size}건 " + e("올라왔어", "올라왔습니다")
+        ok.firstOrNull { it.type != "monthly" && it.prevAmount != null }?.let { f ->
+            return "👀 ${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} ${money(amt(f))}, 직전이랑 " + e("똑같아", "똑같습니다") to
+                e("가격이 꿈쩍도 안 해. 평촌 버티기 들어간 거야?", "가격이 꿈쩍도 안 합니다. 평촌 버티기 들어갔나요?")
+        }
+        ok.firstOrNull { it.type == "trade" }?.let { f ->
+            return "🏠 방금 신고! ${f.name} ${f.area.toInt()}㎡ ${money(f.price)}에 " + e("팔렸다", "팔렸습니다") to
+                e("이 값이면 싸다 vs 비싸다?", "이 값, 싸다고 보세요 비싸다고 보세요?")
+        }
+        return "📢 평촌 새 실거래 ${list.size}건 " + e("떴다", "떴습니다") to e("우리 단지도 있을까?", "우리 단지도 있는지 확인해 보세요")
     }
 
-    /** 오픈톡에 올릴 글: 3줄 이하 (머리줄 + 거래 두 줄, 더 있으면 '외 N건') */
+    /** 오픈톡에 올릴 글: 3줄 (후킹 / 왜 센지 / 다른 거래 요약) */
     fun text(list: List<MyFresh>, day: String): String = buildString {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
+        val (h1, h2) = hooks(list, polite = true)
+        append(h1).append("\n").append(h2)
         val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
-        append(hook(list, polite = true)).append(" ($md 신고 ${list.size}건)")
-        sorted.take(2).forEachIndexed { i, f ->
-            append("\n• ").append(short(f))
-            if (i == 1 && sorted.size > 2) append(" 외 ${sorted.size - 2}건")
-        }
+        append("\n📍 ").append(sorted.take(2).joinToString(" / ") { short(it) })
+        if (sorted.size > 2) append(" 외 ${sorted.size - 2}건")
+        append(" ($md 신고)")
     }
 
     /** 스레드용 한 거래: 두 줄 (단지·평형·층 / 종류·금액·직전 비교) */
@@ -114,10 +125,12 @@ object FreshTalk {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
         val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
         fun build(n: Int) = buildString {
-            append(hook(list, polite = false)).append("\n평촌 새 실거래 ${sorted.size}건 ($md 신고)\n\n")
+            val (h1, h2) = hooks(list, polite = false)
+            append(h1).append("\n").append(h2).append("\n\n")
             sorted.take(n).forEach { append(threadBlock(it)).append("\n\n") }
-            if (n < sorted.size) append("외 ${sorted.size - n}건\n\n")
-            append("자료: 국토교통부 실거래가")
+            if (n < sorted.size) append("외 ${sorted.size - n}건 더\n\n")
+            append("평촌 사는 사람, 체감 어때? 👇\n")
+            append("자료: 국토부 실거래가 ($md 신고 ${sorted.size}건)")
         }
         for (n in sorted.size downTo 1) build(n).let { if (it.length <= max) return it }
         return build(1).take(max)

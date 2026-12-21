@@ -94,8 +94,12 @@ export function complexPost(cfg, a, today, askLines = []) {
   const kind = cfg.kind === 'offi' ? '오피스텔' : '아파트';
   const head = `${cfg.name} 실거래 정리 (${today.slice(0, 7).replace('-', '년 ')}월)`;
   const areaLines = a.areas.filter((x) => x.trade.count12 > 0).map((x) => `${x.area}㎡: ${eok(x.trade.median12)} (${x.trade.count12}건)${x.trade.changePct != null ? ` ${x.trade.changePct > 0 ? '▲' : x.trade.changePct < 0 ? '▼' : ''}${Math.abs(x.trade.changePct)}%` : ''}`);
-  const thread = [`${cfg.region} ${cfg.umdNm} ${cfg.name}, 최근 1년 실거래 정리해봤어.`, '', ...lines.map((l) => `· ${l}`), '', '자료: 국토교통부 실거래가 공개시스템'].join('\n').slice(0, 500);
-  const talk = [`[${cfg.name}] 최근 1년 실거래`, ...areaLines.slice(0, 4), `매매 ${a.counts.trade12}건 · 전세 ${a.counts.jeonse12}건`].join('\n');
+  // 후킹: 1년 새 가장 크게 움직인 평형 → 없으면 거래 건수
+  const mover = a.areas.filter((x) => x.trade.count12 > 0 && x.trade.changePct).sort((p, q) => Math.abs(q.trade.changePct) - Math.abs(p.trade.changePct))[0];
+  const hookT = mover ? `${mover.trade.changePct > 0 ? '🚨' : '😱'} ${cfg.name} ${mover.area}㎡, 1년 새 ${Math.abs(mover.trade.changePct)}% ${mover.trade.changePct > 0 ? '올랐어. 실화냐?' : '빠졌어. 바닥 온 거야?'}` : `👀 ${cfg.name}, 1년 동안 ${a.counts.trade12}건 팔렸어. 다들 얼마에 샀을까?`;
+  const hookK = mover ? `${mover.trade.changePct > 0 ? '🚨' : '😱'} ${cfg.name} ${mover.area}㎡, 1년 새 ${Math.abs(mover.trade.changePct)}% ${mover.trade.changePct > 0 ? '올랐습니다!' : '빠졌습니다!'}` : `👀 ${cfg.name}, 1년 동안 ${a.counts.trade12}건 팔렸습니다. 얼마에?`;
+  const thread = [hookT, '', ...lines.map((l) => `· ${l}`), '', '여기 살거나 살 생각 있는 사람? 지금 사? 기다려? 👇', '자료: 국토교통부 실거래가'].join('\n').slice(0, 500);
+  const talk = [hookK, ...areaLines.slice(0, 1).map((l) => `• ${l}`), `• 매매 ${a.counts.trade12}건 · 전세 ${a.counts.jeonse12}건 (최근 1년)`].join('\n');
   const recent = a.recentTrades.filter((d) => !d.canceled).slice(0, 6).map((d) => `- ${d.date} · 전용 ${d.area}㎡ · ${d.floor}층 · ${eok(d.price)}`);
   const body = [
     `${cfg.region} ${cfg.umdNm} ${cfg.name}${a.buildYear ? `(${a.buildYear}년 준공)` : ''} ${kind}의 최근 1년 실거래를 면적별로 정리했습니다. 숫자는 모두 국토교통부에 신고된 실거래가입니다.`,
@@ -125,12 +129,14 @@ export function auctionPost(cfg, it, ref, today) {
   const cmp = ref?.median12 ? `최근 1년 같은 면적 실거래 중간값 ${eok(ref.median12)} (${ref.count12}건) → 최저가는 그 ${Math.round(it.minPrice / 10000 / ref.median12 * 100)}%` : null;
   const rights = it.rights ? `인수되는 권리(명세서): ${it.rights}` : null;
   const warn = '입찰 전 매각물건명세서·현황조사서·등기부를 꼭 확인하세요.';
+  const drop = it.minRate < 100;
   const thread = [
-    `[경매] ${name} 경매 물건 나왔어.`, '',
+    drop ? `😱 ${name}, 감정가 ${won(it.appraisal)}짜리가 ${won(it.minPrice)}까지 떨어졌어 (${it.minRate}%)` : `🚨 ${name} 경매 떴다! 최저가 ${won(it.minPrice)}`,
+    ref?.median12 ? `실거래보다 ${100 - Math.round(it.minPrice / 10000 / ref.median12 * 100)}% 싸게 시작해. 이 가격 실화?` : `${dayOf(it.saleDate)} 매각, 누가 가져갈까?`, '',
     `· 사건 ${it.caseNo} (${it.court} ${it.dept})`, `· 소재지 ${it.address}`, `· ${price}`, `· 유찰 ${it.failCount}회 · 매각기일 ${dayOf(it.saleDate)} ${it.saleTime}`,
-    cmp ? `· ${cmp}` : null, rights ? `\n⚠ ${rights.slice(0, 150)}${rights.length > 150 ? '…' : ''}` : null, '', '입찰 전에 매각물건명세서·현황조사서·등기부 꼭 확인해.', '자료: 법원경매정보',
+    cmp ? `· ${cmp}` : null, rights ? `\n⚠ ${rights.slice(0, 150)}${rights.length > 150 ? '…' : ''}` : null, '', '너라면 들어가? 👇', '입찰 전에 매각물건명세서·현황조사서·등기부 꼭 확인해.', '자료: 법원경매정보',
   ].filter((l) => l != null).join('\n').slice(0, 500);
-  const talk = [`[경매] ${name}`, `최저가 ${won(it.minPrice)} (감정가 ${won(it.appraisal)}의 ${it.minRate}%)`, `매각기일 ${dayOf(it.saleDate)} ${it.saleTime} · ${it.court}`, `사건 ${it.caseNo}`].join('\n');
+  const talk = [drop ? `😱 [경매] ${name}, 감정가의 ${it.minRate}%까지 떨어졌습니다!` : `🚨 [경매] ${name} 경매 떴습니다!`, `• 최저가 ${won(it.minPrice)} (감정가 ${won(it.appraisal)})`, `• 매각기일 ${dayOf(it.saleDate)} ${it.saleTime} · 사건 ${it.caseNo}`].join('\n');
   const body = [
     `${cfg.region} ${cfg.umdNm} ${cfg.name}${it.unit ? ` ${it.unit}` : ''}가 법원 경매로 나왔습니다. 사건번호는 ${it.caseNo}, 담당은 ${it.court} ${it.dept}입니다.`,
     `■ 물건 개요\n- 소재지: ${it.address}\n- 용도: ${it.usage}${it.area ? `\n- 전용면적: ${it.area}㎡` : ''}${it.landShare ? `\n- 대지권: ${it.landShare}` : ''}${it.caseName ? `\n- 사건: ${it.caseName}${it.receivedDate ? ` (${it.receivedDate} 접수)` : ''}` : ''}${it.claim ? `\n- 청구금액: ${won(it.claim)}` : ''}`,
@@ -233,10 +239,15 @@ export function freshPost(items, day, today) {
   const why = top?.high != null
     ? `제가 먼저 보는 건 '같은 평형 직전 최고가와의 차이'입니다. ${top.name} ${areaOf(top.area)}㎡는 직전 최고 ${manwon(top.high)}원보다 ${manwon(top.price - top.high)}원 높게 거래됐습니다. 신고가 한 건이 곧 시세는 아니니, 층과 집 상태가 비슷한 다음 거래가 이어지는지 함께 보셔야 합니다.`
     : `새로 신고된 거래는 계약한 지 며칠에서 길게는 30일 뒤에 올라옵니다. 그래서 '오늘 신고'는 지난 몇 주 사이 계약의 일부입니다. 같은 평형이라도 층과 수리 상태에 따라 금액 차이가 크니, 비슷한 조건의 거래끼리 비교해 보시길 권합니다.`;
+  // 스레드: 후킹 두 줄(가장 센 거래) → 건수 → 찌르는 질문
+  const gapPrev = top && top.prev && top.type !== 'monthly' ? (top.type === 'trade' ? top.price - top.prev.price : top.deposit - top.prev.deposit) : 0;
+  const hook = !top ? [`📢 평촌 관양동 새 실거래 ${items.length}건 떴어`]
+    : top.high != null ? [`🔥[속보] ${top.name} ${areaOf(top.area)}㎡ 신고가 터졌다! ${manwon(top.price)}`, `직전 최고보다 ${manwon(top.price - top.high)} 더 주고 샀어. ${top.floor}층.`]
+    : top.canceled ? [`⚠️ ${top.name} ${areaOf(top.area)}㎡ ${amountOf(top).replace(/원/g, '')} 계약, 해제됐어`, '무슨 일이 있었던 걸까?']
+    : [`🏠 방금 신고! ${top.name} ${areaOf(top.area)}㎡ ${TYPE[top.type]} ${amountOf(top).replace(/원/g, '')}`, gapPrev ? `직전보다 ${manwon(Math.abs(gapPrev))} ${gapPrev > 0 ? '올랐어. 또 오르는 거야?' : '빠졌어. 지금이 기회야?'}` : `${top.floor}층, 이 가격 싸다 vs 비싸다?`];
   const thread = [
-    `평촌 관양동 ${day === today ? '오늘' : label} 새로 신고된 실거래 ${items.length}건. (${label} 기준)`, '',
-    ...(top ? [top.high != null ? `${top.name} ${areaOf(top.area)}㎡ ${top.floor}층 ${manwon(top.price)}, 신고가야. 직전 최고보다 ${manwon(top.price - top.high)} 더 올랐어.` : `${top.name} ${areaOf(top.area)}㎡ ${top.floor}층 ${TYPE[top.type]} ${amountOf(top).replace(/원/g, '')}.`] : []),
-    ...(counts ? [`${counts}.`] : []), '', '여기 사는 분들, 체감은 어때?',
+    ...hook, '',
+    `평촌 관양동 ${day === today ? '오늘' : label} 새 실거래 ${items.length}건${counts ? ` (${counts})` : ''}`, '', '여기 사는 사람, 체감 어때? 👇',
   ].join('\n');
   const body = [
     `[3줄 요약]\n- ${label} 메인 단지(${byName.join('·')})에 새로 신고된 실거래는 ${items.length}건입니다${counts ? ` (${counts})` : ''}.\n- ${top ? freshLine(top) : '새로 신고된 거래가 없습니다.'}\n- 실거래 신고는 계약 후 30일 안에 하게 되어 있어, 최근 계약은 앞으로 더 올라올 수 있습니다.`,
