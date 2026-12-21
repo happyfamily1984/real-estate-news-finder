@@ -61,7 +61,6 @@ object FreshTalk {
         return "${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} $amount$tail"
     }
 
-<<<<<<< HEAD
     /** 오픈톡에 올릴 글: 3줄 이하 (머리줄 + 거래 두 줄, 더 있으면 '외 N건') */
     fun text(list: List<MyFresh>, day: String): String = buildString {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
@@ -80,15 +79,6 @@ object FreshTalk {
             "jeonse" -> money(f.deposit)
             else -> "${money(f.deposit)} / 월 ${"%,d".format(f.monthlyRent)}만"
         }
-=======
-    /** 스레드용 한 거래: 두 줄 (단지·평형·층 / 종류·금액·직전 비교) */
-    fun threadBlock(f: MyFresh): String {
-        val amount = when (f.type) {
-            "trade" -> money(f.price)
-            "jeonse" -> money(f.deposit)
-            else -> "${money(f.deposit)} / 월 ${"%,d".format(f.monthlyRent)}만"
-        }
->>>>>>> e931cd65dc16ed2499b5d0d2468e8e3de6e375f2
         val kind = f.typeLabel + when { f.contractType.contains("갱신") -> " 갱신"; f.type != "trade" && f.contractType.contains("신규") -> " 신규"; else -> "" }
         val d = f.date.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
         val tail = when {
