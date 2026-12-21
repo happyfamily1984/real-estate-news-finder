@@ -98,7 +98,12 @@ object ThreadsAuto {
 object GeminiAuto {
     const val PACKAGE = "com.google.android.apps.bard"
     val packages = setOf(PACKAGE, "com.google.android.googlequicksearchbox")
-    class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0)
+    class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0,
+              var picked: Int = 0, var pickedAt: Long = 0)
+    /** 앱 고르는 창(공유 시트)에서 누를 이름 */
+    fun isGeminiLabel(l: String) = l.trim().let { it.equals("Gemini", true) || it.startsWith("Gemini", true) && it.length <= 20 }
+    /** 공유 시트 화면에 흔히 보이는 말 (런처 등 다른 화면에서 'Gemini' 아이콘을 잘못 누르지 않게) */
+    val sheetHints = listOf("공유", "보낼 앱", "Share", "다음으로", "앱 선택", "Nearby", "Quick Share", "링크 복사", "복사")
     @Volatile var pending: Job? = null
     fun start(prompt: String) { pending = Job(prompt); ThreadsAuto.log = ""; ThreadsAuto.note("제미나이 자동 보내기 시작") }
     /** 공유를 허락하는 버튼 이름 (정확히 같을 때만) */
@@ -847,7 +852,28 @@ class ThreadsAutoService : AccessibilityService() {
         if (now - job.startedAt > 45_000) return end("제미나이에서 보내기를 못 눌렀어요. 프롬프트는 복사돼 있으니 직접 보내 주세요.")
         if (now - job.lastAt < 700) return
         val root = rootInActiveWindow ?: return
-        if (root.packageName?.toString() !in GeminiAuto.packages) return
+        val pkg = root.packageName?.toString().orEmpty()
+        // ⓪ 제미나이 '공유하시겠습니까?' 창이 따로 뜬 창(대화상자)일 때: 모든 창에서 찾아 누름
+        if (job.approved < 4) {
+            val dlg = runCatching { windows }.getOrNull().orEmpty().mapNotNull { it.root }.filter { it.packageName?.toString() in GeminiAuto.packages }
+                .flatMap { all(it) }.firstOrNull { n -> label(n).trim().let { l -> GeminiAuto.approveLabels.any { l.equals(it, true) } } && n.isEnabled }
+            if (dlg != null && pkg != packageName) {
+                job.lastAt = now
+                val r = if (job.approved == 0) click(dlg) || touch(dlg) else touch(dlg)
+                job.approved++; ThreadsAuto.note("공유 확인(${label(dlg).trim()}) → ${if (r) "누름" else "실패"}"); return
+            }
+        }
+        if (pkg !in GeminiAuto.packages) {
+            // ⓐ 앱 고르는 창(공유 시트): 'Gemini'를 누름. 런처·우리 앱 화면은 건드리지 않음
+            if (pkg == packageName || pkg.contains("launcher", true) || job.picked >= 3 || now - job.pickedAt < 1_500) return
+            val ns = all(root)
+            val g = ns.firstOrNull { GeminiAuto.isGeminiLabel(label(it)) } ?: return
+            if (ns.none { n -> label(n).let { l -> GeminiAuto.sheetHints.any { l.contains(it, true) } } }) return
+            job.lastAt = now; job.pickedAt = now
+            val r = if (job.picked == 0) click(g) || touch(g) else touch(g)
+            job.picked++; ThreadsAuto.note("앱 고르기: Gemini → ${if (r) "누름" else "실패"}")
+            return
+        }
         job.lastAt = now
         val nodes = all(root)
         val head = job.prompt.trim().take(12)
@@ -862,7 +888,7 @@ class ThreadsAutoService : AccessibilityService() {
         if (box == null) {
             // ① 공유 승인 창 (입력칸이 아직 없음)
             val ok = nodes.firstOrNull { n -> label(n).trim().let { l -> GeminiAuto.approveLabels.any { l.equals(it, true) } } && n.isEnabled }
-            if (ok != null && job.approved < 3) { val r = click(ok) || touch(ok); job.approved++; ThreadsAuto.note("공유 승인(${label(ok).trim()}) → ${if (r) "누름" else "실패"}"); return }
+            if (ok != null && job.approved < 4) { val r = if (job.approved == 0) click(ok) || touch(ok) else touch(ok); job.approved++; ThreadsAuto.note("공유 승인(${label(ok).trim()}) → ${if (r) "누름" else "실패"}"); return }
             // ② 입력칸이 비어 있으면 프롬프트 붙여넣기 (복사돼 있음)
             val empty = edits.firstOrNull()
             if (empty != null && !job.pasted && now - job.startedAt > 3_000) {
