@@ -60,6 +60,7 @@ object DealText {
         }
         val vals = valid.map(::value)
         val hi = valid.maxBy(::value); val lo = valid.minBy(::value)
+        lines[0] = summaryHook(aptNm, label, period, valid, casual) + "\n" + lines[0]
         if (type == "monthly") {
             lines += "거래 ${valid.size}건, 평균 보증금 ${won(avg(vals))} / 월세 ${"%,d".format(avg(valid.map { it.monthlyRent }))}만원"
         } else {
@@ -112,6 +113,35 @@ object DealText {
         return lines.joinToString("\n\n")
     }
 
+    /**
+     * 후킹 첫 줄 (스크롤을 멈추게): 가장 센 사실 하나를 앞세움. 숫자는 자료 그대로, 과장·전망 없음.
+     * 같은 평형 최고·최저 차이 → 없으면 평균 한 줄
+     */
+    fun summaryHook(aptNm: String, label: String, period: DealPeriod, valid: List<Deal>, casual: Boolean): String {
+        fun e(c: String, p: String) = if (casual) c else p
+        val top = valid.filter { it.type != "monthly" }.groupBy(::areaKey).values.filter { it.size >= 2 }.maxByOrNull { ds -> ds.maxOf(::value) - ds.minOf(::value) }
+        if (top != null) {
+            val gap = top.maxOf(::value) - top.minOf(::value)
+            if (gap > 0) return "같은 $aptNm ${areaKey(top[0])}㎡인데 $label ${won(gap)} 차이" + e("? 층·시기 따라 이렇게 갈려", "가 나요. 어디서 갈렸을까요?")
+        }
+        return "$aptNm $label, 최근 ${period.label} ${valid.size}건 " + e("얼마에 거래됐을까?", "얼마에 거래됐을까요?")
+    }
+
+    /** 새 실거래 후킹 첫 줄: 신고가 → 평균보다 크게 벌어진 값 → 직전보다 오르내린 값 → 금액 */
+    fun freshHook(aptNm: String, news: List<Deal>, history: List<Deal>, keys: Set<String>, casual: Boolean): String {
+        fun e(c: String, p: String) = if (casual) c else p
+        val cs = news.map { compare(it, history, keys) }
+        cs.filter { it.isRecordHigh && it.deal.type != "monthly" }.maxByOrNull { value(it.deal) }?.let { c ->
+            return "🔥 $aptNm ${areaKey(c.deal)}㎡ 신고가 " + e("떴어", "나왔어요") + ". ${DealFmt.price(c.deal)}원"
+        }
+        cs.filter { it.count > 0 && it.deal.type != "monthly" && it.diff != 0L }.maxByOrNull { abs(it.diff) }?.let { c ->
+            val lb = Molit.TYPES[c.deal.type] ?: c.deal.type
+            return "🚨 $aptNm ${areaKey(c.deal)}㎡ $lb, 평균보다 ${won(abs(c.diff))} " + if (c.diff > 0) e("비싸게 계약됐어", "비싸게 계약됐어요") else e("싸게 나왔어", "싸게 나왔어요")
+        }
+        val d = news.first()
+        return "🏠 $aptNm ${areaKey(d)}㎡ ${Molit.TYPES[d.type] ?: d.type} ${DealFmt.price(d)}원 " + e("방금 신고됐어", "새로 신고됐어요")
+    }
+
     /** 새 거래 하나를 같은 면적의 이전 거래와 비교한 결과 */
     data class Compare(
         val deal: Deal,
@@ -152,6 +182,7 @@ object DealText {
             lines += if (c.isNotEmpty()) "거래 해제 ${c.size}건: " + c.take(3).joinToString(", ") { "${md(it.date)} ${one(it)}" } else "새로 신고된 거래가 없" + e("음", "어요")
             return lines.joinToString("\n\n")
         }
+        lines[0] = freshHook(aptNm, news, history, keys, casual) + "\n" + lines[0]
         for (d in news.take(2)) { // 스레드 500자 안에 들어가게 두 건까지 자세히
             val c = compare(d, history, keys)
             val label = Molit.TYPES[d.type] ?: d.type
