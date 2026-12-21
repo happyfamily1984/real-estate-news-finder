@@ -57,16 +57,35 @@ object FreshTalk {
         append("자료: 국토교통부 실거래가")
     }
 
-    /** 스레드용: 같은 글, 500자를 넘으면 매매 먼저 남기고 나머지는 '외 N건' */
-    fun threadText(list: List<MyFresh>, day: String, max: Int = 500): String {
-        val full = text(list, day)
-        if (full.length <= max) return full
-        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
-        for (n in sorted.size - 1 downTo 1) {
-            val t = text(sorted.take(n), day).replace("자료: 국토교통부 실거래가", "외 ${sorted.size - n}건\n자료: 국토교통부 실거래가")
-            if (t.length <= max) return t.replaceFirst("· ${n}건]", "· ${sorted.size}건]")
+    /** 스레드용 한 거래: 두 줄 (단지·평형·층 / 종류·금액·직전 비교) */
+    fun threadBlock(f: MyFresh): String {
+        val amount = when (f.type) {
+            "trade" -> money(f.price)
+            "jeonse" -> money(f.deposit)
+            else -> "${money(f.deposit)} / 월 ${"%,d".format(f.monthlyRent)}만"
         }
-        return full.take(max)
+        val kind = f.typeLabel + when { f.contractType.contains("갱신") -> " 갱신"; f.type != "trade" && f.contractType.contains("신규") -> " 신규"; else -> "" }
+        val d = f.date.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
+        val tail = when {
+            f.canceled -> " (계약 해제)"
+            f.high != null -> " 🔺신고가"
+            else -> sub(f)?.let { s -> Regex("[▲▼][^ ]+$").find(s)?.value?.let { " ($it)" } ?: if (s == "직전과 같음") " (직전과 같음)" else "" } ?: ""
+        }
+        return "📍 ${f.name} ${f.area.toInt()}㎡ ${f.floor}층\n$kind $amount$tail · $d 계약"
+    }
+
+    /** 스레드용 글: 거래마다 빈 줄로 나눠 한눈에. 500자를 넘으면 매매 먼저 남기고 나머지는 '외 N건' */
+    fun threadText(list: List<MyFresh>, day: String, max: Int = 500): String {
+        val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
+        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
+        fun build(n: Int) = buildString {
+            append("평촌 새 실거래 ${sorted.size}건 ($md 신고)\n\n")
+            sorted.take(n).forEach { append(threadBlock(it)).append("\n\n") }
+            if (n < sorted.size) append("외 ${sorted.size - n}건\n\n")
+            append("자료: 국토교통부 실거래가")
+        }
+        for (n in sorted.size downTo 1) build(n).let { if (it.length <= max) return it }
+        return build(1).take(max)
     }
 
     /** "9억8,000만" 꼴 (표지·글과 같은 꼴) */
