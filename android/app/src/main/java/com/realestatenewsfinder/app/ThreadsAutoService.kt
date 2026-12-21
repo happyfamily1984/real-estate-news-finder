@@ -118,9 +118,11 @@ object KakaoAuto {
     private val confirmRe = Regex("^(\\d+\\s*)?(보내기|전송|확인)(\\s*\\(?\\d+\\)?)?$")
     fun isConfirm(label: String) = confirmRe.matches(label.trim())
     class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var pickedAt: Long = 0, var picks: Int = 0,
-              var searched: Int = 0, var scrolls: Int = 0, var okAt: Long = 0, var oks: Int = 0, var goneAt: Long = 0, var tries: Int = 0)
+              var searched: Int = 0, var scrolls: Int = 0, var okAt: Long = 0, var oks: Int = 0, var goneAt: Long = 0, var tries: Int = 0,
+              /** 사진과 함께 보낼 때: 공유 화면 아래 '메시지' 칸에 글을 넣어 같이 보냄 */
+              val withMessage: Boolean = false, var messaged: Int = 0)
     @Volatile var pending: Job? = null
-    fun start(text: String) { pending = Job(text); ThreadsAuto.log = ""; ThreadsAuto.note("오픈톡 자동 보내기 시작") }
+    fun start(text: String, withMessage: Boolean = false) { pending = Job(text, withMessage = withMessage); ThreadsAuto.log = ""; ThreadsAuto.note("오픈톡 자동 보내기 시작" + if (withMessage) " (사진 + 글)" else "") }
 }
 
 /** 네이버 블로그 글쓰기 화면에 제목·본문 넣기 ('블로그에 올리기'를 누르면 40초 동안 유효, 한 번만 입력) */
@@ -764,7 +766,9 @@ class ThreadsAutoService : AccessibilityService() {
         val rows = nodes.filter { KakaoAuto.isRoom(label(it)) && !it.isEditable }
         val selected = rows.any { label(it).trim().startsWith("선택함") }
         // 대화방 입력칸에 글이 들어가 있으면 전송 버튼을 누름
-        val box = nodes.firstOrNull { it.isEditable && !it.isShowingHintText && it.text?.toString()?.contains(head) == true }
+        // 공유 화면(방 고르기)인지: 줄마다 '선택함/선택안함'이 붙어 있음
+        val picker = nodes.any { label(it).trim().let { l -> l.startsWith("선택함") || l.startsWith("선택안함") } }
+        val box = if (picker) null else nodes.firstOrNull { it.isEditable && !it.isShowingHintText && it.text?.toString()?.contains(head) == true }
         if (box != null) {
             val send = nodes.filter { n -> label(n).trim().let { it == "전송" || it == "보내기" || it.equals("Send", true) } && pressable(n) }.maxByOrNull { bounds(it).bottom }
             if (send != null && now - job.okAt > 2_000) { val r = click(send) || touch(send); job.okAt = now; job.stage = 2; ThreadsAuto.note("입력칸 글 전송 → ${if (r) "누름" else "실패"}") }
@@ -786,6 +790,20 @@ class ThreadsAutoService : AccessibilityService() {
         if (selected) {
             // 방이 골라졌으면 보내기 (두 번째부터는 직접 터치)
             if (confirm == null || now - job.pickedAt < 600) return
+            // 사진과 함께 보낼 때: 아래 '메시지' 칸에 글을 한 번 넣음 (넣은 뒤 0.6초 기다렸다가 보내기)
+            if (job.withMessage && job.messaged < 2) {
+                val msg = nodes.filter { it.isEditable && (label(it).contains("메시지") || it.hintText?.toString()?.contains("메시지") == true || it.text?.toString()?.contains(head) == true) }.maxByOrNull { bounds(it).bottom }
+                val has = msg?.let { !it.isShowingHintText && it.text?.toString()?.contains(head) == true } == true
+                if (msg != null && !has) {
+                    job.messaged++
+                    ThreadsKit.copy(this, "본문", job.text)
+                    val r = setText(msg, job.text) || msg.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+                    ThreadsAuto.note("메시지 칸에 글 넣기 → ${if (r) "됨" else "실패"}")
+                    job.pickedAt = now; return
+                }
+                if (msg == null && job.messaged == 0) { job.messaged = 2; ThreadsAuto.note("  메시지 칸 없음: 글은 복사돼 있어요") }
+                if (has) job.messaged = 2
+            }
             val r = if (job.oks == 0) click(confirm) || touch(confirm) else touch(confirm)
             job.oks++; job.okAt = now; job.stage = 2; job.goneAt = 0
             ThreadsAuto.note("${label(confirm).trim()} → ${if (r) "누름" else "실패"}")

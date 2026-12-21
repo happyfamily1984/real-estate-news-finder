@@ -356,7 +356,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
                         }
                         Spacer(Modifier.height(8.dp))
                         if (blog) Text("블로그 글 구성: 핵심 낱말이 앞에 오는 제목, 결론부터 쓰는 첫 문단, 소제목, 숫자마다 평가, 요점 정리, 마무리, 태그. 소제목 꼴과 정리 위치는 날짜·계정마다 달라져요. 올리면 네이버 블로그 글쓰기 화면에 사진이 들어가고 본문은 붙여넣기 하면 돼요.", fontSize = 11.sp, lineHeight = 16.sp, color = muted)
-                        else if (platform == Platform.OPENTALK) Text("올리면 카카오톡에서 오픈톡 방을 고르는 화면이 열려요. 카드뉴스를 보낸 뒤 글을 붙여넣기 하세요.", fontSize = 11.sp, lineHeight = 16.sp, color = muted)
+                        else if (platform == Platform.OPENTALK) Text("자동 입력이 켜져 있으면 정보방을 골라 카드뉴스와 글을 보내기까지 해요. 꺼져 있으면 방을 고른 뒤 글을 붙여넣기 하세요.", fontSize = 11.sp, lineHeight = 16.sp, color = muted)
                         else {
                             Text("🧪 실험실 · 글 형식", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.height(4.dp))
