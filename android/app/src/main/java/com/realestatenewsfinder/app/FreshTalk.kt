@@ -10,7 +10,7 @@ import androidx.core.app.NotificationManagerCompat
 
 /**
  * 메인 6개 단지에 새 실거래가 뜨면 "오픈톡에 올리기" 알림. 누르면 카카오톡 공유 화면이 글이 담긴 채로 열림
- * (공식 공유 기능만 씀: 방을 고르고 보내기는 직접 누름).
+ * 자동 입력(접근성)이 켜져 있으면 오픈톡 방을 골라 보내고 홈으로 나감 (KakaoAuto).
  */
 object FreshTalk {
     const val CHANNEL_ID = "fresh-talk"
@@ -89,7 +89,7 @@ object FreshTalk {
         val text = text(news, day)
         val nm = ctx.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "새 실거래 오픈톡 알림", NotificationManager.IMPORTANCE_HIGH))
-        val tap = PendingIntent.getActivity(ctx, NOTIFY_ID, shareIntent(ctx, text), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val tap = PendingIntent.getActivity(ctx, NOTIFY_ID, Intent(ctx, FreshSendActivity::class.java).putExtra(FreshSendActivity.TEXT, text), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notify).setColor(0xFFFEE500.toInt())
             .setContentTitle("새 실거래 ${news.size}건 · 눌러서 오픈톡에 올리기")
