@@ -57,6 +57,18 @@ object FreshTalk {
         append("자료: 국토교통부 실거래가")
     }
 
+    /** 스레드용: 같은 글, 500자를 넘으면 매매 먼저 남기고 나머지는 '외 N건' */
+    fun threadText(list: List<MyFresh>, day: String, max: Int = 500): String {
+        val full = text(list, day)
+        if (full.length <= max) return full
+        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
+        for (n in sorted.size - 1 downTo 1) {
+            val t = text(sorted.take(n), day).replace("자료: 국토교통부 실거래가", "외 ${sorted.size - n}건\n자료: 국토교통부 실거래가")
+            if (t.length <= max) return t.replaceFirst("· ${n}건]", "· ${sorted.size}건]")
+        }
+        return full.take(max)
+    }
+
     /** "9억8,000만" 꼴 (표지·글과 같은 꼴) */
     fun money(v: Long): String {
         val eok = v / 10000; val rest = v % 10000
