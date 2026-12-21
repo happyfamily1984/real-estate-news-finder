@@ -110,11 +110,13 @@ object GeminiAuto {
 /** 새 실거래 알림을 누르면: 카카오톡 공유 화면에서 오픈톡 방을 골라 보내고 홈으로 */
 object KakaoAuto {
     const val PACKAGE = "com.kakao.talk"
-    /** 올릴 방 이름에 든 글자 (모두 들어 있어야 그 방) */
-    val roomWords = listOf("평촌역", "정보방")
-    fun isRoom(label: String) = roomWords.all { label.contains(it) }
-    /** 보내기를 확정하는 버튼 (앞에 있을수록 먼저) */
-    val confirmLabels = listOf("확인", "전송", "보내기", "공유", "완료", "OK", "Send")
+    /** 올릴 방 이름 (방 소개 글에도 '평촌역·관양동 … 정보방'이 있어서 '시세 정보방'까지 맞춤) */
+    const val ROOM = "평촌역·관양동 아파트·오피스텔 시세 정보방"
+    const val SEARCH = "평촌역"
+    fun isRoom(label: String) = label.contains(ROOM)
+    /** 보내기 버튼: '보내기', '1 보내기', '확인 1' 꼴 */
+    private val confirmRe = Regex("^(\\d+\\s*)?(보내기|전송|확인)(\\s*\\(?\\d+\\)?)?$")
+    fun isConfirm(label: String) = confirmRe.matches(label.trim())
     class Job(val text: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var pickedAt: Long = 0, var picks: Int = 0,
               var searched: Int = 0, var scrolls: Int = 0, var okAt: Long = 0, var oks: Int = 0, var goneAt: Long = 0, var tries: Int = 0)
     @Volatile var pending: Job? = null
@@ -738,14 +740,18 @@ class ThreadsAutoService : AccessibilityService() {
         if (now - job.startedAt > 45_000) return end("오픈톡에 못 보냈어요. 글은 복사돼 있으니 직접 보내 주세요.")
         if (now - job.lastAt < 600) return
         val root = rootInActiveWindow ?: return
-        if (root.packageName?.toString() != KakaoAuto.PACKAGE) return
+        if (root.packageName?.toString() != KakaoAuto.PACKAGE) {
+            // 보내기를 누른 뒤 카카오톡을 벗어났으면 보내진 것
+            if (job.stage == 2 && now - job.okAt > 1_000) { ThreadsAuto.note("보내기 끝 (카카오톡 닫힘)"); end("오픈톡에 새 실거래를 올렸어요.") }
+            return
+        }
         job.lastAt = now
         val nodes = all(root)
         val head = job.text.lineSequence().first().trim().take(14)
         fun pressable(n: AccessibilityNodeInfo) = n.isEnabled && (n.isClickable || n.parent?.isClickable == true)
-        val confirm = KakaoAuto.confirmLabels.firstNotNullOfOrNull { want ->
-            nodes.firstOrNull { n -> label(n).trim().let { l -> l.length <= 8 && (l.equals(want, true) || (want == "확인" && Regex("^확인\\s*\\(?\\d+\\)?$").matches(l))) } && pressable(n) }
-        }
+        val confirm = nodes.filter { KakaoAuto.isConfirm(label(it)) && pressable(it) }.maxByOrNull { bounds(it).bottom }
+        val rows = nodes.filter { KakaoAuto.isRoom(label(it)) && !it.isEditable }
+        val selected = rows.any { label(it).trim().startsWith("선택함") }
         // 대화방 입력칸에 글이 들어가 있으면 전송 버튼을 누름
         val box = nodes.firstOrNull { it.isEditable && !it.isShowingHintText && it.text?.toString()?.contains(head) == true }
         if (box != null) {
@@ -766,31 +772,32 @@ class ThreadsAutoService : AccessibilityService() {
             if (now - job.okAt < 2_500) return
             if (job.oks >= 4) return end("확인 버튼을 못 눌렀어요. 직접 눌러 주세요.")
         }
-        if (job.stage >= 1 && confirm != null && now - job.pickedAt > 800) {
-            // 방을 골랐으면 확인 (두 번째부터는 직접 터치)
+        if (selected) {
+            // 방이 골라졌으면 보내기 (두 번째부터는 직접 터치)
+            if (confirm == null || now - job.pickedAt < 600) return
             val r = if (job.oks == 0) click(confirm) || touch(confirm) else touch(confirm)
             job.oks++; job.okAt = now; job.stage = 2; job.goneAt = 0
             ThreadsAuto.note("${label(confirm).trim()} → ${if (r) "누름" else "실패"}")
             return
         }
         if (job.stage == 1) {
-            if (now - job.pickedAt < 4_000) return
-            if (job.picks >= 2) { ThreadsAuto.note("  확인 버튼 없음: " + seen(nodes)); return end("방은 골랐는데 확인 버튼을 못 찾았어요. 직접 눌러 주세요.") }
-            job.stage = 0 // 다시 골라 봄
+            if (now - job.pickedAt < 2_500) return
+            if (job.picks >= 3) { ThreadsAuto.note("  방 선택 안 됨: " + seen(nodes)); return end("방을 고르지 못했어요. 직접 골라 보내 주세요.") }
+            job.stage = 0 // 선택 표시가 없으면 다시 골라 봄
         }
-        // ① 방 고르기
-        val room = nodes.filter { KakaoAuto.isRoom(label(it)) && !it.isEditable }.maxByOrNull { bounds(it).top }
+        // ① 방 고르기: 체크 안 된 줄 → 없으면 방 이름이 든 가장 큰 줄
+        val room = rows.firstOrNull { label(it).trim().startsWith("선택안함") } ?: rows.maxByOrNull { bounds(it).let { b -> b.width() * b.height() } }
         if (room != null) {
             val r = if (job.picks == 0) click(room) || touch(room) else touch(room)
             job.picks++; job.pickedAt = now; job.stage = 1
-            ThreadsAuto.note("방 고르기(${label(room).trim().take(20)}) → ${if (r) "누름" else "실패"}")
+            ThreadsAuto.note("방 고르기 → ${if (r) "누름" else "실패"}")
             return
         }
         // ② 안 보이면 검색 → 아래로 넘기기
         val edit = nodes.firstOrNull { it.isEditable }
-        if (edit != null && job.searched < 2) {
-            job.searched++
-            val r = setText(edit, KakaoAuto.roomWords.first())
+        if (edit != null && job.searched < 1) {
+            job.searched = 1
+            val r = setText(edit, KakaoAuto.SEARCH)
             ThreadsAuto.note("방 검색 → ${if (r) "됨" else "실패"}"); return
         }
         if (edit == null && job.searched == 0) {
