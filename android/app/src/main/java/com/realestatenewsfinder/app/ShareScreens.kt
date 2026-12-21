@@ -242,7 +242,7 @@ fun ThreadShareScreen(
                     Spacer(Modifier.height(8.dp))
                     Text(hint + when (platform) {
                         Platform.BLOG -> "\n블로그용으로 제목·소제목·태그를 붙였어요. 올리면 네이버 블로그 글쓰기 화면에 사진이 들어가고, 본문은 붙여넣기 하면 돼요."
-                        Platform.OPENTALK -> "\n올리면 카카오톡에서 오픈톡 방을 고르는 화면이 열려요. 사진을 보낸 뒤 글을 붙여넣기 하세요."
+                        Platform.OPENTALK -> "\n자동 입력이 켜져 있으면 정보방을 골라 사진과 글을 보내기까지 해요. 꺼져 있으면 방을 고른 뒤 글을 붙여넣기 하세요."
                         else -> ""
                     }, fontSize = 12.sp, lineHeight = 17.sp, color = muted)
                     Spacer(Modifier.height(6.dp))

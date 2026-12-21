@@ -114,8 +114,10 @@ object PlatformKit {
         if (p == Platform.BLOG && title.isNotBlank()) ThreadsKit.copy(ctx, "제목", title)
         if (p == Platform.BLOG) ThreadsKit.copyRich(ctx, "본문", text) else ThreadsKit.copy(ctx, "본문", text)
         // 접근성 자동 입력이 켜져 있으면 블로그 글쓰기 화면에 제목·본문을 넣어 줌
-        val auto = p == Platform.BLOG && ThreadsAuto.isEnabled(ctx)
-        if (auto) BlogAuto.start(title, text)
+        val auto = (p == Platform.BLOG || p == Platform.OPENTALK) && ThreadsAuto.isEnabled(ctx)
+        if (auto && p == Platform.BLOG) BlogAuto.start(title, text)
+        // 오픈톡: 정보방을 골라 사진 + 글(메시지 칸)을 보내고 홈으로 (방은 하나뿐)
+        if (auto && p == Platform.OPENTALK) KakaoAuto.start(text, withMessage = files.isNotEmpty() && text.isNotBlank())
         val uris = files.map { FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", it) }
         val intent = intent(uris, if (p == Platform.BLOG) title else "", text)
         // 블로그 앱에 글쓰기나 다른 화면이 열려 있으면 그 위에 겹쳐 오류가 남 → 열려 있던 화면을 닫고 새 글쓰기 화면으로 엶
@@ -127,7 +129,8 @@ object PlatformKit {
             ctx,
             when {
                 !ok -> "${p.appName} 앱을 열지 못해 공유 목록을 띄웠어요. 글은 복사돼 있어요."
-                p == Platform.OPENTALK -> "오픈톡 방을 고르면 사진이 가요. 글은 복사돼 있으니 붙여넣기 하세요."
+                p == Platform.OPENTALK && auto -> "정보방을 골라 사진과 글을 보낼게요. 잠시만 기다려 주세요."
+                p == Platform.OPENTALK -> "오픈톡 방을 고르면 사진이 가요. 글은 복사돼 있으니 붙여넣기 하세요. (자동 입력을 켜면 보내기까지 해요)"
                 auto -> "글쓰기 화면이 열리면 제목과 본문을 넣을게요. 잠시만 기다려 주세요."
                 else -> "사진을 넣었어요. 접근성 자동 입력을 켜면 제목·본문도 들어가요. 지금은 본문을 붙여넣기 하세요."
             },
