@@ -129,7 +129,7 @@ class StatsTest {
         val list = Reports.parse(reportJson)
         assertEquals(listOf("b", "a"), list.map { it.id }) // 최근 것이 먼저, 제목 없는 것은 뺌
         val r = list[0]
-        assertEquals("스레드 글", r.textFor(Platform.THREADS)); assertEquals("오픈톡 글", r.textFor(Platform.OPENTALK)); assertTrue(list[1].textFor(Platform.OPENTALK).let { it.startsWith("📌 옛 보고서") && it.lines().size <= 3 })
+        assertEquals("스레드 글", r.textFor(Platform.THREADS)); assertEquals("오픈톡 글", r.textFor(Platform.OPENTALK)); assertTrue(list[1].textFor(Platform.OPENTALK).let { Regex("^(🔥|🚨|📢) 옛 보고서").containsMatchIn(it) && it.lines().size <= 3 })
         assertEquals(1, r.cards.size)
         assertEquals("본문입니다.\n\n참고 자료\n- 한국부동산원 — https://example.com\n\n#전세 #수도권아파트", r.blogFull())
         assertEquals("옛 보고서", list[1].blogTitle); assertEquals("옛 글", list[1].blogFull())

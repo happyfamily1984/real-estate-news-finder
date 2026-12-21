@@ -28,9 +28,21 @@ object TalkText {
     }
 
     /** 오픈톡 글: 제목 한 줄 + 핵심 두 줄 (모두 3줄 이하) */
-    fun brief(title: String, points: List<String>): String {
+    fun brief(title: String, points: List<String>, hook: String? = null): String {
         val ps = pick(points.map { shorten(it) }, MAX_LINES - 1)
-        return (listOf("📌 " + shorten(title, 40)) + ps.map { "• $it" }).joinToString("\n")
+        return (listOf(hookLine(hook?.takeIf { it.isNotBlank() } ?: title, ps)) + ps.map { "• $it" }).joinToString("\n")
+    }
+
+    /** 첫 줄 후킹: 센 말(신고가·급등·폭락·역대·막힌다…)이면 🔥, 숫자가 있으면 🚨, 아니면 📢 + 짧게 */
+    fun hookLine(head: String, points: List<String> = emptyList()): String {
+        val h = shorten(head.replace(Regex("^[📌🔥🚨📢⚡]\\s*"), ""), 40)
+        val all = h + " " + points.joinToString(" ")
+        val icon = when {
+            Regex("신고가|최고|역대|급등|폭등|폭락|급락|막힌|막혀|끝나|D-\\d|마감|첫|처음").containsMatchIn(all) -> "🔥"
+            all.any(Char::isDigit) -> "🚨"
+            else -> "📢"
+        }
+        return "$icon $h"
     }
 
     /** 이미 써 둔 긴 글을 3줄로: 인사·출처·태그·주소·빈 줄을 빼고 첫 줄 + 숫자 든 줄 */

@@ -61,11 +61,31 @@ object FreshTalk {
         return "${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} $amount$tail"
     }
 
+    private fun amt(f: MyFresh) = if (f.type == "trade") f.price else f.deposit
+
+    /**
+     * 후킹 한 줄 (가장 센 사실 하나): 신고가 → 직전보다 크게 오르내린 거래 → 매매 → 건수.
+     * polite = 오픈톡(존댓말), 아니면 스레드(반말). 숫자는 자료 그대로
+     */
+    fun hook(list: List<MyFresh>, polite: Boolean): String {
+        fun e(c: String, p: String) = if (polite) p else c
+        val ok = list.filter { !it.canceled }
+        ok.filter { it.high != null && it.type != "monthly" }.maxByOrNull { amt(it) }?.let { f ->
+            return "🔥 ${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} 신고가 " + e("떴어", "나왔습니다") + "! ${money(amt(f))}"
+        }
+        ok.filter { it.type != "monthly" && it.prevAmount != null && amt(it) != it.prevAmount }.maxByOrNull { kotlin.math.abs(amt(it) - it.prevAmount!!) }?.let { f ->
+            val g = amt(f) - f.prevAmount!!
+            return "🚨 ${f.name} ${f.typeLabel}, 직전보다 ${money(kotlin.math.abs(g))} " + if (g > 0) e("올랐어", "올랐습니다") else e("떨어졌어", "내렸습니다")
+        }
+        ok.firstOrNull { it.type == "trade" }?.let { f -> return "🏠 ${f.name} ${f.area.toInt()}㎡ ${money(f.price)}에 " + e("팔렸어", "팔렸습니다") }
+        return "📢 평촌 새 실거래 ${list.size}건 " + e("올라왔어", "올라왔습니다")
+    }
+
     /** 오픈톡에 올릴 글: 3줄 이하 (머리줄 + 거래 두 줄, 더 있으면 '외 N건') */
     fun text(list: List<MyFresh>, day: String): String = buildString {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
         val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
-        append("[평촌 새 실거래 $md · ${list.size}건 · 국토부]")
+        append(hook(list, polite = true)).append(" ($md 신고 ${list.size}건)")
         sorted.take(2).forEachIndexed { i, f ->
             append("\n• ").append(short(f))
             if (i == 1 && sorted.size > 2) append(" 외 ${sorted.size - 2}건")
@@ -94,7 +114,7 @@ object FreshTalk {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
         val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
         fun build(n: Int) = buildString {
-            append("평촌 새 실거래 ${sorted.size}건 ($md 신고)\n\n")
+            append(hook(list, polite = false)).append("\n평촌 새 실거래 ${sorted.size}건 ($md 신고)\n\n")
             sorted.take(n).forEach { append(threadBlock(it)).append("\n\n") }
             if (n < sorted.size) append("외 ${sorted.size - n}건\n\n")
             append("자료: 국토교통부 실거래가")

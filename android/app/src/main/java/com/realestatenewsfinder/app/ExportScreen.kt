@@ -104,11 +104,13 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
     var opinion by remember { mutableStateOf("") }
     // 카드 디자인: 글마다 다르게 시작, '카드 디자인 바꾸기'로 새로 뽑음
     var design by remember(post.id) { mutableIntStateOf(post.id.hashCode()) }
+    // 오픈톡 첫 줄 후킹: AI가 쓴 스레드 글의 첫 줄(한마디)
+    var talkHook by remember(post.id) { mutableStateOf<String?>(null) }
     // 오픈톡: 카드에 담긴 내용을 경어체로 풀어 쓴 글 (카드 내용을 고치면 같이 바뀜)
-    LaunchedEffect(platform, headline, pointsText, account) {
+    LaunchedEffect(platform, headline, pointsText, account, talkHook) {
         if (platform != Platform.OPENTALK) return@LaunchedEffect
         // 오픈톡은 짧게: 제목 + 핵심 두 줄
-        thread = TalkText.brief(headline.ifBlank { post.title }, pointsText.lines().map { it.trim() })
+        thread = TalkText.brief(headline.ifBlank { post.title }, pointsText.lines().map { it.trim() }, talkHook)
     }
     var promoOn by remember(platform) { mutableStateOf(Promo.isOn(prefs, platform)) }
     var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
@@ -167,7 +169,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
         if (sum != null) {
             // 표지 제목은 기사 제목 그대로 둠 (AI가 주제를 바꾸지 못하게)
             // 공고(청약·LH)는 카드 내용을 상세 페이지에서 뽑은 정보 그대로 둠 (AI가 줄이거나 바꾸지 않게)
-            if (platform != Platform.OPENTALK) thread = sum.thread
+            if (platform != Platform.OPENTALK) thread = sum.thread else talkHook = sum.thread.lines().firstOrNull { it.isNotBlank() }?.trim()
             if (post.details.isEmpty()) pointsText = sum.points.joinToString("\n"); summaryState = "done"
         } else summaryState = "요약 실패: ${Summarizer.lastError() ?: "알 수 없는 오류"}"
     }
