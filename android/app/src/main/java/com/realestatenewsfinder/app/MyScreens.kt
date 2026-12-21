@@ -161,6 +161,14 @@ fun MyScreen(
                         )
                     }
                     items(list, key = { "f" + it.complexId + it.type + it.date + it.area + it.floor + it.price + it.deposit + it.monthlyRent + it.canceled }) { f -> FreshCard(f) }
+                    // 알림을 놓쳤거나 못 보냈을 때: 이 날 새 실거래를 알림과 같은 글로 오픈톡에 보내기
+                    if (list.isNotEmpty()) item {
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        GradientButton("오픈톡에 보내기 (${list.size}건)", null, onClick = {
+                            ctx.startActivity(android.content.Intent(ctx, FreshSendActivity::class.java).putExtra(FreshSendActivity.TEXT, FreshTalk.text(list, day)))
+                        }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                        Text("알림과 같은 글이에요. 자동 입력이 켜져 있으면 정보방을 골라 보내기까지 눌러요.", fontSize = 12.sp, lineHeight = 17.sp, color = muted, modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
+                    }
                     val post = data.freshPost(day)
                     if (list.isNotEmpty() && post != null) item {
                         GradientButton("${Platform.current.label}에 올릴 글 만들기", null, onClick = { onShare(post) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
