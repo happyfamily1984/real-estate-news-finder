@@ -127,6 +127,11 @@ fun ThreadShareScreen(
     // 오픈톡 방 홍보: 글 끝에 붙음 (열 때마다 문구가 바뀜, '다른 홍보 문구'로 다시 뽑기)
     var promoOn by remember(platform) { mutableStateOf(Promo.isOn(Prefs(ctx), platform)) }
     var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
+    // 오픈톡: 글은 3줄 이하로 줄여 둠 (직접 고친 뒤에는 그대로)
+    var talkEdited by remember { mutableStateOf(false) }
+    LaunchedEffect(text, platform) {
+        if (platform == Platform.OPENTALK && !talkEdited) TalkText.compress(text).let { if (it != text) onText(it) }
+    }
     val baseText = if (blog) BlogMix.withOpinion(blogBody, opinion, style) else text
     val outText = Promo.body(Prefs(ctx), platform, baseText, promoSeed, promoOn)
     val comment = Promo.comment(Prefs(ctx), platform, baseText, promoSeed, promoOn)
@@ -154,7 +159,9 @@ fun ThreadShareScreen(
         if (render == null) { pieces = emptyList(); return@LaunchedEffect }
         val (p, f) = withContext(Dispatchers.Default) {
             val made = runCatching { render() }.getOrDefault(emptyList())
-            val imgs = cover?.let { c -> listOf(CoverPrompt.withMark(c, Watermark.of(ctx))) + if (coverFirst) made.drop(1) else made } ?: made
+            val all = cover?.let { c -> listOf(CoverPrompt.withMark(c, Watermark.of(ctx))) + if (coverFirst) made.drop(1) else made } ?: made
+            // 오픈톡은 카드뉴스 최대 2장
+            val imgs = if (platform == Platform.OPENTALK) all.take(TalkText.MAX_CARDS) else all
             imgs to ThreadsKit.writeCache(ctx, cacheId, imgs)
         }
         pieces = p; files = f
@@ -230,7 +237,7 @@ fun ThreadShareScreen(
                         Spacer(Modifier.height(8.dp))
                         BlogExtras(opinion, { opinion = it }, style, account, evalNote,
                             onNextStyle = { shift++ }, onEvalAgain = { blogBody = blogBase; evalRun++ })
-                    } else OutlinedTextField(text, onText, Modifier.fillMaxWidth(), textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 21.sp))
+                    } else OutlinedTextField(text, { talkEdited = true; onText(it) }, Modifier.fillMaxWidth(), textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 21.sp))
                     PromoRow(platform, promoOn, { promoOn = it; Promo.setOn(Prefs(ctx), platform, it) }, promoSeed, { promoSeed = kotlin.random.Random.nextInt() }, asComment = Promo.asComment(Prefs(ctx), platform, promoOn))
                     Spacer(Modifier.height(8.dp))
                     Text(hint + when (platform) {

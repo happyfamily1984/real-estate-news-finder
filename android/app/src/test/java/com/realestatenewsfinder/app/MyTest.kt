@@ -57,7 +57,7 @@ class MyTest {
         assertEquals("D-10", a.dday(LocalDate.of(2026, 11, 21)))
         assertEquals("오늘", a.dday(LocalDate.of(2026, 12, 1)))
         assertEquals("auction-B000254-20250130101547-1-383000000", a.post!!.id)
-        assertTrue(a.post!!.textFor(Platform.OPENTALK).startsWith("안녕하세요, 중개의 신입니다.")) // 오픈톡 글이 비면 경어체로 만든 글
+        a.post!!.textFor(Platform.OPENTALK).let { assertTrue(it.startsWith("📌 ") && it.lines().size <= 3) } // 오픈톡 글: 제목 + 핵심 두 줄
         assertEquals("매각기일", a.schedule[0].kind)
         assertTrue(d.auctions[1].gone); assertNull(d.auctions[1].area)
         assertTrue(d.time > 0)
@@ -98,7 +98,7 @@ class MyTest {
         assertTrue(high.compare()!!.startsWith("신고가"))
         val post = d.freshPost("2026-12-15")!!
         assertTrue(post.title.contains("신고가")); assertTrue(post.cards.isNotEmpty())
-        assertTrue(post.textFor(Platform.OPENTALK).startsWith("안녕하세요"))
+        post.textFor(Platform.OPENTALK).let { assertTrue(it.startsWith("📌 ") && it.lines().size <= 3) }
     }
 
     @Test

@@ -44,7 +44,15 @@ data class Report(
 
     /** 올릴 곳에 맞는 짧은 글 */
     /** 올릴 곳에 맞는 짧은 글. 오픈톡은 경어체로 카드 내용을 풀어 쓴 글 (talk를 따로 써 뒀으면 그것) */
-    fun textFor(p: Platform, account: String = "중개의 신") = if (p == Platform.OPENTALK) talk.ifBlank { TalkText.report(this, account) } else thread
+    fun textFor(p: Platform, account: String = "중개의 신") = if (p == Platform.OPENTALK) talkBrief() else thread
+
+    /** 오픈톡 글: 3줄 이하. 써 둔 talk가 3줄 이하면 그대로, 아니면 카드 핵심으로 */
+    fun talkBrief(): String {
+        val t = talk.lines().filter { it.isNotBlank() }
+        if (t.isNotEmpty() && t.size <= TalkText.MAX_LINES) return t.joinToString("\n")
+        val pts = cards.flatMap { it.points }.ifEmpty { summary.split(" · ") }
+        return TalkText.brief(title, pts)
+    }
 
     /** 블로그 본문: 본문 + 참고 자료 + 태그 */
     fun blogFull(): String = listOfNotNull(
@@ -184,7 +192,7 @@ fun ReportShareScreen(
     ThreadShareScreen(
         title = r.title, cacheId = "report-${r.id}", hint = hint,
         text = text, onText = { text = it },
-        renderKey = Triple(r.id, Account.current, design), render = { Reports.render(ctx, r, tag, source, design) },
+        renderKey = Triple(r.id, Account.current, design), render = { Reports.render(ctx, if (platform == Platform.OPENTALK) r.copy(cards = TalkText.compactCards(r.cards)) else r, tag, source, design) },
         onRedesign = { design = kotlin.random.Random.nextInt() },
         onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); onSent() },
         blogTitleText = r.blogTitle, blogBodyText = r.blogFull(), coverFirst = true,
