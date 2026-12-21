@@ -194,9 +194,11 @@ object ThreadsKit {
     /** 스레드 앱으로 사진 여러 장 + 본문 보내기 (스레드가 없으면 공유 목록) */
     fun shareToThreads(ctx: Context, files: List<File>, text: String) {
         val uris = ArrayList<Uri>(files.map { FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", it) })
-        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+        // 사진 없이 글만 올릴 때는 글 공유로
+        val intent = (if (files.isEmpty()) Intent(Intent.ACTION_SEND).setType("text/plain") else Intent(Intent.ACTION_SEND_MULTIPLE).apply {
             type = "image/jpeg"
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+        }).apply {
             putExtra(Intent.EXTRA_TEXT, text)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             if (ctx !is android.app.Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) // 접근성 서비스에서 보낼 때

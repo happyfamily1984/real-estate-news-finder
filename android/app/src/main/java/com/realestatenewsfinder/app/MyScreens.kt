@@ -161,6 +161,28 @@ fun MyScreen(
                         )
                     }
                     items(list, key = { "f" + it.complexId + it.type + it.date + it.area + it.floor + it.price + it.deposit + it.monthlyRent + it.canceled }) { f -> FreshCard(f) }
+                    // 알림을 놓쳤거나 못 보냈을 때: 이 날 새 실거래를 알림과 같은 글로 오픈톡·스레드에 바로 올리기
+                    if (list.isNotEmpty()) item {
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        val text = FreshTalk.text(list, day)
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp)) {
+                            Text("알림에 뜬 글", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = muted)
+                            Spacer(Modifier.height(6.dp))
+                            Text(text, fontSize = 13.sp, lineHeight = 19.sp)
+                            Spacer(Modifier.height(10.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = {
+                                    ctx.startActivity(android.content.Intent(ctx, FreshSendActivity::class.java).putExtra(FreshSendActivity.TEXT, text))
+                                }, modifier = Modifier.weight(1f).height(48.dp)) { Text("오픈톡에 보내기", fontWeight = FontWeight.Bold) }
+                                Button(onClick = {
+                                    ThreadsKit.copy(ctx, "새 실거래", FreshTalk.threadText(list, day))
+                                    ThreadsKit.upload(ctx, emptyList(), FreshTalk.threadText(list, day))
+                                }, modifier = Modifier.weight(1f).height(48.dp)) { Text("스레드에 글로 올리기", fontWeight = FontWeight.Bold) }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Text("자동 입력이 켜져 있으면 오픈톡은 정보방을 골라 보내기까지, 스레드는 게시까지 눌러요.", fontSize = 12.sp, lineHeight = 17.sp, color = muted)
+                        }
+                    }
                     val post = data.freshPost(day)
                     if (list.isNotEmpty() && post != null) item {
                         GradientButton("${Platform.current.label}에 올릴 글 만들기", null, onClick = { onShare(post) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
