@@ -36,10 +36,10 @@ object TalkText {
     /** 이미 써 둔 긴 글을 3줄로: 인사·출처·태그·주소·빈 줄을 빼고 첫 줄 + 숫자 든 줄 */
     fun compress(text: String): String {
         val skip = Regex("^(안녕하세요|감사합니다|궁금하신|자료|출처|참고|기준일|#|https?://|원문|※)")
-        val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() && !skip.containsMatchIn(it.trimStart('-', '•', '·', '📌', ' ')) }
+        val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() && !skip.containsMatchIn(it.replace("📌", "").trimStart('-', '•', '·', ' ')) }
         if (lines.size <= MAX_LINES && lines.all { it.length <= 60 }) return lines.joinToString("\n")
         if (lines.isEmpty()) return text.trim().take(120)
-        return brief(lines.first().trim('[', ']', '「', '」', '📌', ' '), lines.drop(1))
+        return brief(lines.first().replace("📌", "").trim('[', ']', '「', '」', ' '), lines.drop(1))
     }
 
     /** 보고서 카드를 오픈톡용 한 장으로: 여러 장의 핵심 줄에서 3줄만 */
