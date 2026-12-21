@@ -98,7 +98,8 @@ class MyTest {
         assertTrue(high.compare()!!.startsWith("신고가"))
         val post = d.freshPost("2026-12-15")!!
         assertTrue(post.title.contains("신고가")); assertTrue(post.cards.isNotEmpty())
-        post.textFor(Platform.OPENTALK).let { assertTrue(Regex("^(🔥|🚨|⚡|😱|⚠️|👀) ").containsMatchIn(it) && it.lines().size <= 3) }
+        post.textFor(Platform.OPENTALK).let { assertTrue(Regex("^(🔥|🚨|⚡|😱|⚠️|👀|🏠|📢)").containsMatchIn(it) && it.lines().size <= 3) }
+        assertTrue(post.thread, Regex("^(🔥|🚨|😱|👀|🏠|📢)").containsMatchIn(post.thread) && post.thread.contains("👇"))
     }
 
     @Test

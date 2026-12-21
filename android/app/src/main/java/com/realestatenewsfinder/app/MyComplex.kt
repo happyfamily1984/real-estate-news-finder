@@ -194,7 +194,11 @@ object My {
                 high = if (f.isNull("high") || !f.has("high")) null else f.optLong("high"),
             )
         }
-        val freshPosts = objects(root.optJSONArray("freshPosts")).mapNotNull { o -> Reports.one(o, "fresh-${o.str("date")}", o.str("date")) }
+        // 스레드·오픈톡 글은 앱이 직접 만듦 (수집기가 예전 문구로 써 둔 글이어도 늘 최신 후킹 문구로)
+        val freshPosts = objects(root.optJSONArray("freshPosts")).mapNotNull { o -> Reports.one(o, "fresh-${o.str("date")}", o.str("date")) }.map { r ->
+            val list = fresh.filter { it.firstSeen == r.date }
+            if (list.isEmpty()) r else r.copy(thread = FreshTalk.threadText(list, r.date), talk = FreshTalk.text(list, r.date))
+        }
         return MyData(root.str("generatedAt"), today, root.str("court"), strings(root.optJSONArray("notes")), complexes, auctions, fresh, freshPosts)
     }
 
