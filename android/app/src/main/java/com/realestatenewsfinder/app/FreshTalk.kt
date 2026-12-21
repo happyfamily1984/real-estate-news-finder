@@ -46,15 +46,30 @@ object FreshTalk {
         return if (g == 0L) "직전과 같음" else "직전 ${money(p)} ${if (g > 0) "▲" else "▼"}${money(kotlin.math.abs(g))}"
     }
 
-    /** 오픈톡에 올릴 글: 머리줄 + 거래 줄 + 출처 한 줄. 인사·경어체 없이 내용만 */
+    /** 오픈톡 한 줄: "평촌아크로타워 66㎡ 전세 3억1,950만 (▲450만)" */
+    fun short(f: MyFresh): String {
+        val amount = when (f.type) {
+            "trade" -> money(f.price)
+            "jeonse" -> money(f.deposit)
+            else -> "${money(f.deposit)}/월${"%,d".format(f.monthlyRent)}만"
+        }
+        val tail = when {
+            f.canceled -> " 해제"
+            f.high != null -> " 🔺신고가"
+            else -> sub(f)?.let { s -> Regex("[▲▼][^ ]+$").find(s)?.value?.let { " ($it)" } } ?: ""
+        }
+        return "${f.name} ${f.area.toInt()}㎡ ${f.typeLabel} $amount$tail"
+    }
+
+    /** 오픈톡에 올릴 글: 3줄 이하 (머리줄 + 거래 두 줄, 더 있으면 '외 N건') */
     fun text(list: List<MyFresh>, day: String): String = buildString {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
-        appendLine("[평촌 새 실거래 $md · ${list.size}건]")
-        list.sortedWith(compareBy({ it.type != "trade" }, { it.name })).forEach { f ->
-            appendLine("• ${line(f)}")
-            sub(f)?.let { appendLine("  └ $it") }
+        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
+        append("[평촌 새 실거래 $md · ${list.size}건 · 국토부]")
+        sorted.take(2).forEachIndexed { i, f ->
+            append("\n• ").append(short(f))
+            if (i == 1 && sorted.size > 2) append(" 외 ${sorted.size - 2}건")
         }
-        append("자료: 국토교통부 실거래가")
     }
 
     /** 스레드용 한 거래: 두 줄 (단지·평형·층 / 종류·금액·직전 비교) */

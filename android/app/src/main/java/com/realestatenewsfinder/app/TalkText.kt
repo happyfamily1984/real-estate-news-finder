@@ -5,6 +5,50 @@ package com.realestatenewsfinder.app
  * 1장은 표지(제목), 2장부터 정리 카드. "항목: 내용" 줄은 "항목은 내용입니다." 꼴의 문장으로 바꿈.
  */
 object TalkText {
+    /** 오픈톡은 짧게: 카드뉴스 최대 2장(표지 + 핵심 1장), 카드 핵심 최대 3줄, 글 최대 3줄 */
+    const val MAX_CARDS = 2
+    const val MAX_POINTS = 3
+    const val MAX_LINES = 3
+
+    /** 한 줄을 짧게: 앞 기호·긴 괄호 설명을 빼고 48자 안으로 (낱말 중간에서 자르지 않음) */
+    fun shorten(line: String, max: Int = 48): String {
+        var t = line.trim().trimStart('-', '•', '·', '*', '▪', '◆', '■', '□', '→', ' ').trim()
+        t = t.replace(Regex("\\s*\\([^)]{13,}\\)"), "").replace(Regex("\\s+"), " ").trim()
+        if (t.length <= max) return t
+        val cut = t.take(max)
+        val sp = cut.lastIndexOf(' ')
+        return (if (sp > max / 2) cut.take(sp) else cut).trimEnd(',', '·', ' ') + "…"
+    }
+
+    /** 숫자가 든 줄을 먼저 (같으면 원래 순서) 골라 n줄 */
+    fun pick(points: List<String>, n: Int): List<String> {
+        val ps = points.map { it.trim() }.filter { it.isNotBlank() }.distinct()
+        val withNum = ps.filter { it.any(Char::isDigit) }
+        return (withNum + ps.filter { it !in withNum }).take(n).sortedBy { ps.indexOf(it) }
+    }
+
+    /** 오픈톡 글: 제목 한 줄 + 핵심 두 줄 (모두 3줄 이하) */
+    fun brief(title: String, points: List<String>): String {
+        val ps = pick(points.map { shorten(it) }, MAX_LINES - 1)
+        return (listOf("📌 " + shorten(title, 40)) + ps.map { "• $it" }).joinToString("\n")
+    }
+
+    /** 이미 써 둔 긴 글을 3줄로: 인사·출처·태그·주소·빈 줄을 빼고 첫 줄 + 숫자 든 줄 */
+    fun compress(text: String): String {
+        val skip = Regex("^(안녕하세요|감사합니다|궁금하신|자료|출처|참고|기준일|#|https?://|원문|※)")
+        val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() && !skip.containsMatchIn(it.trimStart('-', '•', '·', '📌', ' ')) }
+        if (lines.size <= MAX_LINES && lines.all { it.length <= 60 }) return lines.joinToString("\n")
+        if (lines.isEmpty()) return text.trim().take(120)
+        return brief(lines.first().trim('[', ']', '「', '」', '📌', ' '), lines.drop(1))
+    }
+
+    /** 보고서 카드를 오픈톡용 한 장으로: 여러 장의 핵심 줄에서 3줄만 */
+    fun compactCards(cards: List<Report.Card>): List<Report.Card> {
+        if (cards.isEmpty()) return cards
+        val head = cards.first().title.ifBlank { "핵심 정리" }
+        return listOf(Report.Card(head, pick(cards.flatMap { it.points }, MAX_POINTS)))
+    }
+
     /** 받침이 있으면 true, 없으면 false, 알 수 없으면 null (숫자·영문 등) */
     private fun batchim(ch: Char): Boolean? = when {
         ch in '가'..'힣' -> (ch - '가') % 28 != 0

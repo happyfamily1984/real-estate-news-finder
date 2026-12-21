@@ -107,8 +107,8 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
     // 오픈톡: 카드에 담긴 내용을 경어체로 풀어 쓴 글 (카드 내용을 고치면 같이 바뀜)
     LaunchedEffect(platform, headline, pointsText, account) {
         if (platform != Platform.OPENTALK) return@LaunchedEffect
-        thread = TalkText.news(headline, post.title, pointsText.lines().map { it.trim() }, sourceName,
-            java.text.SimpleDateFormat("yyyy.M.d", java.util.Locale.KOREA).format(java.util.Date(post.time)), Watermark.ACCOUNTS.getOrElse(account) { "중개의 신" })
+        // 오픈톡은 짧게: 제목 + 핵심 두 줄
+        thread = TalkText.brief(headline.ifBlank { post.title }, pointsText.lines().map { it.trim() })
     }
     var promoOn by remember(platform) { mutableStateOf(Promo.isOn(prefs, platform)) }
     var promoSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
@@ -188,6 +188,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
             } else {
                 val meta = CardMaker.Meta(post.tags.firstOrNull() ?: kindLabel(kind), sourceName, post.time, Watermark.of(ctx), design)
                 val points = pointsText.lines().map { it.trim() }.filter { it.isNotEmpty() }
+                    .let { if (platform == Platform.OPENTALK) TalkText.pick(it.map { l -> TalkText.shorten(l, 60) }, TalkText.MAX_POINTS) else it } // 오픈톡: 표지 + 핵심 3줄 한 장
                 // 뉴스·정부 글: 1번 이미지는 기사 머리 부분(매체명·제목·날짜·요약) 캡처, 그다음이 핵심 정리
                 val head = if (platform == Platform.THREADS && kind != "community" && done != null) runCatching { CardMaker.articleHeader(done.bitmap, done.titleRect, done.imageRects, meta) }.getOrNull() else null
                 if (head != null) { header = true; listOf(head) + CardMaker.pointCards(post.title, points, meta) }
