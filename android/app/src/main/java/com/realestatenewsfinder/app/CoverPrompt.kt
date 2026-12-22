@@ -419,13 +419,28 @@ fun CoverBox(prompt: String, attached: Bitmap?, onAttach: (Bitmap) -> Unit, onCl
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Text("첫 이미지 직접 만들기", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
-        Text("아래 글을 누르면 복사돼요. ChatGPT·Gemini 같은 AI에 붙여넣어 만든 뒤 '이미지 첨부'로 넣으세요.", fontSize = 12.sp, lineHeight = 17.sp, color = muted)
+        Text("'AI 앱으로 보내기'나 복사로 ChatGPT·Gemini에 넣어 만든 뒤 '이미지 첨부'로 넣으세요.", fontSize = 12.sp, lineHeight = 17.sp, color = muted)
         Spacer(Modifier.height(8.dp))
-        Text(
-            prompt, fontSize = 13.sp, lineHeight = 19.sp,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
-                .clickable { ThreadsKit.copy(ctx, "프롬프트", prompt); if (Build.VERSION.SDK_INT >= 33) Toast.makeText(ctx, "프롬프트를 복사했어요", Toast.LENGTH_SHORT).show() }.padding(12.dp),
-        )
+        // 프롬프트는 길어서 접어 둠 → '보기'를 누를 때만 펼침 (뒤로가기로 다시 접힘)
+        var open by remember { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = open) { open = false }
+        val copy = { ThreadsKit.copy(ctx, "프롬프트", prompt); if (Build.VERSION.SDK_INT >= 33) Toast.makeText(ctx, "프롬프트를 복사했어요", Toast.LENGTH_SHORT).show() }
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(start = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("프롬프트 준비됨 · ${prompt.length}자", fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = copy) { Text("복사", fontSize = 13.sp) }
+            TextButton(onClick = { open = !open }) { Text(if (open) "접기" else "보기", fontSize = 13.sp) }
+        }
+        if (open) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                prompt, fontSize = 13.sp, lineHeight = 19.sp,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable { copy() }.padding(12.dp),
+            )
+        }
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onNext) { Text("다른 프롬프트", fontSize = 13.sp) }
