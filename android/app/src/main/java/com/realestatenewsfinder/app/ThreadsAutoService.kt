@@ -341,6 +341,8 @@ class ThreadsAutoService : AccessibilityService() {
         // 제목 칸 알아보기: 안내 글자, 넣은 제목과 같은 글자, 처음에 기억해 둔 위치·id, 그리고 화면의 맨 위 입력칸(사진보다 위)
         val topEdit = edits.minByOrNull { bounds(it).top }
         fun isTitle(n: AccessibilityNodeInfo): Boolean {
+            // 네이버 블로그 편집기의 제목 칸 id (안내 글자 '제목'은 따로 있는 0크기 글자라 칸에서 안 보임)
+            if (n.viewIdResourceName?.endsWith("document_title") == true) return true
             if (BlogAuto.isTitleField(hintOf(n), n.text?.toString().orEmpty(), n.isShowingHintText) || n.text?.toString() == job.title) return true
             val b = bounds(n)
             if (job.titleRect?.let { Math.abs(it.top - b.top) < 12 && Math.abs(it.left - b.left) < 12 } == true) return true
