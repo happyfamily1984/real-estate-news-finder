@@ -101,10 +101,11 @@ object GeminiAuto {
     class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0,
               var picked: Int = 0, var pickedAt: Long = 0,
               /** 자동 올리기: 보낸 뒤 이미지가 다 만들어질 때까지 기다렸다가 이미지를 열어 '공유' → 이 앱(표지)으로 보냄 */
-              val auto: Boolean = false, var doneAt: Long = 0, var opened: Int = 0, var openedAt: Long = 0, var shares: Int = 0, var shareAt: Long = 0, var mine: Int = 0, var scrolls: Int = 0)
+              val auto: Boolean = false, var doneAt: Long = 0, var opened: Int = 0, var openedAt: Long = 0, var shares: Int = 0, var shareAt: Long = 0, var mine: Int = 0, var scrolls: Int = 0, var mores: Int = 0, var moreAt: Long = 0)
     /** 이미지가 아직 만들어지는 중임을 뜻하는 말 */
     val busyWords = listOf("생성 중", "만드는 중", "생성하는 중", "대답 생성 중지", "응답 중지", "Stop response", "Generating", "사고하는 중")
-    val shareWords = listOf("공유", "이미지 공유", "Share", "Share image")
+    val shareWords = listOf("공유", "공유하기", "이미지 공유", "Share", "Share image")
+    val moreWords = listOf("더보기", "옵션 더보기", "더 보기", "More", "More options", "메뉴")
     /** 공유 목록에서 이 앱(표지 받기) 이름 */
     const val MY_TARGET = "부동산뉴스파인더 표지"
     /** 앱 고르는 창(공유 시트)에서 누를 이름 */
@@ -976,13 +977,28 @@ class ThreadsAutoService : AccessibilityService() {
         // ③ 크게 연 화면에서 '공유'
         if (job.stage == 3) {
             if (now - job.openedAt < 1_500) return
-            val share = nodes.filter { n -> label(n).trim().let { l -> l.length <= 10 && GeminiAuto.shareWords.any { l.equals(it, true) } } && n.isEnabled }.maxByOrNull { bounds(it).bottom }
+            // 크게 연 화면(← ↶ ↷ ⋯ / 설명·스타일 변경·선택·크기 조절)에는 공유가 '⋯' 메뉴 안에 있음 → 메뉴(따로 뜬 창 포함)에서 찾음
+            val menuNodes = runCatching { windows }.getOrNull().orEmpty().mapNotNull { it.root }.filter { it.packageName?.toString() in GeminiAuto.packages }.flatMap { all(it) }.ifEmpty { nodes }
+            val share = menuNodes.filter { n -> label(n).trim().let { l -> l.length <= 10 && GeminiAuto.shareWords.any { l.equals(it, true) } } && n.isEnabled }.maxByOrNull { bounds(it).bottom }
             if (share != null) {
                 val r = if (job.shares == 0) click(share) || touch(share) else touch(share)
                 job.shares++; job.shareAt = now; ThreadsAuto.note("이미지 공유(${label(share).trim()}) → ${if (r) "누름" else "실패"}")
                 if (r) job.stage = 4
                 return
             }
+            // 공유가 안 보이면 오른쪽 위 '⋯'(더보기)를 눌러 메뉴를 엶
+            if (job.mores < 3 && now - job.moreAt > 2_000) {
+                val h = bounds(root).height()
+                val more = nodes.filter { n -> bounds(n).let { b -> b.top < h * 0.2 && b.width() in 1..300 } && label(n).trim().let { l -> GeminiAuto.moreWords.any { l.equals(it, true) || l.contains(it, true) } } }
+                    .maxByOrNull { bounds(it).right }
+                if (more != null) {
+                    val r = if (job.mores == 0) click(more) || touch(more) else touch(more)
+                    job.mores++; job.moreAt = now; job.openedAt = now - 1_000
+                    ThreadsAuto.note("이미지 화면 '${label(more).trim()}' → ${if (r) "누름" else "실패"}"); return
+                }
+                if (job.mores == 0 && now - job.openedAt > 3_000) ThreadsAuto.note("  더보기(⋯) 못 찾음: " + seen())
+            }
+            if (job.mores > 0 && now - job.moreAt < 6_000) return
             if (now - job.openedAt > 6_000 && job.opened < 3) { // 크게 열리지 않았으면 다시 눌러 봄
                 ThreadsAuto.note("  공유 버튼 없음: " + seen()); job.stage = 2; job.doneAt = now - 2_000; return
             }
