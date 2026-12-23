@@ -27,6 +27,8 @@ object AutoFlow {
         var step by mutableStateOf(Step.COVER)
         var stepAt: Long = System.currentTimeMillis()
         var cover: Bitmap? = null
+        /** 제미나이에서 이미지를 복사해 둠 → 앱 화면이 클립보드에서 꺼내야 함 (시각) */
+        var clipWait by mutableStateOf(0L)
         /** 이 단계의 동작(제미나이 보내기·올리기)을 이미 시작했는지 */
         var started: Boolean = false
     }
@@ -159,6 +161,20 @@ object AutoFlow {
         ThreadsAuto.note("자동 올리기 → ${s.no}/3 ${s.label}")
         open(ctx, r.reportId)
     }
+
+    /** 제미나이가 이미지를 클립보드에 복사함 → 앱을 앞으로 (화면이 앞에 있어야 클립보드를 읽을 수 있음) */
+    fun fromClipboard(ctx: Context) {
+        val r = run?.takeIf { it.step == Step.COVER } ?: return
+        r.clipWait = System.currentTimeMillis()
+        open(ctx, r.reportId)
+    }
+
+    /** 앱 화면에서: 클립보드의 이미지를 읽어 표지로 (못 읽으면 null) */
+    fun readClip(ctx: Context): Bitmap? = runCatching {
+        val cm = ctx.getSystemService(android.content.ClipboardManager::class.java)
+        val clip = cm.primaryClip ?: return null
+        (0 until clip.itemCount).firstNotNullOfOrNull { i -> clip.getItemAt(i).uri?.let { CoverPrompt.load(ctx, it) } }
+    }.getOrNull()
 
     /** 제미나이에서 만든 표지를 받음 */
     fun onCover(ctx: Context, bmp: Bitmap): Boolean {
