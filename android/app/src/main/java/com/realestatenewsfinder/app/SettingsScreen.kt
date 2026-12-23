@@ -374,6 +374,16 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                     Text("스레드에 올리기 전에 이 계정인지 확인하고, 아니면 로그아웃한 뒤 이 계정으로 바꿔서 올려요. 카드 워터마크도 이 계정 것으로 바뀌고, 끝나면 원래대로 돌아가요.", fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (on && !ThreadsAuto.isEnabled(ctx)) { Spacer(Modifier.height(6.dp)); Text("접근성에서 '부동산뉴스파인더 · 스레드 자동 입력'을 먼저 켜주세요.", fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
                     AutoFlow.run?.let { r -> Spacer(Modifier.height(6.dp)); Text("지금 진행 중: ${r.step.no}/3 ${r.step.label}", fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
+                    // 가장 새 보고서를 지금 바로 (멈췄던 단계부터)
+                    val latest = remember { Reports.cached(ctx).firstOrNull() }
+                    var nowNote by remember { mutableStateOf<String?>(null) }
+                    if (latest != null) {
+                        Spacer(Modifier.height(8.dp))
+                        val left = AutoFlow.remaining(ctx, latest.id)
+                        Text("가장 새 보고서: ${latest.title}\n" + (left?.let { "남은 곳: $it" } ?: "블로그·스레드 모두 올림"), fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (left != null) OutlinedButton(shape = CircleShape, onClick = { nowNote = AutoFlow.startNow(ctx, latest.id) }) { Text("지금 올리기", fontWeight = FontWeight.Bold) }
+                        nowNote?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+                    }
                 }
 
                 // 스레드 계정 전환

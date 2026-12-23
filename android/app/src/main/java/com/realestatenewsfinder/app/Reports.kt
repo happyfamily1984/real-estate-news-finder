@@ -232,7 +232,7 @@ class ReportWorker(ctx: Context, params: androidx.work.WorkerParameters) : andro
             val news = fresh(list, prefs.reportSeen)
             prefs.reportSeen = list.map { it.id }.toSet()
             // 자동 올리기가 켜져 있으면 가장 새 보고서 하나를 표지 → 블로그 → 스레드로 올림
-            news.firstOrNull()?.let { r -> runCatching { AutoFlow.onNewReport(ctx, r.id) } }
+            runCatching { AutoFlow.check(ctx, list) }
             if (news.isEmpty() || !HotPostWorker.canNotify(ctx)) return
             val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
             nm.createNotificationChannel(android.app.NotificationChannel(CHANNEL_ID, "새 보고서 알림", android.app.NotificationManager.IMPORTANCE_HIGH))

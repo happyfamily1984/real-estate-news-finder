@@ -76,6 +76,45 @@ object AutoFlow {
         return pm?.isInteractive == true && km?.isKeyguardLocked != true
     }
 
+    // ---------- 못 올린 보고서 다시 올리기: 보고서별로 블로그·스레드 올림 여부와 시도 횟수를 기억 ----------
+    private fun sp(ctx: Context) = ctx.getSharedPreferences("autoflow", Context.MODE_PRIVATE)
+    private fun done(ctx: Context, id: String, what: String) = sp(ctx).getBoolean("$id:$what", false)
+    private fun mark(ctx: Context, id: String, what: String) = sp(ctx).edit().putBoolean("$id:$what", true).apply()
+    private fun tries(ctx: Context, id: String) = sp(ctx).getInt("$id:tries", 0)
+    private fun coverFile(ctx: Context, id: String) = java.io.File(ctx.filesDir, "auto-cover-${id.hashCode()}.jpg")
+    const val MAX_TRIES = 3
+
+    /** 이 보고서의 남은 일 (다 올렸으면 null) */
+    fun remaining(ctx: Context, id: String): String? = when {
+        !done(ctx, id, "blog") -> "블로그·스레드"
+        !done(ctx, id, "threads") -> "스레드"
+        else -> null
+    }
+
+    /**
+     * 보고서 목록을 받을 때마다 (15분마다): 가장 새 보고서를 아직 다 못 올렸으면 올림.
+     * 멈췄던 보고서도 다음 확인 때 남은 단계부터 다시 함 (최대 3번, 이틀 지난 보고서는 안 함)
+     */
+    fun check(ctx: Context, list: List<Report>) {
+        if (!isOn(ctx) || run != null || waiting != null) return
+        val r = list.firstOrNull() ?: return
+        val day = r.id.take(10)
+        val today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Seoul"))
+        if (day < today.minusDays(1).toString()) return
+        if (remaining(ctx, r.id) == null || tries(ctx, r.id) >= MAX_TRIES) return
+        if (tries(ctx, r.id) > 0) ThreadsAuto.note("못 올린 보고서 다시 올리기 (${tries(ctx, r.id) + 1}번째): ${r.id}")
+        onNewReport(ctx, r.id)
+    }
+
+    /** 지금 바로 (설정의 버튼): 시도 횟수와 상관없이 남은 단계부터 */
+    fun startNow(ctx: Context, id: String): String? {
+        if (!ThreadsAuto.isEnabled(ctx)) return "접근성에서 '부동산뉴스파인더 · 스레드 자동 입력'을 먼저 켜주세요."
+        if (run != null) return "이미 올리는 중이에요."
+        if (remaining(ctx, id) == null) return "이 보고서는 블로그·스레드에 이미 다 올렸어요."
+        sp(ctx).edit().putInt("$id:tries", 0).apply()
+        start(ctx, id); return null
+    }
+
     /** 새 보고서가 올라왔을 때 (ReportWorker) */
     fun onNewReport(ctx: Context, reportId: String) {
         if (!isOn(ctx) || run != null) return
@@ -90,10 +129,17 @@ object AutoFlow {
 
     fun start(ctx: Context, reportId: String) {
         waiting = null
-        run = Run(reportId)
+        val r = Run(reportId)
+        sp(ctx).edit().putInt("$reportId:tries", tries(ctx, reportId) + 1).apply()
+        // 전에 받아 둔 표지가 있으면 다시 만들지 않고, 이미 올린 곳은 건너뜀
+        val f = coverFile(ctx, reportId)
+        if (f.exists()) r.cover = runCatching { android.graphics.BitmapFactory.decodeFile(f.path) }.getOrNull()
+        r.step = when { r.cover == null -> Step.COVER; !done(ctx, reportId, "blog") -> Step.BLOG; else -> Step.THREADS }
+        run = r
         keepAwake(ctx)
         ThreadsAuto.log = ""
-        ThreadsAuto.note("자동 올리기 시작 ($reportId) → 1/3 표지 만들기")
+        if (r.step == Step.THREADS) useAccount(ctx)
+        ThreadsAuto.note("자동 올리기 시작 ($reportId) → ${r.step.no}/3 ${r.step.label}")
         open(ctx, reportId)
     }
 
@@ -118,18 +164,21 @@ object AutoFlow {
     fun onCover(ctx: Context, bmp: Bitmap): Boolean {
         val r = run?.takeIf { it.step == Step.COVER } ?: return false
         r.cover = bmp
+        runCatching { coverFile(ctx, r.reportId).outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 92, it) } }
         GeminiAuto.pending = null
         next(ctx, Step.BLOG)
         return true
     }
 
     fun blogDone(ctx: Context, ok: Boolean, msg: String) {
-        run?.takeIf { it.step == Step.BLOG && it.started } ?: return
+        val r = run?.takeIf { it.step == Step.BLOG && it.started } ?: return
+        if (ok) mark(ctx, r.reportId, "blog")
         if (ok) next(ctx, Step.THREADS) else fail(ctx, "블로그에서 멈췄어요: $msg")
     }
 
     fun threadsDone(ctx: Context, ok: Boolean, msg: String) {
-        run?.takeIf { it.step == Step.THREADS && it.started } ?: return
+        val r = run?.takeIf { it.step == Step.THREADS && it.started } ?: return
+        if (ok) mark(ctx, r.reportId, "threads")
         if (ok) finish(ctx) else fail(ctx, "스레드에서 멈췄어요: $msg")
     }
 
@@ -138,7 +187,7 @@ object AutoFlow {
         fail(ctx, "표지 만들기에서 멈췄어요: $msg")
     }
 
-    fun cancel(ctx: Context? = null) { run = null; waiting = null; release(); ctx?.let { restoreAccount(it) }; ThreadsAuto.note("자동 올리기 취소") }
+    fun cancel(ctx: Context? = null) { run?.let { r -> ctx?.let { sp(it).edit().putInt("${r.reportId}:tries", MAX_TRIES).apply() } }; run = null; waiting = null; release(); ctx?.let { restoreAccount(it) }; ThreadsAuto.note("자동 올리기 취소") }
 
     /** 접근성 서비스가 0.25초마다 부름: 잠금이 풀리면 시작, 단계가 너무 오래 걸리면 멈춤 */
     fun tick(ctx: Context) {
@@ -157,7 +206,8 @@ object AutoFlow {
         val id = run?.reportId
         run = null; release(); restoreAccount(ctx)
         ThreadsAuto.note("자동 올리기 멈춤: $why")
-        notify(ctx, "⚠️ 자동 올리기가 멈췄어요", "$why\n보고서함에서 이어서 올려 주세요.", id)
+        val left = id?.let { MAX_TRIES - tries(ctx, it) } ?: 0
+        notify(ctx, "⚠️ 자동 올리기가 멈췄어요", if (left > 0) "$why\n15분 뒤 멈춘 단계부터 다시 해 볼게요 (남은 횟수 ${left}번)." else "$why\n설정 → 새 보고서 자동 올리기 → '지금 올리기'로 다시 할 수 있어요.", id)
     }
 
     private fun notify(ctx: Context, title: String, text: String, reportId: String? = null) {
