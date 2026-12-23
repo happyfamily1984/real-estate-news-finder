@@ -210,6 +210,10 @@ class Prefs(ctx: Context) {
     var autoPublish: Boolean
         get() = sp.getBoolean("autoPublish", false)
         set(v) = sp.edit().putBoolean("autoPublish", v).apply()
+    /** 자동 올리기 때 스레드에 올릴 계정 (@ 없이). 다른 계정이면 이 계정으로 바꾼 뒤 올림 */
+    var autoThreadsAccount: String
+        get() = (sp.getString("autoThreadsAccount", null) ?: mark2Handle).trim().removePrefix("@")
+        set(v) = sp.edit().putString("autoThreadsAccount", v.trim().removePrefix("@")).apply()
     var freshTalk: Boolean
         get() = sp.getBoolean("freshTalk", true)
         set(v) = sp.edit().putBoolean("freshTalk", v).apply()

@@ -225,7 +225,7 @@ fun ThreadShareScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("🤖 자동 올리기 ${auto.no}/3 · ${auto.label} 중", fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            TextButton(onClick = { AutoFlow.cancel(); GeminiAuto.pending = null; BlogAuto.pending = null; ThreadsAuto.pending = null }) { Text("멈추기") }
+            TextButton(onClick = { AutoFlow.cancel(ctx); GeminiAuto.pending = null; BlogAuto.pending = null; ThreadsAuto.pending = null }) { Text("멈추기") }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (controls != null) Card(colors = cardColors, shape = RoundedCornerShape(18.dp)) {

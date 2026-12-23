@@ -219,8 +219,10 @@ object ThreadsKit {
      */
     fun upload(ctx: Context, files: List<File>, text: String) {
         val prefs = Prefs(ctx)
-        val account = prefs.uploadAccount
-        if (ThreadsAuto.isEnabled(ctx) && prefs.autoSwitchAccount && account.isNotBlank() && isThreadsInstalled(ctx) &&
+        // 자동 올리기 중이면 설정의 '자동 올리기 스레드 계정'으로 꼭 바꾼 뒤 올림
+        val forced = AutoFlow.threadsAccount(ctx)
+        val account = forced ?: prefs.uploadAccount
+        if (ThreadsAuto.isEnabled(ctx) && (prefs.autoSwitchAccount || forced != null) && account.isNotBlank() && isThreadsInstalled(ctx) &&
             ThreadsAuto.startSwitch(ctx, account, files, text)
         ) return
         if (ThreadsAuto.isEnabled(ctx)) { ThreadsAuto.log = ""; ThreadsAuto.note("계정 확인 없이 바로 보냄 (사진 ${files.size}장)"); ThreadsAuto.start(text) }
