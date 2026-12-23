@@ -15,7 +15,7 @@ object ScreenLog {
     @Volatile var on: Boolean = false
     private var lastSig = 0
     private var lastAt = 0L
-    private const val MAX_BYTES = 600_000L
+    private const val MAX_BYTES = 150_000L
 
     fun file(ctx: Context) = File(File(ctx.cacheDir, "export").apply { mkdirs() }, "screen-log.txt")
 
@@ -44,7 +44,7 @@ object ScreenLog {
         if (now - lastAt < 800) return
         val rows = ArrayList<String>(); val sigParts = StringBuilder()
         fun walk(n: AccessibilityNodeInfo, depth: Int) {
-            if (rows.size >= 400) return
+            if (rows.size >= 120) return
             val b = android.graphics.Rect().also { n.getBoundsInScreen(it) }
             val pw = n.isPassword
             val text = if (pw) "(비밀번호)" else n.text?.toString()
@@ -53,7 +53,7 @@ object ScreenLog {
                 if (n.isScrollable) append("넘김 "); if (n.isFocused) append("커서 "); if (n.isSelected) append("선택 "); if (n.isCheckable) append(if (n.isChecked) "켬 " else "끔 ")
             }.trim()
             val hint = if (android.os.Build.VERSION.SDK_INT >= 26) n.hintText?.toString() else null
-            val hasInfo = !text.isNullOrBlank() || !n.contentDescription.isNullOrBlank() || flags.isNotEmpty() || n.viewIdResourceName != null
+            val hasInfo = !text.isNullOrBlank() || !n.contentDescription.isNullOrBlank() || n.isEditable || n.isScrollable
             if (hasInfo) {
                 rows += line(n.className?.toString().orEmpty(), n.viewIdResourceName, text, n.contentDescription?.toString(), hint, flags, b, depth)
                 sigParts.append(text).append(n.contentDescription).append(flags).append(b.top / 40)
@@ -71,12 +71,14 @@ object ScreenLog {
     }
 
     /** 채팅에 붙여 넣을 글: 머리말 + 자동 입력 기록 + 최근 화면들 (클립보드 한도 때문에 뒤에서부터 약 9만 자) */
-    fun text(ctx: Context, limit: Int = 90_000): String {
-        val head = "부동산뉴스파인더 ${BuildConfig.VERSION_NAME} 화면 기록\n기기: ${android.os.Build.MODEL} (Android ${android.os.Build.VERSION.RELEASE})\n\n[자동 입력 기록]\n${ThreadsAuto.log.ifBlank { "없음" }}\n\n[화면 (최근 것)]\n"
+    fun text(ctx: Context, limit: Int = 12_000, maxScreens: Int = 3): String {
+        // 자동 입력 기록은 마지막 60줄만, 화면은 가장 최근 3개만 (붙여넣기 쉬운 크기)
+        val log = ThreadsAuto.log.lines().filter { it.isNotBlank() }.takeLast(60).joinToString("\n").ifBlank { "없음" }
+        val head = "부동산뉴스파인더 ${BuildConfig.VERSION_NAME} 화면 기록\n기기: ${android.os.Build.MODEL} (Android ${android.os.Build.VERSION.RELEASE})\n\n[자동 입력 기록]\n$log\n\n[화면 (최근 ${maxScreens}개)]\n"
         val f = file(ctx)
         val blocks = if (f.exists()) f.readText().split("\n\n").filter { it.isNotBlank() && !it.contains("요소 0개") } else emptyList()
         val kept = ArrayList<String>(); var n = head.length
-        for (b in blocks.asReversed()) { val c = b.lines().joinToString("\n") { it.trimStart().let { t -> "  ".repeat(((it.length - t.length) / 2).coerceAtMost(4)) + t } }; if (n + c.length > limit) break; kept += c; n += c.length + 2 }
+        for (b in blocks.asReversed()) { if (kept.size >= maxScreens) break; val c = b.lines().joinToString("\n") { it.trimStart().let { t -> "  ".repeat(((it.length - t.length) / 2).coerceAtMost(4)) + t } }; if (n + c.length > limit) break; kept += c; n += c.length + 2 }
         return head + (if (kept.isEmpty()) "(화면 기록 없음)" else kept.asReversed().joinToString("\n\n"))
     }
 
