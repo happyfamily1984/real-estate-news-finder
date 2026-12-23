@@ -41,6 +41,32 @@ object AutoFlow {
 
     fun isOn(ctx: Context) = Prefs(ctx).autoPublish && ThreadsAuto.isEnabled(ctx)
 
+    /** 스레드 단계에서 올릴 계정 (그 밖에는 null) */
+    fun threadsAccount(ctx: Context): String? = run?.takeIf { it.step == Step.THREADS }?.let { Prefs(ctx).autoThreadsAccount.ifBlank { null } }
+
+    // 올리는 동안 화면이 꺼지지 않게 (꺼지면 잠겨서 누를 수 없음)
+    private var wake: PowerManager.WakeLock? = null
+    @Suppress("DEPRECATION")
+    private fun keepAwake(ctx: Context) {
+        runCatching {
+            if (wake?.isHeld == true) return
+            wake = ctx.getSystemService(PowerManager::class.java)
+                .newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE, "renf:autoflow")
+                .apply { acquire(15 * 60_000L) }
+        }
+    }
+    private fun release() { runCatching { wake?.takeIf { it.isHeld }?.release() }; wake = null }
+
+    /** 스레드 단계에서 쓸 워터마크·글 계정: 자동 올리기 계정이 '중개의 신' 계정이면 1, 아니면 0 */
+    private var prevMark: Int? = null
+    private fun useAccount(ctx: Context) {
+        val p = Prefs(ctx)
+        val want = p.autoThreadsAccount.removePrefix("@")
+        val idx = if (want.isNotBlank() && want.equals(p.mark2Handle.removePrefix("@"), true)) 1 else if (want.equals(p.threadsAccount, true)) 0 else null
+        if (idx != null && idx != p.markAccount) { prevMark = p.markAccount; Account.select(ctx, idx) }
+    }
+    private fun restoreAccount(ctx: Context) { prevMark?.let { Account.select(ctx, it) }; prevMark = null }
+
     fun stepFor(reportId: String): Step? = run?.takeIf { it.reportId == reportId }?.step
     fun coverFor(cacheId: String): Bitmap? = run?.takeIf { "report-" + it.reportId == cacheId }?.cover
 
@@ -53,12 +79,19 @@ object AutoFlow {
     /** 새 보고서가 올라왔을 때 (ReportWorker) */
     fun onNewReport(ctx: Context, reportId: String) {
         if (!isOn(ctx) || run != null) return
-        if (unlocked(ctx)) start(ctx, reportId) else waiting = reportId
+        if (unlocked(ctx)) return start(ctx, reportId)
+        waiting = reportId
+        // 화면이 꺼져 있으면 켬. 비밀번호·패턴 잠금이 없으면 잠금 화면도 넘김 (있으면 잠금을 풀 때 시작)
+        val km = ctx.getSystemService(KeyguardManager::class.java)
+        if (km?.isDeviceSecure != true) runCatching {
+            ctx.startActivity(Intent(ctx, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        } else ThreadsAuto.note("화면 잠금(비밀번호·패턴)이 있어 잠금을 풀 때 시작해요")
     }
 
     fun start(ctx: Context, reportId: String) {
         waiting = null
         run = Run(reportId)
+        keepAwake(ctx)
         ThreadsAuto.log = ""
         ThreadsAuto.note("자동 올리기 시작 ($reportId) → 1/3 표지 만들기")
         open(ctx, reportId)
@@ -76,6 +109,7 @@ object AutoFlow {
     private fun next(ctx: Context, s: Step) {
         val r = run ?: return
         r.step = s; r.stepAt = System.currentTimeMillis(); r.started = false
+        if (s == Step.THREADS) useAccount(ctx)
         ThreadsAuto.note("자동 올리기 → ${s.no}/3 ${s.label}")
         open(ctx, r.reportId)
     }
@@ -104,7 +138,7 @@ object AutoFlow {
         fail(ctx, "표지 만들기에서 멈췄어요: $msg")
     }
 
-    fun cancel() { run = null; waiting = null; ThreadsAuto.note("자동 올리기 취소") }
+    fun cancel(ctx: Context? = null) { run = null; waiting = null; release(); ctx?.let { restoreAccount(it) }; ThreadsAuto.note("자동 올리기 취소") }
 
     /** 접근성 서비스가 0.25초마다 부름: 잠금이 풀리면 시작, 단계가 너무 오래 걸리면 멈춤 */
     fun tick(ctx: Context) {
@@ -114,14 +148,14 @@ object AutoFlow {
     }
 
     private fun finish(ctx: Context) {
-        run = null
+        run = null; release(); restoreAccount(ctx)
         ThreadsAuto.note("자동 올리기 끝: 블로그·스레드 모두 올림")
         notify(ctx, "✅ 자동 올리기 끝", "새 보고서를 블로그와 스레드에 올렸어요.")
     }
 
     fun fail(ctx: Context, why: String) {
         val id = run?.reportId
-        run = null
+        run = null; release(); restoreAccount(ctx)
         ThreadsAuto.note("자동 올리기 멈춤: $why")
         notify(ctx, "⚠️ 자동 올리기가 멈췄어요", "$why\n보고서함에서 이어서 올려 주세요.", id)
     }
@@ -157,4 +191,23 @@ class CoverReceiveActivity : Activity() {
         }
         finish()
     }
+}
+
+/** 화면이 꺼져 있을 때 자동 올리기를 시작하려고 화면을 켜고 (보안 잠금이 없으면) 잠금 화면을 넘김 */
+class WakeActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (android.os.Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
+        @Suppress("DEPRECATION")
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+        val km = getSystemService(KeyguardManager::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= 26 && km != null && km.isKeyguardLocked) {
+            km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() { go() }
+                override fun onDismissCancelled() { finish() }
+                override fun onDismissError() { finish() }
+            })
+        } else go()
+    }
+    private fun go() { AutoFlow.waiting?.let { if (AutoFlow.run == null) AutoFlow.start(applicationContext, it) }; finish() }
 }
