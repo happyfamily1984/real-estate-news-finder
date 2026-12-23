@@ -99,13 +99,20 @@ object GeminiAuto {
     const val PACKAGE = "com.google.android.apps.bard"
     val packages = setOf(PACKAGE, "com.google.android.googlequicksearchbox")
     class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0,
-              var picked: Int = 0, var pickedAt: Long = 0)
+              var picked: Int = 0, var pickedAt: Long = 0,
+              /** 자동 올리기: 보낸 뒤 이미지가 다 만들어질 때까지 기다렸다가 이미지를 열어 '공유' → 이 앱(표지)으로 보냄 */
+              val auto: Boolean = false, var doneAt: Long = 0, var opened: Int = 0, var openedAt: Long = 0, var shares: Int = 0, var shareAt: Long = 0, var mine: Int = 0, var scrolls: Int = 0)
+    /** 이미지가 아직 만들어지는 중임을 뜻하는 말 */
+    val busyWords = listOf("생성 중", "만드는 중", "생성하는 중", "대답 생성 중지", "응답 중지", "Stop response", "Generating", "사고하는 중")
+    val shareWords = listOf("공유", "이미지 공유", "Share", "Share image")
+    /** 공유 목록에서 이 앱(표지 받기) 이름 */
+    const val MY_TARGET = "부동산뉴스파인더 표지"
     /** 앱 고르는 창(공유 시트)에서 누를 이름 */
     fun isGeminiLabel(l: String) = l.trim().let { it.equals("Gemini", true) || it.startsWith("Gemini", true) && it.length <= 20 }
     /** 공유 시트 화면에 흔히 보이는 말 (런처 등 다른 화면에서 'Gemini' 아이콘을 잘못 누르지 않게) */
     val sheetHints = listOf("공유", "보낼 앱", "Share", "다음으로", "앱 선택", "Nearby", "Quick Share", "링크 복사", "복사")
     @Volatile var pending: Job? = null
-    fun start(prompt: String) { pending = Job(prompt); ThreadsAuto.log = ""; ThreadsAuto.note("제미나이 자동 보내기 시작") }
+    fun start(prompt: String, auto: Boolean = false) { pending = Job(prompt, auto = auto); if (!auto) ThreadsAuto.log = ""; ThreadsAuto.note("제미나이 자동 보내기 시작" + if (auto) " (표지 받기까지)" else "") }
     /** 공유를 허락하는 버튼 이름 (정확히 같을 때만) */
     val approveLabels = listOf("공유 승인", "승인", "공유", "공유하기", "허용", "계속", "동의", "확인", "Share", "Allow", "Continue", "Approve", "OK")
     /** 보내기 버튼 이름 (일부만 같아도 됨) */
@@ -164,6 +171,7 @@ class ThreadsAutoService : AccessibilityService() {
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
+            runCatching { AutoFlow.tick(this@ThreadsAutoService) }
             ThreadsAuto.switching?.let { runCatching { runSwitch(it) } }
             BlogAuto.pending?.let { runCatching { runBlog(it) } }
             GeminiAuto.pending?.let { runCatching { runGemini(it) } }
@@ -297,7 +305,7 @@ class ThreadsAutoService : AccessibilityService() {
      */
     private fun runBlog(job: BlogAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
+        fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show(); AutoFlow.blogDone(this, message == "블로그에 등록했어요.", message) }
         if (now - job.startedAt > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
         val root = rootInActiveWindow ?: return
@@ -848,7 +856,8 @@ class ThreadsAutoService : AccessibilityService() {
     // ---------- 제미나이: 공유 승인 → 보내기 ----------
     private fun runGemini(job: GeminiAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(msg: String) { GeminiAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+        fun end(msg: String) { GeminiAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); if (job.auto) AutoFlow.coverFailed(this, msg) }
+        if (job.stage >= 2) return runGeminiImage(job, now, ::end)
         if (now - job.startedAt > 45_000) return end("제미나이에서 보내기를 못 눌렀어요. 프롬프트는 복사돼 있으니 직접 보내 주세요.")
         if (now - job.lastAt < 700) return
         val root = rootInActiveWindow ?: return
@@ -881,7 +890,10 @@ class ThreadsAutoService : AccessibilityService() {
         val box = edits.firstOrNull { !it.isShowingHintText && it.text?.toString()?.contains(head) == true }
         if (job.stage == 1) {
             // 보냈음: 입력칸에서 프롬프트가 빠지면 생성이 시작된 것
-            if (box == null) return end("제미나이에 프롬프트를 보냈어요. 이미지가 생성되는 중이에요.")
+            if (box == null) {
+                if (!job.auto) return end("제미나이에 프롬프트를 보냈어요. 이미지가 생성되는 중이에요.")
+                job.stage = 2; job.sentAt = now; ThreadsAuto.note("보냄 → 이미지 만들어지길 기다림"); return
+            }
             if (now - job.sentAt < 3_000) return
             job.stage = 0 // 아직 그대로면 다시 누름
         }
@@ -909,13 +921,75 @@ class ThreadsAutoService : AccessibilityService() {
         if (r) { job.stage = 1; job.sentAt = now }
     }
 
+    /**
+     * 자동 올리기의 표지 받기: ② 이미지가 다 만들어지면(‘생성 중’이 사라지면) 가장 아래 큰 이미지를 눌러 크게 엶
+     * → ③ '공유' 누름 → ④ 공유 목록에서 '부동산뉴스파인더 표지'를 누름 → CoverReceiveActivity가 받음
+     */
+    private fun runGeminiImage(job: GeminiAuto.Job, now: Long, end: (String) -> Unit) {
+        if (now - job.sentAt > 240_000) return end("4분 안에 이미지가 만들어지지 않았어요.")
+        if (now - job.lastAt < 700) return
+        val root = rootInActiveWindow ?: return
+        val pkg = root.packageName?.toString().orEmpty()
+        val nodes = all(root)
+        fun seen() = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(14) }
+        // ④ 공유 목록 (제미나이 밖): 이 앱 이름을 찾아 누름, 안 보이면 옆으로·아래로 넘겨 봄
+        if (pkg !in GeminiAuto.packages) {
+            if (job.stage < 4 || pkg == packageName || pkg.contains("launcher", true)) return
+            job.lastAt = now
+            val mine = nodes.firstOrNull { label(it).trim().let { l -> l == GeminiAuto.MY_TARGET || l.startsWith("부동산뉴스파인더") } }
+            if (mine != null) {
+                if (job.mine >= 3) return end("공유 목록에서 이 앱을 눌러도 넘어오지 않았어요.")
+                val r = if (job.mine == 0) click(mine) || touch(mine) else touch(mine)
+                job.mine++; ThreadsAuto.note("공유 목록: ${label(mine).trim()} → ${if (r) "누름" else "실패"}"); return
+            }
+            val more = nodes.firstOrNull { label(it).trim().let { l -> l == "더보기" || l == "More" || l == "앱 더보기" } }
+            if (more != null && job.scrolls == 0) { job.scrolls++; click(more) || touch(more); ThreadsAuto.note("공유 목록: 더보기 → 누름"); return }
+            val sc = nodes.firstOrNull { it.isScrollable }
+            if (sc != null && job.scrolls < 6) { job.scrolls++; sc.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD); if (job.scrolls == 3) ThreadsAuto.note("  공유 목록에 이 앱이 안 보임: " + seen()); return }
+            if (job.scrolls >= 6) return end("공유 목록에서 '부동산뉴스파인더 표지'를 못 찾았어요.")
+            return
+        }
+        job.lastAt = now
+        // ② 아직 만드는 중이면 기다림
+        val busy = nodes.any { n -> bounds(n).width() > 10 && label(n).let { l -> GeminiAuto.busyWords.any { l.contains(it, true) } } }
+        if (job.stage == 2) {
+            if (busy) { job.doneAt = 0; return }
+            if (job.doneAt == 0L) { job.doneAt = now; return }
+            if (now - job.doneAt < 2_000) return // 끝난 뒤 화면이 자리 잡길 기다림
+            val imgs = nodes.filter { n -> val b = bounds(n); b.width() > 400 && b.height() > 400 && !n.isEditable && (n.className?.toString()?.contains("Image") == true || label(n).contains("이미지") || label(n).contains("Image", true)) }
+            val img = imgs.maxByOrNull { bounds(it).bottom }
+            if (img == null) { if (job.tries++ % 8 == 4) ThreadsAuto.note("  만든 이미지가 안 보임: " + seen()); return }
+            val r = touch(img)
+            ThreadsAuto.note("이미지 다 만들어짐 → 크게 열기 ${if (r) "누름" else "실패"}")
+            job.stage = 3; job.openedAt = now; job.opened++; return
+        }
+        // ③ 크게 연 화면에서 '공유'
+        if (job.stage == 3) {
+            if (now - job.openedAt < 1_500) return
+            val share = nodes.filter { n -> label(n).trim().let { l -> l.length <= 10 && GeminiAuto.shareWords.any { l.equals(it, true) } } && n.isEnabled }.maxByOrNull { bounds(it).bottom }
+            if (share != null) {
+                val r = if (job.shares == 0) click(share) || touch(share) else touch(share)
+                job.shares++; job.shareAt = now; ThreadsAuto.note("이미지 공유(${label(share).trim()}) → ${if (r) "누름" else "실패"}")
+                if (r) job.stage = 4
+                return
+            }
+            if (now - job.openedAt > 6_000 && job.opened < 3) { // 크게 열리지 않았으면 다시 눌러 봄
+                ThreadsAuto.note("  공유 버튼 없음: " + seen()); job.stage = 2; job.doneAt = now - 2_000; return
+            }
+            if (job.opened >= 3 && now - job.openedAt > 6_000) return end("이미지의 공유 버튼을 못 찾았어요. 이미지를 길게 눌러 저장한 뒤 '이미지 첨부'로 넣어 주세요.")
+            return
+        }
+        // ④인데 아직 제미나이 화면: 공유 목록이 안 떴으면 다시 '공유'
+        if (job.stage == 4 && now - job.shareAt > 4_000) { if (job.shares >= 3) return end("공유 목록이 열리지 않았어요."); job.stage = 3 }
+    }
+
     /** 본문(과 첫 댓글)을 다 넣은 뒤: 잠깐 기다렸다가 '게시'를 누르고, 글쓰기 화면이 닫히면 홈 화면으로 */
     private fun startPost(job: ThreadsAuto.Job) { job.stage = 3; job.postAt = System.currentTimeMillis(); ThreadsAuto.pending = job }
 
     private val postLabels = listOf("게시", "Post")
     private fun runPost(job: ThreadsAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(msg: String) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+        fun end(msg: String) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); AutoFlow.threadsDone(this, msg == "스레드에 게시했어요.", msg) }
         if (now - job.postAt > 40_000) return end("게시 버튼을 못 눌렀어요. 직접 게시를 눌러주세요.")
         val root = rootInActiveWindow ?: return
         val inThreads = root.packageName == ThreadsKit.THREADS_PACKAGE

@@ -1,0 +1,160 @@
+package com.realestatenewsfinder.app
+
+import android.app.Activity
+import android.app.KeyguardManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Bundle
+import android.os.PowerManager
+import android.widget.Toast
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+/**
+ * 새 보고서 자동 올리기 (설정에서 켬, 접근성 자동 입력이 켜져 있어야 함).
+ * ① 표지: 첫 이미지 프롬프트를 제미나이에 보내고 → 이미지가 다 만들어지면 → 이미지 '공유'로 이 앱에 받음(CoverReceiveActivity)
+ * ② 블로그: 받은 표지 + 카드뉴스로 네이버 블로그 글쓰기 → 제목·본문 넣고 등록 (BlogAuto)
+ * ③ 스레드: 같은 표지 + 카드뉴스로 스레드 글쓰기 → 게시 (ThreadsAuto)
+ * 화면이 잠겨 있으면 잠금이 풀릴 때 시작. 한 단계라도 막히면 멈추고 알림으로 알려 줌.
+ */
+object AutoFlow {
+    enum class Step(val label: String, val no: Int) { COVER("제미나이로 표지 만들기", 1), BLOG("블로그에 올리기", 2), THREADS("스레드에 올리기", 3) }
+
+    class Run(val reportId: String) {
+        var step by mutableStateOf(Step.COVER)
+        var stepAt: Long = System.currentTimeMillis()
+        var cover: Bitmap? = null
+        /** 이 단계의 동작(제미나이 보내기·올리기)을 이미 시작했는지 */
+        var started: Boolean = false
+    }
+
+    var run by mutableStateOf<Run?>(null)
+        private set
+    /** 화면이 잠겨 있어 잠금이 풀리길 기다리는 보고서 */
+    @Volatile var waiting: String? = null
+
+    /** 단계별 제한 시간: 표지(이미지 생성 포함) 6분, 올리기 4분 */
+    private fun limit(s: Step) = if (s == Step.COVER) 6 * 60_000L else 4 * 60_000L
+
+    fun isOn(ctx: Context) = Prefs(ctx).autoPublish && ThreadsAuto.isEnabled(ctx)
+
+    fun stepFor(reportId: String): Step? = run?.takeIf { it.reportId == reportId }?.step
+    fun coverFor(cacheId: String): Bitmap? = run?.takeIf { "report-" + it.reportId == cacheId }?.cover
+
+    fun unlocked(ctx: Context): Boolean {
+        val km = ctx.getSystemService(KeyguardManager::class.java)
+        val pm = ctx.getSystemService(PowerManager::class.java)
+        return pm?.isInteractive == true && km?.isKeyguardLocked != true
+    }
+
+    /** 새 보고서가 올라왔을 때 (ReportWorker) */
+    fun onNewReport(ctx: Context, reportId: String) {
+        if (!isOn(ctx) || run != null) return
+        if (unlocked(ctx)) start(ctx, reportId) else waiting = reportId
+    }
+
+    fun start(ctx: Context, reportId: String) {
+        waiting = null
+        run = Run(reportId)
+        ThreadsAuto.log = ""
+        ThreadsAuto.note("자동 올리기 시작 ($reportId) → 1/3 표지 만들기")
+        open(ctx, reportId)
+    }
+
+    private fun open(ctx: Context, reportId: String) {
+        runCatching {
+            ctx.startActivity(
+                Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_REPORT, reportId)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            )
+        }.onFailure { fail(ctx, "앱을 열지 못했어요: ${it.message}") }
+    }
+
+    private fun next(ctx: Context, s: Step) {
+        val r = run ?: return
+        r.step = s; r.stepAt = System.currentTimeMillis(); r.started = false
+        ThreadsAuto.note("자동 올리기 → ${s.no}/3 ${s.label}")
+        open(ctx, r.reportId)
+    }
+
+    /** 제미나이에서 만든 표지를 받음 */
+    fun onCover(ctx: Context, bmp: Bitmap): Boolean {
+        val r = run?.takeIf { it.step == Step.COVER } ?: return false
+        r.cover = bmp
+        GeminiAuto.pending = null
+        next(ctx, Step.BLOG)
+        return true
+    }
+
+    fun blogDone(ctx: Context, ok: Boolean, msg: String) {
+        run?.takeIf { it.step == Step.BLOG && it.started } ?: return
+        if (ok) next(ctx, Step.THREADS) else fail(ctx, "블로그에서 멈췄어요: $msg")
+    }
+
+    fun threadsDone(ctx: Context, ok: Boolean, msg: String) {
+        run?.takeIf { it.step == Step.THREADS && it.started } ?: return
+        if (ok) finish(ctx) else fail(ctx, "스레드에서 멈췄어요: $msg")
+    }
+
+    fun coverFailed(ctx: Context, msg: String) {
+        run?.takeIf { it.step == Step.COVER } ?: return
+        fail(ctx, "표지 만들기에서 멈췄어요: $msg")
+    }
+
+    fun cancel() { run = null; waiting = null; ThreadsAuto.note("자동 올리기 취소") }
+
+    /** 접근성 서비스가 0.25초마다 부름: 잠금이 풀리면 시작, 단계가 너무 오래 걸리면 멈춤 */
+    fun tick(ctx: Context) {
+        waiting?.let { id -> if (run == null && unlocked(ctx)) start(ctx, id) }
+        val r = run ?: return
+        if (System.currentTimeMillis() - r.stepAt > limit(r.step)) fail(ctx, "${r.step.label}이(가) 너무 오래 걸려 멈췄어요.")
+    }
+
+    private fun finish(ctx: Context) {
+        run = null
+        ThreadsAuto.note("자동 올리기 끝: 블로그·스레드 모두 올림")
+        notify(ctx, "✅ 자동 올리기 끝", "새 보고서를 블로그와 스레드에 올렸어요.")
+    }
+
+    fun fail(ctx: Context, why: String) {
+        val id = run?.reportId
+        run = null
+        ThreadsAuto.note("자동 올리기 멈춤: $why")
+        notify(ctx, "⚠️ 자동 올리기가 멈췄어요", "$why\n보고서함에서 이어서 올려 주세요.", id)
+    }
+
+    private fun notify(ctx: Context, title: String, text: String, reportId: String? = null) {
+        runCatching { Toast.makeText(ctx, title, Toast.LENGTH_LONG).show() }
+        if (!HotPostWorker.canNotify(ctx)) return
+        val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+        nm.createNotificationChannel(android.app.NotificationChannel(ReportWorker.CHANNEL_ID, "새 보고서 알림", android.app.NotificationManager.IMPORTANCE_HIGH))
+        val intent = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        if (reportId != null) intent.putExtra(MainActivity.EXTRA_REPORT, reportId).setData(Uri.parse("renf://auto/$reportId"))
+        val open = android.app.PendingIntent.getActivity(ctx, 7401, intent, android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = androidx.core.app.NotificationCompat.Builder(ctx, ReportWorker.CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notify).setColor(0xFF2563EB.toInt())
+            .setContentTitle(title).setContentText(text)
+            .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(open).setAutoCancel(true).build()
+        try { androidx.core.app.NotificationManagerCompat.from(ctx).notify(7401, n) } catch (_: SecurityException) {}
+    }
+}
+
+/** 제미나이 등에서 '공유'한 이미지를 받아 자동 올리기의 표지로 씀 (공유 목록 이름: 부동산뉴스파인더 표지) */
+class CoverReceiveActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        @Suppress("DEPRECATION")
+        val uri: Uri? = if (android.os.Build.VERSION.SDK_INT >= 33) intent?.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else intent?.getParcelableExtra(Intent.EXTRA_STREAM)
+        val bmp = uri?.let { CoverPrompt.load(this, it) }
+        when {
+            bmp == null -> Toast.makeText(this, "이미지를 읽지 못했어요", Toast.LENGTH_SHORT).show()
+            AutoFlow.onCover(applicationContext, bmp) -> { ThreadsAuto.note("표지 받음 (${bmp.width}×${bmp.height})"); Toast.makeText(this, "표지를 받았어요. 블로그에 올릴게요.", Toast.LENGTH_SHORT).show() }
+            else -> Toast.makeText(this, "자동 올리기 중이 아니에요. 올리기 화면의 '이미지 첨부'로 넣어 주세요.", Toast.LENGTH_LONG).show()
+        }
+        finish()
+    }
+}

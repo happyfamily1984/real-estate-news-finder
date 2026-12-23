@@ -206,6 +206,10 @@ class Prefs(ctx: Context) {
     var screenLog: Boolean
         get() = sp.getBoolean("screenLog", false)
         set(v) = sp.edit().putBoolean("screenLog", v).apply()
+    /** 새 보고서 자동 올리기: 제미나이 표지 → 블로그 → 스레드 (기본 끔) */
+    var autoPublish: Boolean
+        get() = sp.getBoolean("autoPublish", false)
+        set(v) = sp.edit().putBoolean("autoPublish", v).apply()
     var freshTalk: Boolean
         get() = sp.getBoolean("freshTalk", true)
         set(v) = sp.edit().putBoolean("freshTalk", v).apply()

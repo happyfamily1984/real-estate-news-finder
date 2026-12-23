@@ -7,4 +7,4 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/threads_auto_desc"
     android:notificationTimeout="300"
-    android:packageNames="com.instagram.barcelona,com.nhn.android.blog,com.google.android.apps.bard,com.google.android.googlequicksearchbox,com.kakao.talk,android,com.android.intentresolver,com.samsung.android.intentresolver"  />
+    android:packageNames="com.instagram.barcelona,com.nhn.android.blog,com.google.android.apps.bard,com.google.android.googlequicksearchbox,com.kakao.talk,android,com.android.intentresolver,com.samsung.android.intentresolver,com.samsung.android.app.sharelive"  />
