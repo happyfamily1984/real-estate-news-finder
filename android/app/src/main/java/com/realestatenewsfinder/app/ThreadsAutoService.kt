@@ -322,11 +322,13 @@ class ThreadsAutoService : AccessibilityService() {
         if (!inEditor && edits.isEmpty() && nodes.none { label(it).trim() == "제목" }) {
             // 쓰던 글이 있다고 묻는 창이 뜨면 새 글로 시작 (창의 글자는 기록에 남김)
             val labels = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }
-            if (!job.asked && labels.any { it.contains("작성 중") || it.contains("작성중") || it.contains("임시저장") || it.contains("이어서") }) {
+            if (!job.asked && labels.any { it.contains("작성 중") || it.contains("작성중") || it.contains("작성하던") || it.contains("임시저장") || it.contains("이어서") || it.contains("이어 쓰") }) {
                 job.asked = true; job.lastAt = now
                 ThreadsAuto.note("  묻는 창: " + labels.distinct().take(12).joinToString(" | ") { it.take(16) })
                 val fresh = nodes.firstOrNull { n -> label(n).trim().let { it == "새로 작성" || it == "새로작성" || it == "새 글 작성" || it == "새글 작성" || it == "새로 쓰기" || it == "새로쓰기" } }
-                ThreadsAuto.note("새로 작성 → ${if (fresh != null && click(fresh)) "누름" else "없음"}")
+                    // '앱에서 작성하던 글이 있습니다. 이어 쓰시겠습니까? [취소] [이어쓰기]' → 취소(새 글로)
+                    ?: nodes.firstOrNull { n -> label(n).trim() == "취소" && n.isEnabled }
+                val pr = fresh != null && (click(fresh) || touch(fresh)); ThreadsAuto.note("새로 작성(${fresh?.let { label(it).trim() } ?: ""}) → ${if (pr) "누름" else "없음"}"); if (!pr) job.asked = false
             }
             return // 아직 글쓰기 화면이 아님
         }
