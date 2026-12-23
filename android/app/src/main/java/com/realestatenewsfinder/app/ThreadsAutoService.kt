@@ -101,7 +101,7 @@ object GeminiAuto {
     class Job(val prompt: String, val startedAt: Long = System.currentTimeMillis(), var lastAt: Long = 0, var stage: Int = 0, var approved: Int = 0, var pasted: Boolean = false, var sentAt: Long = 0, var tries: Int = 0,
               var picked: Int = 0, var pickedAt: Long = 0,
               /** 자동 올리기: 보낸 뒤 이미지가 다 만들어질 때까지 기다렸다가 이미지를 열어 '공유' → 이 앱(표지)으로 보냄 */
-              val auto: Boolean = false, var doneAt: Long = 0, var opened: Int = 0, var openedAt: Long = 0, var shares: Int = 0, var shareAt: Long = 0, var mine: Int = 0, var scrolls: Int = 0, var mores: Int = 0, var moreAt: Long = 0)
+              val auto: Boolean = false, var doneAt: Long = 0, var opened: Int = 0, var openedAt: Long = 0, var shares: Int = 0, var shareAt: Long = 0, var mine: Int = 0, var scrolls: Int = 0, var mores: Int = 0, var moreAt: Long = 0, var copies: Int = 0)
     /** 이미지가 아직 만들어지는 중임을 뜻하는 말 */
     val busyWords = listOf("생성 중", "만드는 중", "생성하는 중", "대답 생성 중지", "응답 중지", "Stop response", "Generating", "사고하는 중")
     val shareWords = listOf("공유", "공유하기", "이미지 공유", "Share", "Share image")
@@ -979,6 +979,16 @@ class ThreadsAutoService : AccessibilityService() {
             if (now - job.openedAt < 1_500) return
             // 크게 연 화면(← ↶ ↷ ⋯ / 설명·스타일 변경·선택·크기 조절)에는 공유가 '⋯' 메뉴 안에 있음 → 메뉴(따로 뜬 창 포함)에서 찾음
             val menuNodes = runCatching { windows }.getOrNull().orEmpty().mapNotNull { it.root }.filter { it.packageName?.toString() in GeminiAuto.packages }.flatMap { all(it) }.ifEmpty { nodes }
+            // ⋯ 메뉴의 '복사'로 이미지를 클립보드에 넣고 → 이 앱을 열어 클립보드에서 표지를 꺼냄 (공유 목록을 안 거침)
+            if (job.mores > 0 && job.copies < 3) {
+                val copy = menuNodes.filter { n -> label(n).trim().let { l -> l == "복사" || l == "이미지 복사" || l.equals("Copy", true) || l.equals("Copy image", true) } && n.isEnabled }.minByOrNull { bounds(it).top }
+                if (copy != null) {
+                    val r = if (job.copies == 0) click(copy) || touch(copy) else touch(copy)
+                    job.copies++; ThreadsAuto.note("이미지 복사 → ${if (r) "누름" else "실패"}")
+                    if (r) { job.stage = 5; job.shareAt = now }
+                    return
+                }
+            }
             val share = menuNodes.filter { n -> label(n).trim().let { l -> l.length <= 10 && GeminiAuto.shareWords.any { l.equals(it, true) } } && n.isEnabled }.maxByOrNull { bounds(it).bottom }
             if (share != null) {
                 val r = if (job.shares == 0) click(share) || touch(share) else touch(share)
@@ -1003,6 +1013,14 @@ class ThreadsAutoService : AccessibilityService() {
                 ThreadsAuto.note("  공유 버튼 없음: " + seen()); job.stage = 2; job.doneAt = now - 2_000; return
             }
             if (job.opened >= 3 && now - job.openedAt > 6_000) return end("이미지의 공유 버튼을 못 찾았어요. 이미지를 길게 눌러 저장한 뒤 '이미지 첨부'로 넣어 주세요.")
+            return
+        }
+        // ⑤ 복사했으면 잠깐 뒤 이 앱을 열어 클립보드에서 꺼냄
+        if (job.stage == 5) {
+            if (now - job.shareAt < 1_500) return
+            GeminiAuto.pending = null
+            ThreadsAuto.note("복사됨 → 앱 열어 클립보드에서 표지 꺼내기")
+            AutoFlow.fromClipboard(this)
             return
         }
         // ④인데 아직 제미나이 화면: 공유 목록이 안 떴으면 다시 '공유'

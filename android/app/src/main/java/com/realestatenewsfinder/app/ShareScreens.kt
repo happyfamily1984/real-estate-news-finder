@@ -175,6 +175,17 @@ fun ThreadShareScreen(
     // 같은 자료를 다른 계정 블로그에 올린 적이 있으면 먼저 알려 줌
     fun share() { val other = if (blog) BlogLog.otherAccount(ctx, blogId, account) else null; if (other != null) dupAsk = other else shareNow() }
     // 자동 올리기: ① 표지 프롬프트를 제미나이로 ② 표지가 들어오면 블로그 ③ 그다음 스레드 (각 단계 한 번만)
+    // 자동 올리기: 제미나이에서 복사한 표지를 클립보드에서 꺼냄 (최대 15초 다시 시도)
+    val clipWait = AutoFlow.run?.clipWait ?: 0L
+    LaunchedEffect(clipWait) {
+        if (clipWait == 0L || auto != AutoFlow.Step.COVER) return@LaunchedEffect
+        repeat(15) {
+            delay(1000)
+            val bmp = AutoFlow.readClip(ctx)
+            if (bmp != null) { ThreadsAuto.note("클립보드에서 표지 받음 (${bmp.width}×${bmp.height})"); cover = bmp; AutoFlow.onCover(ctx, bmp); return@LaunchedEffect }
+        }
+        AutoFlow.coverFailed(ctx, "복사한 이미지를 클립보드에서 못 읽었어요.")
+    }
     LaunchedEffect(auto, files) {
         val run = AutoFlow.run ?: return@LaunchedEffect
         if (auto == null || run.started) return@LaunchedEffect
