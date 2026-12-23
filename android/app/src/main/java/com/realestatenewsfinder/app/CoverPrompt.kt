@@ -378,7 +378,7 @@ object CoverPrompt {
     }
 
     /** 프롬프트를 다른 앱(ChatGPT·Gemini 등)으로 보내기 */
-    fun share(ctx: Context, prompt: String) {
+    fun share(ctx: Context, prompt: String, auto: Boolean = false) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, prompt)
         // 제미나이가 있으면 고르는 창 없이 바로 보내고, 자동 입력(접근성)이 켜져 있으면 공유 승인·보내기까지 누름
         val gemini = runCatching {
@@ -386,7 +386,7 @@ object CoverPrompt {
         }.getOrNull()
         if (gemini != null) {
             ThreadsKit.copy(ctx, "프롬프트", prompt)
-            if (ThreadsAuto.isEnabled(ctx)) GeminiAuto.start(prompt)
+            if (ThreadsAuto.isEnabled(ctx)) GeminiAuto.start(prompt, auto)
             val direct = Intent(send).setClassName(gemini.activityInfo.packageName, gemini.activityInfo.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (runCatching { ctx.startActivity(direct) }.isSuccess) {
                 if (!ThreadsAuto.isEnabled(ctx)) Toast.makeText(ctx, "제미나이로 보냈어요. 자동 누르기는 설정에서 자동 입력을 켜면 돼요.", Toast.LENGTH_LONG).show()
@@ -394,6 +394,7 @@ object CoverPrompt {
             }
             GeminiAuto.pending = null
         }
+        if (ThreadsAuto.isEnabled(ctx)) GeminiAuto.start(prompt, auto) // 고르는 창에서 Gemini를 골라 이어 감
         runCatching { ctx.startActivity(Intent.createChooser(send, "프롬프트 보낼 앱 고르기")) }
             .onFailure { Toast.makeText(ctx, "보낼 앱을 열지 못했어요. 복사해서 붙여넣기 하세요.", Toast.LENGTH_SHORT).show() }
     }

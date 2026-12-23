@@ -83,6 +83,10 @@ fun ThreadShareScreen(
     dataDate: LocalDate? = null,
     /** 있으면 이미지 아래 '카드 디자인 바꾸기' 버튼 (직접 그린 카드뉴스) */
     onRedesign: (() -> Unit)? = null,
+    /** 자동 올리기: 이 곳으로 올림 (설정의 '올릴 곳'과 상관없이) */
+    forcePlatform: Platform? = null,
+    /** 자동 올리기 중인 단계 (표지 만들기 / 블로그 / 스레드) */
+    auto: AutoFlow.Step? = null,
     controls: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val ctx = LocalContext.current
@@ -92,7 +96,7 @@ fun ThreadShareScreen(
     var showAutoHelp by remember { mutableStateOf(false) }
     var sent by remember { mutableStateOf(false) }
     // 올릴 곳(스레드·오픈톡·블로그)에 맞춰 글을 다듬음. 블로그는 제목 + 소제목이 있는 글로 바꿔서 따로 고칠 수 있게 함
-    val platform = remember { Platform.load(ctx); Platform.current }
+    val platform = forcePlatform ?: remember { Platform.load(ctx); Platform.current }
     val blog = platform == Platform.BLOG
     val blogKey = blogName?.replace(Regex("\\s+"), " ")?.trim()?.ifBlank { null } ?: title
     // 블로그 글 틀: 날짜·글·계정에 따라 달라짐 (두 계정은 항상 다른 틀). '다른 틀로'를 누르면 다음 틀
@@ -147,7 +151,7 @@ fun ThreadShareScreen(
     // 첫 이미지: 외부 AI로 만들 프롬프트(날짜·글·계정·'다른 프롬프트'에 따라 꼴이 바뀜) + 만든 이미지 첨부
     // 표지 프롬프트: 화면을 열 때마다, '다른 프롬프트'를 누를 때마다 새로 뽑음
     var coverSeed by remember { mutableIntStateOf(kotlin.random.Random.nextInt()) }
-    var cover by remember { mutableStateOf<Bitmap?>(null) }
+    var cover by remember { mutableStateOf<Bitmap?>(AutoFlow.coverFor(cacheId)) }
     val coverPrompt = remember(title, blogKey, text, coverSeed, Account.current) {
         // 큰 제목은 화면 제목(단지 이름·주제), 지역은 배경을 고를 때만 씀
         val all = if (blogBodyText != null) blogBodyText + "\n" + text else text
@@ -170,6 +174,26 @@ fun ThreadShareScreen(
     fun shareNow() { files?.let { sent = true; if (blog) BlogLog.mark(ctx, blogId, account); PlatformKit.send(ctx, platform, it, if (blog) blogTitle else "", outText, comment) } }
     // 같은 자료를 다른 계정 블로그에 올린 적이 있으면 먼저 알려 줌
     fun share() { val other = if (blog) BlogLog.otherAccount(ctx, blogId, account) else null; if (other != null) dupAsk = other else shareNow() }
+    // 자동 올리기: ① 표지 프롬프트를 제미나이로 ② 표지가 들어오면 블로그 ③ 그다음 스레드 (각 단계 한 번만)
+    LaunchedEffect(auto, files) {
+        val run = AutoFlow.run ?: return@LaunchedEffect
+        if (auto == null || run.started) return@LaunchedEffect
+        if (auto == AutoFlow.Step.COVER) {
+            delay(1500); if (run.started || AutoFlow.run !== run) return@LaunchedEffect
+            run.started = true
+            ThreadsKit.copy(ctx, "프롬프트", coverPrompt)
+            CoverPrompt.share(ctx, coverPrompt, auto = true)
+            return@LaunchedEffect
+        }
+        if (files == null || pieces.isEmpty()) return@LaunchedEffect
+        // 블로그: AI 평가가 들어가길 최대 40초 기다림
+        val t0 = System.currentTimeMillis()
+        while (blog && evalNote == "working" && System.currentTimeMillis() - t0 < 40_000) delay(500)
+        delay(1500); if (run.started || AutoFlow.run !== run) return@LaunchedEffect
+        run.started = true
+        if (blog) ThreadsKit.copyRich(ctx, "본문", outText) else ThreadsKit.copy(ctx, "본문", outText)
+        shareNow()
+    }
     dupAsk?.let { d -> BlogDupDialog(d, onGo = { dupAsk = null; shareNow() }, onCancel = { dupAsk = null }) }
     if (showAutoHelp) AlertDialog(
         onDismissRequest = { showAutoHelp = false },
@@ -195,6 +219,13 @@ fun ThreadShareScreen(
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로") }
             Text(title, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        }
+        if (auto != null) Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer).padding(start = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("🤖 자동 올리기 ${auto.no}/3 · ${auto.label} 중", fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = { AutoFlow.cancel(); GeminiAuto.pending = null; BlogAuto.pending = null; ThreadsAuto.pending = null }) { Text("멈추기") }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (controls != null) Card(colors = cardColors, shape = RoundedCornerShape(18.dp)) {

@@ -354,6 +354,24 @@ fun SettingsScreen(feed: Feed?, onBack: (() -> Unit)? = null, onSetup: (() -> Un
                     Text(if (markAccount == 1) "중개의 신: 로고가 들어간 금색 테두리 워터마크예요. 계정 이름은 스레드로 올릴 때 계정 확인·전환에도 써요." else "부알스(부동산 알려주는 스레드): 남색 알약 워터마크예요. 첫 화면의 '계정'에서도 바꿀 수 있어요.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
 
+                // 새 보고서 자동 올리기
+                SettingsCard {
+                    var on by remember { mutableStateOf(prefs.autoPublish) }
+                    AccentTitle("새 보고서 자동 올리기")
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "새 보고서가 올라오면 순서대로 해요.\n① 첫 이미지 프롬프트를 제미나이에 보내고, 이미지가 다 만들어지면 '공유'로 이 앱에 받아 표지로 넣음\n② 네이버 블로그에 제목·본문·사진을 넣고 등록\n③ 스레드에 글·사진을 넣고 게시\n\n접근성의 '스레드 자동 입력'이 켜져 있어야 해요. 화면이 잠겨 있으면 잠금을 풀 때 시작해요. 한 단계라도 막히면 멈추고 알림으로 알려 줘요. 올리는 동안 휴대폰을 만지지 마세요.",
+                        fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (on) "켜짐" else "꺼짐", fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        PurpleSwitch(on) { on = it; prefs.autoPublish = it; if (!it) AutoFlow.cancel() }
+                    }
+                    if (on && !ThreadsAuto.isEnabled(ctx)) { Spacer(Modifier.height(6.dp)); Text("접근성에서 '부동산뉴스파인더 · 스레드 자동 입력'을 먼저 켜주세요.", fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+                    AutoFlow.run?.let { r -> Spacer(Modifier.height(6.dp)); Text("지금 진행 중: ${r.step.no}/3 ${r.step.label}", fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
+                }
+
                 // 스레드 계정 전환
                 SettingsCard {
                     var account by remember { mutableStateOf(prefs.threadsAccount) }

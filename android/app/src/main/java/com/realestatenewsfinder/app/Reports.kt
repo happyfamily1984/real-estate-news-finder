@@ -184,9 +184,12 @@ fun ReportShareScreen(
     hint: String = "조사해서 써 둔 보고서예요. 숫자·날짜는 올리기 전에 참고 자료와 한 번 대조해 주세요.", tag: String = "조사 보고서", source: String = "보고서",
 ) {
     val ctx = LocalContext.current
-    val platform = remember { Platform.load(ctx); Platform.current }
+    // 자동 올리기 중이면 단계에 맞는 곳(블로그·스레드)으로 글을 만듦
+    val auto = AutoFlow.stepFor(r.id)
+    val forced = when (auto) { AutoFlow.Step.THREADS -> Platform.THREADS; null -> null; else -> Platform.BLOG }
+    val platform = forced ?: remember { Platform.load(ctx); Platform.current }
     Account.load(ctx)
-    var text by remember(r.id, Account.current) { mutableStateOf(r.textFor(platform, Watermark.ACCOUNTS.getOrElse(Account.current) { "중개의 신" })) }
+    var text by remember(r.id, Account.current, platform) { mutableStateOf(r.textFor(platform, Watermark.ACCOUNTS.getOrElse(Account.current) { "중개의 신" })) }
     // 카드 디자인: 보고서마다 다르게 시작, '디자인 바꾸기'를 누르면 새로 뽑음
     var design by remember(r.id) { mutableIntStateOf(r.id.hashCode()) }
     ThreadShareScreen(
@@ -197,6 +200,7 @@ fun ReportShareScreen(
         onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); onSent() },
         blogTitleText = r.blogTitle, blogBodyText = r.blogFull(), coverFirst = true,
         dataDate = runCatching { LocalDate.parse(r.date) }.getOrNull(),
+        forcePlatform = forced, auto = auto,
     )
 }
 
@@ -227,6 +231,8 @@ class ReportWorker(ctx: Context, params: androidx.work.WorkerParameters) : andro
             val prefs = Prefs(ctx)
             val news = fresh(list, prefs.reportSeen)
             prefs.reportSeen = list.map { it.id }.toSet()
+            // 자동 올리기가 켜져 있으면 가장 새 보고서 하나를 표지 → 블로그 → 스레드로 올림
+            news.firstOrNull()?.let { r -> runCatching { AutoFlow.onNewReport(ctx, r.id) } }
             if (news.isEmpty() || !HotPostWorker.canNotify(ctx)) return
             val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
             nm.createNotificationChannel(android.app.NotificationChannel(CHANNEL_ID, "새 보고서 알림", android.app.NotificationManager.IMPORTANCE_HIGH))

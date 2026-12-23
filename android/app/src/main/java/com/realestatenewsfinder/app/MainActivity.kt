@@ -393,7 +393,7 @@ fun App() {
         ComplexDetailScreen(t, onBack = { dealComplex = null }, onHistory = { aptNm, umdNm -> historyOf = Triple(t, aptNm, umdNm) }) { aptNm, umdNm, type, period, fresh -> dealShare = DealShareArgs(t, aptNm, umdNm, type, period, fresh) }
     } }
     fundingOf?.let { (t, aptNm, umdNm) -> key("df" + t.complexId) { FundingScreen(t, aptNm, umdNm, onBack = { fundingOf = null }, onSent = { fundingOf = null }) } }
-    reportOpen?.let { r -> key("rp" + r.id) { ReportShareScreen(r, onBack = { reportOpen = null }, onSent = { reportOpen = null }) } }
+    reportOpen?.let { r -> key("rp" + r.id + AutoFlow.stepFor(r.id)) { ReportShareScreen(r, onBack = { reportOpen = null }, onSent = { reportOpen = null }) } }
     if (signalsOpen) stats?.let { st -> SignalShareScreen(st, onBack = { signalsOpen = false }, onSent = { signalsOpen = false }) }
     historyOf?.let { (t, aptNm, umdNm) -> key("dh" + t.complexId) { HistoryScreen(t, aptNm, umdNm, onBack = { historyOf = null }, onSent = { historyOf = null }) } }
     when (dealTool) {
