@@ -145,7 +145,7 @@ object BlogAuto {
     const val PACKAGE = "com.nhn.android.blog"
     class Job(
         val title: String, val body: String, val startedAt: Long = System.currentTimeMillis(),
-        var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false,
+        var titleDone: Boolean = false, var titleTries: Int = 0, var titleClicked: Boolean = false, var titleUps: Int = 0,
         var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var entered: Boolean = false, var okRect: android.graphics.Rect? = null, var okTries: Int = 0, var pubTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
@@ -356,6 +356,12 @@ class ThreadsAutoService : AccessibilityService() {
                 val ok = setText(t, job.title) || pasteTitle(t, job)
                 ThreadsAuto.note("제목 넣기 → ${if (ok) "됨" else "실패"}")
                 if (ok || ++job.titleTries >= 3) job.titleDone = true
+            } else if (job.titleUps < 8 && nodes.none { label(it).trim() == "제목" }) {
+                // 사진이 많으면 화면이 아래로 내려가 있어 제목 칸이 안 보임 → 맨 위로 올림
+                val sc = nodes.filter { it.isScrollable }.maxByOrNull { bounds(it).let { b -> b.width().toLong() * b.height() } }
+                val ok = sc?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) == true
+                job.titleUps = if (ok) job.titleUps + 1 else 8
+                if (job.titleUps == 1 || !ok) ThreadsAuto.note("제목 칸 찾으러 위로 올리기 → ${if (ok) "됨" else "끝"}")
             } else if (!job.titleClicked) {
                 // 제목 칸이 입력칸으로 안 보이면 '제목' 글자 자리를 한 번 눌러 입력칸을 엶
                 val lbl = nodes.firstOrNull { label(it).trim() == "제목" }
@@ -470,7 +476,8 @@ class ThreadsAutoService : AccessibilityService() {
             return
         }
         val url = BlogAuto.linkUrl(job.body) ?: return run { job.linkStage = PUBLISH }
-        fun fail(why: String) { ThreadsAuto.note("링크 걸기 실패: $why"); end("본문을 넣었어요. 오픈톡 주소는 글자로 들어갔어요(링크 걸기 실패: $why).") }
+        // 링크를 못 걸어도 글은 등록함 (붙여넣은 본문에 이미 링크가 걸려 있어 주소 글자가 안 보이는 경우도 많음)
+        fun fail(why: String) { ThreadsAuto.note("링크 걸기 건너뜀: $why → 등록으로"); job.linkStage = PUBLISH; job.linkTries = 0 }
         fun linkDone() { ThreadsAuto.note("링크 걸기 됨"); job.linkStage = PUBLISH }
         if (++job.linkTries > 30) return fail("시간 초과")
         // 주소 입력 창이 떠 있으면 ④ 주소 ⑤ 입력(엔터: 미리보기) ⑥ 확인
