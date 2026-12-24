@@ -175,6 +175,7 @@ class ThreadsAutoService : AccessibilityService() {
     private val tick = object : Runnable {
         override fun run() {
             runCatching { AutoFlow.tick(this@ThreadsAutoService) }
+            runCatching { keepScreen(AutoFlow.run != null) }
             ThreadsAuto.switching?.let { runCatching { runSwitch(it) } }
             BlogAuto.pending?.let { runCatching { runBlog(it) } }
             if (!onPostApp()) GeminiAuto.pending?.let { runCatching { runGemini(it) } }
@@ -194,6 +195,22 @@ class ThreadsAutoService : AccessibilityService() {
     override fun onDestroy() {
         handler.removeCallbacks(tick)
         super.onDestroy()
+    }
+
+    // 자동 올리기 중에는 화면이 꺼지지 않게: 접근성 겹침 창(1×1, 보이지 않음)에 '화면 켜 두기'를 걸어 둠
+    // (잠금 화면이 되면 제미나이 이미지를 기다리는 동안 아무것도 누를 수 없음)
+    private var awake: android.view.View? = null
+    private fun keepScreen(on: Boolean) {
+        val wm = getSystemService(android.view.WindowManager::class.java) ?: return
+        if (on && awake == null) {
+            val v = android.view.View(this).apply { keepScreenOn = true }
+            val lp = android.view.WindowManager.LayoutParams(1, 1, android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
+                android.graphics.PixelFormat.TRANSLUCENT).apply { gravity = android.view.Gravity.TOP or android.view.Gravity.START }
+            if (runCatching { wm.addView(v, lp) }.isSuccess) { awake = v; ThreadsAuto.note("화면 켜 두기 시작") }
+        } else if (!on && awake != null) {
+            runCatching { wm.removeView(awake) }; awake = null
+        }
     }
 
     private fun onPostApp() = rootInActiveWindow?.packageName?.toString().let { it == ThreadsKit.THREADS_PACKAGE || it == BlogAuto.PACKAGE }
@@ -951,14 +968,15 @@ class ThreadsAutoService : AccessibilityService() {
      * → ③ '공유' 누름 → ④ 공유 목록에서 '부동산뉴스파인더 표지'를 누름 → CoverReceiveActivity가 받음
      */
     private fun runGeminiImage(job: GeminiAuto.Job, now: Long, end: (String) -> Unit) {
-        if (now - job.sentAt > 240_000) return end("4분 안에 이미지가 만들어지지 않았어요.")
+        if (now - job.sentAt > 240_000) return end(if (job.stage >= 3) "이미지를 열었지만 4분 안에 복사·공유를 못 눌렀어요." else "4분 안에 이미지가 만들어지지 않았어요.")
         if (now - job.lastAt < 700) return
-        val root = rootInActiveWindow ?: return
+        val root = rootInActiveWindow ?: run { if (now - job.lastAt > 20_000) { job.lastAt = now; ThreadsAuto.note("  화면을 못 읽음 (꺼짐·잠금?) → 기다림") }; return }
         val pkg = root.packageName?.toString().orEmpty()
         val nodes = all(root)
         fun seen() = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(14) }
         // ④ 공유 목록 (제미나이 밖): 이 앱 이름을 찾아 누름, 안 보이면 옆으로·아래로 넘겨 봄
         if (pkg !in GeminiAuto.packages) {
+            if (job.stage < 4 && now - job.lastAt > 20_000) { job.lastAt = now; ThreadsAuto.note("  제미나이 화면이 아님 (${pkg.ifBlank { "화면 꺼짐" }}) → 기다림") }
             if (job.stage < 4 || pkg == packageName || pkg.contains("launcher", true)) return
             job.lastAt = now
             val mine = nodes.firstOrNull { label(it).trim().let { l -> l == GeminiAuto.MY_TARGET || l.startsWith("부동산뉴스파인더") } }
