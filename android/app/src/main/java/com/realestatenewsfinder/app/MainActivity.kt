@@ -98,6 +98,9 @@ class MainActivity : ComponentActivity() {
         setContent { AppTheme { App() } }
     }
 
+    override fun onResume() { super.onResume(); AutoFlow.appVisible = true }
+    override fun onPause() { super.onPause(); AutoFlow.appVisible = false }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)

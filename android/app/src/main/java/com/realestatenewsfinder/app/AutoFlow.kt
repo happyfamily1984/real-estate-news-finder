@@ -146,7 +146,13 @@ object AutoFlow {
         open(ctx, reportId)
     }
 
+    /** 앱 화면이 지금 앞에 떠 있는지 (MainActivity onResume/onPause) */
+    @Volatile var appVisible = false
+    private var lastOpen = 0L
+    private var opens = 0
+
     private fun open(ctx: Context, reportId: String) {
+        lastOpen = System.currentTimeMillis(); opens++
         runCatching {
             ctx.startActivity(
                 Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_REPORT, reportId)
@@ -157,7 +163,7 @@ object AutoFlow {
 
     private fun next(ctx: Context, s: Step) {
         val r = run ?: return
-        r.step = s; r.stepAt = System.currentTimeMillis(); r.started = false
+        r.step = s; r.stepAt = System.currentTimeMillis(); r.started = false; opens = 0
         GeminiAuto.pending = null // 표지 단계가 끝났으면 제미나이 일은 남기지 않음
         if (s == Step.THREADS) useAccount(ctx)
         ThreadsAuto.note("자동 올리기 → ${s.no}/3 ${s.label}")
@@ -211,6 +217,13 @@ object AutoFlow {
     fun tick(ctx: Context) {
         waiting?.let { id -> if (run == null && unlocked(ctx)) start(ctx, id) }
         val r = run ?: return
+        // 홈 버튼을 누른 직후 몇 초는 안드로이드가 다른 앱 열기를 막음 → 앱이 안 떠 있으면 6초마다 다시 엶 (최대 6번)
+        val now = System.currentTimeMillis()
+        val needApp = !r.started || (r.step == Step.COVER && r.clipWait > 0 && r.cover == null)
+        if (needApp && !appVisible && now - lastOpen > 6_000 && opens < 6) {
+            ThreadsAuto.note("앱이 안 열려 다시 엶 (${opens + 1}번째)")
+            open(ctx, r.reportId)
+        }
         if (System.currentTimeMillis() - r.stepAt > limit(r.step)) fail(ctx, "${r.step.label}이(가) 너무 오래 걸려 멈췄어요.")
     }
 
