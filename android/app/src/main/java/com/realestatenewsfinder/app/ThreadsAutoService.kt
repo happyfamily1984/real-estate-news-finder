@@ -177,7 +177,7 @@ class ThreadsAutoService : AccessibilityService() {
             runCatching { AutoFlow.tick(this@ThreadsAutoService) }
             ThreadsAuto.switching?.let { runCatching { runSwitch(it) } }
             BlogAuto.pending?.let { runCatching { runBlog(it) } }
-            GeminiAuto.pending?.let { runCatching { runGemini(it) } }
+            if (!onPostApp()) GeminiAuto.pending?.let { runCatching { runGemini(it) } }
             KakaoAuto.pending?.let { runCatching { runKakao(it) } }
             ThreadsAuto.pending?.takeIf { it.stage >= 3 }?.let { runCatching { runPost(it) } }
             handler.postDelayed(this, 250)
@@ -196,11 +196,14 @@ class ThreadsAutoService : AccessibilityService() {
         super.onDestroy()
     }
 
+    private fun onPostApp() = rootInActiveWindow?.packageName?.toString().let { it == ThreadsKit.THREADS_PACKAGE || it == BlogAuto.PACKAGE }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (ScreenLog.on) runCatching { rootInActiveWindow?.let { ScreenLog.capture(this, it, if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) "새 화면" else "바뀜") } }
         ThreadsAuto.switching?.let { runSwitch(it); return }
         BlogAuto.pending?.let { runCatching { runBlog(it) }; return }
-        GeminiAuto.pending?.let { runCatching { runGemini(it) }; return }
+        // 스레드·블로그 화면에서는 제미나이 일이 남아 있어도 막지 않음 (남은 제미나이 일 때문에 스레드 게시가 멈추던 문제)
+        if (!onPostApp()) GeminiAuto.pending?.let { runCatching { runGemini(it) }; return }
         KakaoAuto.pending?.let { runCatching { runKakao(it) }; return }
         val job = ThreadsAuto.pending ?: return
         val elapsed = System.currentTimeMillis() - job.startedAt
