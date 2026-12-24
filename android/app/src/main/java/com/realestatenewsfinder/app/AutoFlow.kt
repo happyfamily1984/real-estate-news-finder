@@ -138,6 +138,7 @@ object AutoFlow {
         if (f.exists()) r.cover = runCatching { android.graphics.BitmapFactory.decodeFile(f.path) }.getOrNull()
         r.step = when { r.cover == null -> Step.COVER; !done(ctx, reportId, "blog") -> Step.BLOG; else -> Step.THREADS }
         run = r
+        if (r.step != Step.COVER) GeminiAuto.pending = null
         keepAwake(ctx)
         ThreadsAuto.log = ""
         if (r.step == Step.THREADS) useAccount(ctx)
@@ -157,6 +158,7 @@ object AutoFlow {
     private fun next(ctx: Context, s: Step) {
         val r = run ?: return
         r.step = s; r.stepAt = System.currentTimeMillis(); r.started = false
+        GeminiAuto.pending = null // 표지 단계가 끝났으면 제미나이 일은 남기지 않음
         if (s == Step.THREADS) useAccount(ctx)
         ThreadsAuto.note("자동 올리기 → ${s.no}/3 ${s.label}")
         open(ctx, r.reportId)
