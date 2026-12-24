@@ -88,9 +88,8 @@ object ScreenLog {
     /** 기록 파일 + 자동 입력 기록을 공유 (채팅에 첨부해서 보내면 됨) */
     fun share(ctx: Context) {
         val f = file(ctx)
-        val head = "부동산뉴스파인더 ${BuildConfig.VERSION_NAME} 화면 기록\n기기: ${android.os.Build.MODEL} (Android ${android.os.Build.VERSION.RELEASE})\n\n[자동 입력 기록]\n${ThreadsAuto.log.ifBlank { "없음" }}\n\n[화면]\n"
-        val body = if (f.exists()) f.readText() else "(화면 기록 없음)"
-        val out = File(f.parentFile, "screen-log-${System.currentTimeMillis() / 1000}.txt").apply { writeText(head + body) }
+        // 파일로 보낼 때도 꼭 필요한 만큼만: 자동 입력 기록 + 최근 화면 6개
+        val out = File(f.parentFile, "screen-log-${System.currentTimeMillis() / 1000}.txt").apply { writeText(text(ctx, limit = 25_000, maxScreens = 6)) }
         val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", out)
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
             .putExtra(Intent.EXTRA_SUBJECT, "화면 기록").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
