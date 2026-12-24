@@ -1002,6 +1002,16 @@ class ThreadsAutoService : AccessibilityService() {
             val imgs = nodes.filter { n -> val b = bounds(n); b.width() > 400 && b.height() > 400 && !n.isEditable && (n.className?.toString()?.contains("Image") == true || label(n).contains("이미지") || label(n).contains("Image", true)) }
             val img = imgs.maxByOrNull { bounds(it).bottom }
             if (img == null) { if (job.tries++ % 8 == 4) ThreadsAuto.note("  만든 이미지가 안 보임: " + seen()); return }
+            // 대화 화면의 이미지 오른쪽 위에 붙은 '⋯'(✏️ 옆)를 바로 누름 → 메뉴에서 복사 (크게 열 필요 없음, 화면 크기와 상관없이 이미지 안에서 찾음)
+            val ib = bounds(img)
+            val dots = nodes.filter { n -> val b = bounds(n); b.width() in 1..300 && ib.contains(b.centerX(), b.centerY()) && b.centerY() < ib.top + ib.height() / 3 &&
+                label(n).trim().let { l -> GeminiAuto.moreWords.any { l.equals(it, true) || l.contains(it, true) } } }.maxByOrNull { bounds(it).right }
+            if (dots != null) {
+                val r = click(dots) || touch(dots)
+                ThreadsAuto.note("이미지 다 만들어짐 → 이미지의 '${label(dots).trim()}' ${if (r) "누름" else "실패"}")
+                job.stage = 3; job.openedAt = now - 1_000; job.opened++; job.mores = 1; job.moreAt = now; return
+            }
+            ThreadsAuto.note("  이미지 안 ⋯ 못 찾음: " + nodes.filter { n -> ib.contains(bounds(n).centerX(), bounds(n).centerY()) }.map { label(it).trim() }.filter { it.isNotEmpty() }.take(8).joinToString(" | "))
             val r = touch(img)
             ThreadsAuto.note("이미지 다 만들어짐 → 크게 열기 ${if (r) "누름" else "실패"}")
             job.stage = 3; job.openedAt = now; job.opened++; return
