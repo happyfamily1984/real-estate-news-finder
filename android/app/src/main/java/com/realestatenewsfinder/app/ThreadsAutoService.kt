@@ -488,7 +488,12 @@ class ThreadsAutoService : AccessibilityService() {
             if (job.oldChecked || job.titleDone) return false
             job.oldChecked = true
             val mine = job.body.trim().take(15)
-            val foreign = edits.map { if (it.isShowingHintText) "" else it.text?.toString().orEmpty().trim() }
+            // 본문 칸은 입력칸으로 안 잡히는 때가 많아 글쓰기 영역(document_view) 안의 글자도 봄
+            val doc = nodes.firstOrNull { isId(it, "document_view") }?.let { bounds(it) }
+            val skip = setOf("제목", "위치 추가", "대표", "사진 설명을 입력하세요.", "사진 설명을 입력하세요")
+            val docTexts = if (doc == null) emptyList() else nodes.filter { n -> !n.isEditable && n.text != null && bounds(n).let { b -> b.height() > 0 && doc.contains(b.centerX(), b.centerY()) } }
+                .map { it.text.toString().trim() }.filter { it.length >= 2 && it !in skip }
+            val foreign = (edits.map { if (it.isShowingHintText) "" else it.text?.toString().orEmpty().trim() } + docTexts)
                 .filter { it.isNotEmpty() && it != "제목" }
                 .firstOrNull { t -> t != job.title && !(mine.isNotEmpty() && t.contains(mine)) && !job.title.startsWith(t) }
             if (foreign == null) return false
@@ -506,7 +511,7 @@ class ThreadsAutoService : AccessibilityService() {
                 if (c != null) { val r = click(c) || touch(c); ThreadsAuto.note("취소 → ${if (r) "누름" else "실패"}"); if (r) job.discard = 2 }
             }
             2 -> { // '저장 안 함' (창이 안 뜨고 바로 닫히면 다음으로)
-                val no = nodes.firstOrNull { label(it).trim().replace(" ", "").let { l -> l == "저장안함" || l == "저장하지않음" || l == "저장안하기" || l == "삭제" } }
+                val no = nodes.firstOrNull { label(it).trim().replace(" ", "").let { l -> l == "작성취소" || l == "저장안함" || l == "저장하지않음" || l == "저장안하기" || l == "삭제" } }
                 if (no != null) { val r = click(no) || touch(no); ThreadsAuto.note("저장 안 함 → ${if (r) "누름" else "실패"}"); if (r) job.discard = 3 }
                 else if (!inEditor) job.discard = 3
             }
