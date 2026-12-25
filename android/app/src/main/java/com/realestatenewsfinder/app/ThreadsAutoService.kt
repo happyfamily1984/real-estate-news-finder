@@ -344,7 +344,7 @@ class ThreadsAutoService : AccessibilityService() {
     private fun runBlog(job: BlogAuto.Job) {
         val now = System.currentTimeMillis()
         fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show(); AutoFlow.blogDone(this, message == "블로그에 등록했어요.", message) }
-        if (now - job.startedAt > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
+        if (now - maxOf(job.startedAt, job.relaunchAt) > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
         // 블로그 앱 창을 직접 찾음 (위에 다른 창이 잠깐 떠 있어도 됨)
         val active = rootInActiveWindow
@@ -375,6 +375,11 @@ class ThreadsAutoService : AccessibilityService() {
                     // '앱에서 작성하던 글이 있습니다. 이어 쓰시겠습니까? [취소] [이어쓰기]' → 취소(새 글로)
                     ?: nodes.firstOrNull { n -> label(n).trim() == "취소" && n.isEnabled }
                 val pr = fresh != null && (click(fresh) || touch(fresh)); ThreadsAuto.note("새로 작성(${fresh?.let { label(it).trim() } ?: ""}) → ${if (pr) "누름" else "없음"}"); if (!pr) job.asked = false
+            }
+            // 블로그 홈 화면(이웃새글·기록을 시작해 보세요)에 머물러 있으면 글쓰기를 다시 엶 (앱이 막 켜질 때 공유를 놓치는 일이 있음)
+            if (now - maxOf(job.startedAt, job.relaunchAt) > 8_000 && job.relaunches < 3 && BlogAuto.resend != null) {
+                job.relaunches++; job.relaunchAt = now; job.asked = false
+                ThreadsAuto.note("블로그 홈에 머묾 → 글쓰기 다시 열기 (${job.relaunches}번째)"); BlogAuto.resend?.invoke(); return
             }
             if (now - job.waitNoteAt > 10_000) { job.waitNoteAt = now; ThreadsAuto.note("  글쓰기 화면 기다림: " + labels.distinct().take(10).joinToString(" | ") { it.take(12) }) }
             return // 아직 글쓰기 화면이 아님

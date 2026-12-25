@@ -296,7 +296,7 @@ object CoverPrompt {
         val layout = if (versus.isNotEmpty()) cmpLayout else layout0
         val hook = pick(HOOKS)
         val lens = pick(LENSES); val grade = pick(GRADES)
-        val badge = BADGES.filter { b -> Regex("(?<![\\d,.])" + Regex.escape(b)).containsMatchIn(all) }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
+        val badge = BADGES.filter { b -> Regex("(?<![\\d,.가-힣])" + Regex.escape(b)).containsMatchIn(all) }.let { if (it.isEmpty()) null else it[r.nextInt(it.size)] }
         val (kicker, head) = split(title)
         val headNums = nums(head)
         // 큰 제목에 이미 있는 숫자만 되풀이하는 줄은 빼고, 다음으로 센 숫자를 강조
