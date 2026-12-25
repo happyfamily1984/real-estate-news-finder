@@ -405,12 +405,12 @@ class ThreadsAutoService : AccessibilityService() {
                 if (job.titleUps == 1 || !ok) ThreadsAuto.note("제목 칸 찾으러 위로 올리기 → ${if (ok) "됨" else "끝"}")
             } else if (!job.titleClicked) {
                 // 제목 칸이 입력칸으로 안 보이면 '제목' 글자 자리를 한 번 눌러 입력칸을 엶
-                val lbl = nodes.firstOrNull { label(it).trim() == "제목" }
                 job.titleClicked = true
-                ThreadsAuto.note("제목 자리 누르기 → ${if (lbl != null && press(lbl)) "누름" else "없음"}")
+                ThreadsAuto.note("제목 자리 누르기 → ${if (tapTitleArea(nodes)) "누름" else "없음"}")
             } else {
                 // 눌렀는데도 입력칸으로 안 잡히면 커서가 놓인 자리(제목 칸)에 붙여넣기
                 val f = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+                if (f == null && job.titleTries < 2) { job.titleTries++; ThreadsAuto.note("커서 없음 → 제목 자리 다시 누르기 ${if (tapTitleArea(nodes)) "누름" else "없음"}"); return }
                 f?.let { remember(it) }
                 val ok = f != null && (setText(f, job.title) || pasteTitle(f, job))
                 ThreadsAuto.note("커서 자리에 제목 넣기(${f?.className?.toString()?.substringAfterLast('.') ?: "커서 없음"}) → ${if (ok) "됨" else "실패"}")
@@ -533,6 +533,16 @@ class ThreadsAutoService : AccessibilityService() {
 
     private val PUBLISH = 20
     /** 버튼 자리를 손가락처럼 직접 터치 */
+    /** 제목 자리 누르기: '제목' 글자가 보이면 그 자리, 아니면 위쪽 막대('취소')와 '위치 추가' 사이 가운데를 손가락처럼 누름 */
+    private fun tapTitleArea(nodes: List<AccessibilityNodeInfo>): Boolean {
+        val lbl = nodes.firstOrNull { label(it).trim() == "제목" && bounds(it).let { b -> b.width() > 0 && b.height() > 0 } }
+        if (lbl != null) return touch(lbl) || press(lbl)
+        val h = resources.displayMetrics.heightPixels; val w = resources.displayMetrics.widthPixels
+        val bar = nodes.filter { label(it).trim() == "취소" }.map { bounds(it) }.filter { it.top < h / 6 }.minByOrNull { it.top }?.bottom ?: (h * 0.07f).toInt()
+        val loc = nodes.firstOrNull { label(it).trim() == "위치 추가" }?.let { bounds(it).top }?.takeIf { it > bar } ?: (bar + h * 0.1f).toInt()
+        return tapAt(w * 0.35f, (bar + loc) / 2f)
+    }
+
     private fun touch(n: AccessibilityNodeInfo): Boolean { val b = bounds(n); return b.width() > 0 && b.height() > 0 && tapAt(b.exactCenterX(), b.exactCenterY()) }
     private fun isId(n: AccessibilityNodeInfo, id: String) = n.viewIdResourceName?.endsWith(id) == true
 
