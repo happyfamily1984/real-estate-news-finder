@@ -164,6 +164,8 @@ object BlogAuto {
     )
     /** 블로그 글쓰기를 다시 여는 방법 (사진·글 그대로) — 예전 글이 열려 있었을 때 씀 */
     @Volatile var resend: (() -> Unit)? = null
+    /** 뒤에 켜져 있는 블로그 앱을 닫음 (앞에 떠 있으면 닫히지 않음) */
+    fun killApp(ctx: android.content.Context) { runCatching { (ctx.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager).killBackgroundProcesses(PACKAGE) } }
     @Volatile var pending: Job? = null
     fun start(title: String, body: String) { pending = Job(title.trim(), body); ThreadsAuto.log = ""; ThreadsAuto.note("블로그 자동 입력 시작") }
 
@@ -354,7 +356,7 @@ class ThreadsAutoService : AccessibilityService() {
             // 블로그 앱이 안 떠 있음 → 무엇이 떠 있는지 기록하고, 블로그 글쓰기를 다시 엶 (최대 2번)
             if (now - job.waitNoteAt > 10_000) { job.waitNoteAt = now; ThreadsAuto.note("  블로그 앱이 안 보임 (앞 화면: ${active?.packageName ?: "못 읽음(화면 꺼짐·잠금?)"})") }
             if (now - job.startedAt > 12_000 && job.relaunches < 2 && now - job.relaunchAt > 15_000 && BlogAuto.resend != null) {
-                job.relaunches++; job.relaunchAt = now; ThreadsAuto.note("블로그 글쓰기 다시 열기 (${job.relaunches}번째)"); BlogAuto.resend?.invoke()
+                job.relaunches++; job.relaunchAt = now; ThreadsAuto.note("블로그 앱 닫고 글쓰기 다시 열기 (${job.relaunches}번째)"); BlogAuto.killApp(applicationContext); handler.postDelayed({ BlogAuto.resend?.invoke() }, 1_200)
             }
             return
         }
@@ -378,8 +380,13 @@ class ThreadsAutoService : AccessibilityService() {
             }
             // 블로그 홈 화면(이웃새글·기록을 시작해 보세요)에 머물러 있으면 글쓰기를 다시 엶 (앱이 막 켜질 때 공유를 놓치는 일이 있음)
             if (now - maxOf(job.startedAt, job.relaunchAt) > 8_000 && job.relaunches < 3 && BlogAuto.resend != null) {
-                job.relaunches++; job.relaunchAt = now; job.asked = false
-                ThreadsAuto.note("블로그 홈에 머묾 → 글쓰기 다시 열기 (${job.relaunches}번째)"); BlogAuto.resend?.invoke(); return
+                // 앞에 떠 있는 블로그 앱은 공유를 다시 받지 못함 → 홈으로 나가 블로그 앱을 닫고, 6초 뒤(홈 직후 앱 열기 막힘) 다시 공유
+                job.relaunches++; job.relaunchAt = now + 6_000; job.asked = false
+                ThreadsAuto.note("블로그 홈에 머묾 → 블로그 앱 닫고 다시 열기 (${job.relaunches}번째)")
+                performGlobalAction(GLOBAL_ACTION_HOME)
+                handler.postDelayed({ BlogAuto.killApp(applicationContext) }, 1_500)
+                handler.postDelayed({ BlogAuto.resend?.invoke() }, 6_000)
+                return
             }
             if (now - job.waitNoteAt > 10_000) { job.waitNoteAt = now; ThreadsAuto.note("  글쓰기 화면 기다림: " + labels.distinct().take(10).joinToString(" | ") { it.take(12) }) }
             return // 아직 글쓰기 화면이 아님
