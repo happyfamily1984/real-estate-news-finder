@@ -86,11 +86,20 @@ object ThreadsAuto {
 
     /** 마지막 계정 전환 과정 기록 (안 될 때 원인을 찾기 위한 것. 설정 화면에서 볼 수 있음) */
     @Volatile var log: String = ""
+        set(v) { field = v; runCatching { logFile?.writeText(v) } }
     private var lastNote = ""
+    /** 기록을 파일에도 남겨 앱이 다시 켜져도 남게 함 (자동 올리기가 밤에 돌았는지 확인용) */
+    private var logFile: java.io.File? = null
+    fun keepLog(ctx: android.content.Context) {
+        if (logFile != null) return
+        val f = java.io.File(ctx.filesDir, "auto-log.txt"); logFile = f
+        if (log.isBlank()) runCatching { if (f.exists()) log = f.readText() }
+    }
     fun note(line: String) {
         if (line == lastNote) return // 같은 줄이 반복되면 한 번만 남김
         lastNote = line
-        log = (log + line + "\n").takeLast(3000)
+        val time = java.time.LocalTime.now(java.time.ZoneId.of("Asia/Seoul")).withNano(0).toString().take(5)
+        log = (log + time + " " + line + "\n").takeLast(4000)
     }
 }
 
@@ -187,6 +196,7 @@ class ThreadsAutoService : AccessibilityService() {
 
     override fun onServiceConnected() {
         ScreenLog.load(this)
+        ThreadsAuto.keepLog(applicationContext)
         super.onServiceConnected()
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, 250)

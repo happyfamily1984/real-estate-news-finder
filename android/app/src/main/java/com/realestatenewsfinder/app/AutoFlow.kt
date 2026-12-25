@@ -99,13 +99,30 @@ object AutoFlow {
      */
     fun check(ctx: Context, list: List<Report>) {
         if (!isOn(ctx) || run != null || waiting != null) return
-        val r = list.firstOrNull() ?: return
-        val day = r.id.take(10)
-        val today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Seoul"))
-        if (day < today.minusDays(1).toString()) return
-        if (remaining(ctx, r.id) == null || tries(ctx, r.id) >= MAX_TRIES) return
+        // 오늘 보고서 중 아직 다 못 올린 것을 오래된 것부터 하나씩 (데일리·오전·오후 모두)
+        val today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Seoul")).toString()
+        val r = list.filter { it.id.startsWith(today) }.asReversed()
+            .firstOrNull { remaining(ctx, it.id) != null && tries(ctx, it.id) < MAX_TRIES } ?: return
         if (tries(ctx, r.id) > 0) ThreadsAuto.note("못 올린 보고서 다시 올리기 (${tries(ctx, r.id) + 1}번째): ${r.id}")
         onNewReport(ctx, r.id)
+    }
+
+    /** 직접 올린 것도 기억 (자동 올리기가 같은 글을 또 올리지 않게) */
+    fun markSent(ctx: Context, id: String, p: Platform) {
+        when (p) { Platform.BLOG -> mark(ctx, id, "blog"); Platform.THREADS -> mark(ctx, id, "threads"); else -> {} }
+    }
+
+    // 15분마다 도는 알림 확인이 절전으로 늦어질 때를 대비해, 접근성 서비스에서도 10분마다 보고서함을 확인
+    private var lastFetch = 0L
+    private fun selfCheck(ctx: Context) {
+        val now = System.currentTimeMillis()
+        if (now - lastFetch < 10 * 60_000L || !isOn(ctx) || run != null || waiting != null) return
+        lastFetch = now
+        val app = ctx.applicationContext
+        Thread {
+            val list = runCatching { kotlinx.coroutines.runBlocking { Reports.fetch(app) } }.getOrNull() ?: return@Thread
+            android.os.Handler(android.os.Looper.getMainLooper()).post { runCatching { check(app, list) } }
+        }.start()
     }
 
     /** 지금 바로 (설정의 버튼): 시도 횟수와 상관없이 남은 단계부터 */
@@ -216,6 +233,7 @@ object AutoFlow {
     /** 접근성 서비스가 0.25초마다 부름: 잠금이 풀리면 시작, 단계가 너무 오래 걸리면 멈춤 */
     fun tick(ctx: Context) {
         waiting?.let { id -> if (run == null && unlocked(ctx)) start(ctx, id) }
+        selfCheck(ctx)
         val r = run ?: return
         // 홈 버튼을 누른 직후 몇 초는 안드로이드가 다른 앱 열기를 막음 → 앱이 안 떠 있으면 6초마다 다시 엶 (최대 6번)
         val now = System.currentTimeMillis()

@@ -94,6 +94,7 @@ class MainActivity : ComponentActivity() {
         runCatching { DealPollWorker.schedule(this, replace = false) }
         runCatching { AuctionWorker.schedule(this) }
         runCatching { ReportWorker.schedule(this) }
+        ThreadsAuto.keepLog(applicationContext)
         handleIntent(intent)
         setContent { AppTheme { App() } }
     }

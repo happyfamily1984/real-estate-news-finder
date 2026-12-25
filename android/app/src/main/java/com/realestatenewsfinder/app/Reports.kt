@@ -197,7 +197,7 @@ fun ReportShareScreen(
         text = text, onText = { text = it },
         renderKey = Triple(r.id, Account.current, design), render = { Reports.render(ctx, if (platform == Platform.OPENTALK) r.copy(cards = TalkText.compactCards(r.cards)) else r, tag, source, design) },
         onRedesign = { design = kotlin.random.Random.nextInt() },
-        onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); onSent() },
+        onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); if (auto == null) AutoFlow.markSent(ctx, r.id, platform); onSent() },
         blogTitleText = r.blogTitle, blogBodyText = r.blogFull(), coverFirst = true,
         dataDate = runCatching { LocalDate.parse(r.date) }.getOrNull(),
         forcePlatform = forced, auto = auto,
