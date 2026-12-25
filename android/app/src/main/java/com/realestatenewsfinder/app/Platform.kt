@@ -122,9 +122,14 @@ object PlatformKit {
         val intent = intent(uris, if (p == Platform.BLOG) title else "", text)
         // 블로그 앱에 글쓰기나 다른 화면이 열려 있으면 그 위에 겹쳐 오류가 남 → 열려 있던 화면을 닫고 새 글쓰기 화면으로 엶
         if (p == Platform.BLOG) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        if (p == Platform.BLOG) { val app = ctx.applicationContext; val again = Intent(intent).setPackage(p.pkg); BlogAuto.resend = { runCatching { app.startActivity(again) } } }
+        if (p == Platform.BLOG) { val app = ctx.applicationContext; val again = Intent(intent).setPackage(p.pkg); BlogAuto.resend = { runCatching { app.startActivity(again) } }; BlogAuto.killApp(app) }
         val has = installed(ctx, p)
-        val ok = has && runCatching { ctx.startActivity(intent.setPackage(p.pkg)) }.isSuccess
+        // 블로그 앱이 뒤에 켜져 있으면 공유를 못 받고 홈에 머무는 일이 있어, 뒤에 있던 블로그 앱을 닫은 뒤 잠깐 있다 엶
+        if (p == Platform.BLOG && has && auto) {
+            val app = ctx.applicationContext; val go = Intent(intent).setPackage(p.pkg)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ runCatching { app.startActivity(go) }.onFailure { runCatching { app.startActivity(Intent.createChooser(go.setPackage(null), "공유할 앱 선택").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } }, 1_200)
+        }
+        val ok = has && (if (p == Platform.BLOG && auto) true else runCatching { ctx.startActivity(intent.setPackage(p.pkg)) }.isSuccess)
         if (!ok) runCatching { ctx.startActivity(Intent.createChooser(intent.setPackage(null), "공유할 앱 선택")) }
         Toast.makeText(
             ctx,
