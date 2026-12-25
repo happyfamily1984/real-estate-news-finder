@@ -159,6 +159,7 @@ object BlogAuto {
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
         /** 예전 글이 열려 있었을 때: 취소 → 저장 안 함 → 처음 화면 → 다시 올리기 (한 번만) */
+        var waitNoteAt: Long = 0, var relaunches: Int = 0, var relaunchAt: Long = 0,
         var oldChecked: Boolean = false, var discard: Int = 0, var discardAt: Long = 0, var discardTries: Int = 0, val retried: Boolean = false,
     )
     /** 블로그 글쓰기를 다시 여는 방법 (사진·글 그대로) — 예전 글이 열려 있었을 때 씀 */
@@ -345,8 +346,18 @@ class ThreadsAutoService : AccessibilityService() {
         fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show(); AutoFlow.blogDone(this, message == "블로그에 등록했어요.", message) }
         if (now - job.startedAt > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
-        val root = rootInActiveWindow ?: return
-        if (root.packageName != BlogAuto.PACKAGE) return
+        // 블로그 앱 창을 직접 찾음 (위에 다른 창이 잠깐 떠 있어도 됨)
+        val active = rootInActiveWindow
+        val root = active?.takeIf { it.packageName == BlogAuto.PACKAGE }
+            ?: runCatching { windows.mapNotNull { it.root }.firstOrNull { it.packageName == BlogAuto.PACKAGE } }.getOrNull()
+        if (root == null) {
+            // 블로그 앱이 안 떠 있음 → 무엇이 떠 있는지 기록하고, 블로그 글쓰기를 다시 엶 (최대 2번)
+            if (now - job.waitNoteAt > 10_000) { job.waitNoteAt = now; ThreadsAuto.note("  블로그 앱이 안 보임 (앞 화면: ${active?.packageName ?: "못 읽음(화면 꺼짐·잠금?)"})") }
+            if (now - job.startedAt > 12_000 && job.relaunches < 2 && now - job.relaunchAt > 15_000 && BlogAuto.resend != null) {
+                job.relaunches++; job.relaunchAt = now; ThreadsAuto.note("블로그 글쓰기 다시 열기 (${job.relaunches}번째)"); BlogAuto.resend?.invoke()
+            }
+            return
+        }
         val nodes = all(root)
         val edits = nodes.filter { it.isEditable }
         if (job.linkStage > 0) { job.lastAt = now; runLink(job, nodes, edits, ::end); return }
@@ -365,6 +376,7 @@ class ThreadsAutoService : AccessibilityService() {
                     ?: nodes.firstOrNull { n -> label(n).trim() == "취소" && n.isEnabled }
                 val pr = fresh != null && (click(fresh) || touch(fresh)); ThreadsAuto.note("새로 작성(${fresh?.let { label(it).trim() } ?: ""}) → ${if (pr) "누름" else "없음"}"); if (!pr) job.asked = false
             }
+            if (now - job.waitNoteAt > 10_000) { job.waitNoteAt = now; ThreadsAuto.note("  글쓰기 화면 기다림: " + labels.distinct().take(10).joinToString(" | ") { it.take(12) }) }
             return // 아직 글쓰기 화면이 아님
         }
         job.lastAt = now
