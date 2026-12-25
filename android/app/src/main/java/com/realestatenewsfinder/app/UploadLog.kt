@@ -38,6 +38,20 @@ object UploadLog {
         sp(ctx).edit().putString(KEY, toJson(sent)).apply()
     }
 
+    /** 올리기를 눌렀을 때: 자동 입력(접근성)이 켜져 있으면 실제로 올라간 뒤에 표시, 꺼져 있으면 알 방법이 없어 바로 표시 */
+    @Volatile private var pendingId: String? = null
+    @Volatile private var pendingDone: (() -> Unit)? = null
+    fun sending(ctx: Context, id: String, onDone: (() -> Unit)? = null) {
+        if (ThreadsAuto.isEnabled(ctx)) { pendingId = id; pendingDone = onDone }
+        else { mark(ctx, id); onDone?.invoke() }
+    }
+    /** 자동 입력이 끝났을 때 (ok = 블로그 등록·스레드 게시·오픈톡 보내기가 실제로 됨) */
+    fun finished(ctx: Context, ok: Boolean) {
+        val id = pendingId; val done = pendingDone
+        pendingId = null; pendingDone = null
+        if (ok && id != null) { android.os.Handler(android.os.Looper.getMainLooper()).post { mark(ctx, id); done?.invoke() } }
+    }
+
     fun clear(ctx: Context, id: String) {
         load(ctx)
         sent.remove(id)
