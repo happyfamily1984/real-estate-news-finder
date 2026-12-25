@@ -158,7 +158,11 @@ object BlogAuto {
         var bodyTries: Int = 0, var bodyClicked: Boolean = false, var stage: Int = 0, var scrolls: Int = 0, var linkStage: Int = 0, var linkTries: Int = 0, var entered: Boolean = false, var okRect: android.graphics.Rect? = null, var okTries: Int = 0, var pubTries: Int = 0, var lastAt: Long = 0, var logged: Boolean = false, var asked: Boolean = false,
         /** 제목 칸의 위치·id: 제목을 넣은 뒤 그 칸이 '제목'으로 안 보여도 본문을 거기에 넣지 않게 기억해 둠 */
         var titleRect: android.graphics.Rect? = null, var titleId: String? = null,
+        /** 예전 글이 열려 있었을 때: 취소 → 저장 안 함 → 처음 화면 → 다시 올리기 (한 번만) */
+        var oldChecked: Boolean = false, var discard: Int = 0, var discardAt: Long = 0, var discardTries: Int = 0, val retried: Boolean = false,
     )
+    /** 블로그 글쓰기를 다시 여는 방법 (사진·글 그대로) — 예전 글이 열려 있었을 때 씀 */
+    @Volatile var resend: (() -> Unit)? = null
     @Volatile var pending: Job? = null
     fun start(title: String, body: String) { pending = Job(title.trim(), body); ThreadsAuto.log = ""; ThreadsAuto.note("블로그 자동 입력 시작") }
 
@@ -346,6 +350,7 @@ class ThreadsAutoService : AccessibilityService() {
         val nodes = all(root)
         val edits = nodes.filter { it.isEditable }
         if (job.linkStage > 0) { job.lastAt = now; runLink(job, nodes, edits, ::end); return }
+        if (job.discard > 0) { runOldDraft(job, nodes, edits, now, ::end); return }
         // 글쓰기 화면인지: 위쪽 '등록'(write.editor.publish)이나 아래 도구 줄이 보이면 글쓰기 화면.
         // (사진이 많아 제목·본문 칸이 둘 다 화면 밖이면 입력칸이 하나도 안 보임 → 그래도 아래로 넘겨야 함)
         val inEditor = nodes.any { isId(it, "write.editor.publish") || label(it).trim() == "사진, 동영상, 버튼" }
@@ -368,6 +373,8 @@ class ThreadsAutoService : AccessibilityService() {
             ThreadsAuto.note("  입력칸 ${edits.size}개: " + edits.take(6).joinToString(" | ") { "힌트[${hintOf(it).take(10)}] 글[${it.text?.toString().orEmpty().take(10)}]${if (it.isShowingHintText) "h" else ""} ${it.className?.toString()?.substringAfterLast('.')}" })
             ThreadsAuto.note("  보이는 글자: " + nodes.map { label(it) }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(12) })
         }
+        // 예전에 쓰던 글이 열려 있으면(제목·본문에 우리 글이 아닌 글자): 취소 → 저장 안 함 → 처음 화면에서 다시 올리기
+        if (runOldDraft(job, nodes, edits, now, ::end)) return
         // 제목 칸 알아보기: 안내 글자, 넣은 제목과 같은 글자, 처음에 기억해 둔 위치·id, 그리고 화면의 맨 위 입력칸(사진보다 위)
         val topEdit = edits.minByOrNull { bounds(it).top }
         fun isTitle(n: AccessibilityNodeInfo): Boolean {
@@ -474,6 +481,43 @@ class ThreadsAutoService : AccessibilityService() {
                 end("본문 칸을 찾지 못했어요. 사진 아래를 누르고 붙여넣기 해주세요.")
             }
         }
+    }
+
+    private fun runOldDraft(job: BlogAuto.Job, nodes: List<AccessibilityNodeInfo>, edits: List<AccessibilityNodeInfo>, now: Long, end: (String) -> Unit): Boolean {
+        if (job.discard == 0) {
+            if (job.oldChecked || job.titleDone) return false
+            job.oldChecked = true
+            val mine = job.body.trim().take(15)
+            val foreign = edits.map { if (it.isShowingHintText) "" else it.text?.toString().orEmpty().trim() }
+                .filter { it.isNotEmpty() && it != "제목" }
+                .firstOrNull { t -> t != job.title && !(mine.isNotEmpty() && t.contains(mine)) && !job.title.startsWith(t) }
+            if (foreign == null) return false
+            if (job.retried || BlogAuto.resend == null) { ThreadsAuto.note("  예전 글이 열려 있음('${foreign.take(12)}') → 다시 하기 못 함, 그대로 진행"); return false }
+            ThreadsAuto.note("예전 글이 열려 있음('${foreign.take(12)}') → 취소하고 다시 올림")
+            job.discard = 1
+        }
+        if (now - job.discardAt < 1_000) return true
+        job.discardAt = now
+        if (++job.discardTries > 15) { end("예전 글을 닫지 못했어요. 블로그 글쓰기를 닫고 다시 올려 주세요."); return true }
+        val inEditor = nodes.any { isId(it, "write.editor.publish") || label(it).trim() == "사진, 동영상, 버튼" }
+        when (job.discard) {
+            1 -> { // 왼쪽 위 '취소'
+                val c = nodes.filter { label(it).trim() == "취소" }.minByOrNull { bounds(it).top }
+                if (c != null) { val r = click(c) || touch(c); ThreadsAuto.note("취소 → ${if (r) "누름" else "실패"}"); if (r) job.discard = 2 }
+            }
+            2 -> { // '저장 안 함' (창이 안 뜨고 바로 닫히면 다음으로)
+                val no = nodes.firstOrNull { label(it).trim().replace(" ", "").let { l -> l == "저장안함" || l == "저장하지않음" || l == "저장안하기" || l == "삭제" } }
+                if (no != null) { val r = click(no) || touch(no); ThreadsAuto.note("저장 안 함 → ${if (r) "누름" else "실패"}"); if (r) job.discard = 3 }
+                else if (!inEditor) job.discard = 3
+            }
+            else -> { // 글쓰기 화면이 닫히면 처음부터 다시 올림
+                if (inEditor) return true
+                ThreadsAuto.note("처음 화면 → 다시 올리기")
+                BlogAuto.pending = BlogAuto.Job(job.title, job.body, retried = true)
+                BlogAuto.resend?.invoke()
+            }
+        }
+        return true
     }
 
     /** 본문을 넣은 뒤: 오픈톡 주소가 있으면 그 글자를 링크로 바꾸는 단계로, 없으면 끝 */
