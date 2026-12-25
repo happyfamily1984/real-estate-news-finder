@@ -167,7 +167,14 @@ fun ReportBox(onOpen: (Report) -> Unit, initial: List<Report>? = null) {
                         if (r.summary.isNotBlank()) Text(r.summary, fontSize = 13.sp, lineHeight = 18.sp, color = muted, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 3.dp))
                         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(listOf(r.date, "카드 ${r.cards.size + 1}장").filter { it.isNotBlank() }.joinToString(" · "), fontSize = 12.sp, color = muted)
-                            if (UploadLog.sent.containsKey("report-" + r.id)) Text("  ✓ 올림", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color(0xFF0E7C3E))
+                            // 누르면 올림 표시를 넣거나 지움 (잘못 표시됐을 때)
+                            val key = "report-" + r.id
+                            val up = UploadLog.sent.containsKey(key)
+                            Text(
+                                if (up) "✓ 올림" else "올림 표시", fontSize = 12.sp, fontWeight = if (up) FontWeight.Bold else FontWeight.Normal,
+                                color = if (up) androidx.compose.ui.graphics.Color(0xFF0E7C3E) else muted.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).clickable { if (up) UploadLog.clear(ctx, key) else UploadLog.mark(ctx, key) }.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
                         }
                     }
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = muted)
@@ -197,7 +204,7 @@ fun ReportShareScreen(
         text = text, onText = { text = it },
         renderKey = Triple(r.id, Account.current, design), render = { Reports.render(ctx, if (platform == Platform.OPENTALK) r.copy(cards = TalkText.compactCards(r.cards)) else r, tag, source, design) },
         onRedesign = { design = kotlin.random.Random.nextInt() },
-        onBack = onBack, onSent = { UploadLog.mark(ctx, "report-" + r.id); if (auto == null) AutoFlow.markSent(ctx, r.id, platform); onSent() },
+        onBack = onBack, onSent = { UploadLog.sending(ctx, "report-" + r.id) { if (auto == null) AutoFlow.markSent(ctx, r.id, platform) }; onSent() },
         blogTitleText = r.blogTitle, blogBodyText = r.blogFull(), coverFirst = true,
         dataDate = runCatching { LocalDate.parse(r.date) }.getOrNull(),
         forcePlatform = forced, auto = auto,

@@ -345,7 +345,7 @@ class ThreadsAutoService : AccessibilityService() {
      */
     private fun runBlog(job: BlogAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show(); AutoFlow.blogDone(this, message == "블로그에 등록했어요.", message) }
+        fun end(message: String) { BlogAuto.pending = null; ThreadsAuto.note("끝: $message"); Toast.makeText(this, message, Toast.LENGTH_LONG).show(); UploadLog.finished(applicationContext, message == "블로그에 등록했어요."); AutoFlow.blogDone(this, message == "블로그에 등록했어요.", message) }
         if (now - maxOf(job.startedAt, job.relaunchAt) > (if (job.linkStage > 0) 150_000 else 75_000)) { end("블로그에 글을 넣지 못했어요. 본문은 복사돼 있으니 붙여넣기 해주세요."); return }
         if (now - job.lastAt < 700) return
         // 블로그 앱 창을 직접 찾음 (위에 다른 창이 잠깐 떠 있어도 됨)
@@ -888,7 +888,7 @@ class ThreadsAutoService : AccessibilityService() {
     // ---------- 카카오톡: 공유 화면에서 오픈톡 방 고르기 → 확인 → 홈 ----------
     private fun runKakao(job: KakaoAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(msg: String) { KakaoAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+        fun end(msg: String) { KakaoAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); UploadLog.finished(applicationContext, msg == "오픈톡에 새 실거래를 올렸어요.") }
         fun seen(nodes: List<AccessibilityNodeInfo>) = nodes.map { label(it).trim() }.filter { it.isNotEmpty() }.distinct().take(25).joinToString(" | ") { it.take(16) }
         if (now - job.startedAt > 45_000) return end("오픈톡에 못 보냈어요. 글은 복사돼 있으니 직접 보내 주세요.")
         if (now - job.lastAt < 600) return
@@ -1168,7 +1168,7 @@ class ThreadsAutoService : AccessibilityService() {
     private val postLabels = listOf("게시", "Post")
     private fun runPost(job: ThreadsAuto.Job) {
         val now = System.currentTimeMillis()
-        fun end(msg: String) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); AutoFlow.threadsDone(this, msg == "스레드에 게시했어요.", msg) }
+        fun end(msg: String) { ThreadsAuto.pending = null; ThreadsAuto.note("끝: $msg"); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); UploadLog.finished(applicationContext, msg == "스레드에 게시했어요."); AutoFlow.threadsDone(this, msg == "스레드에 게시했어요.", msg) }
         if (now - job.postAt > 40_000) return end("게시 버튼을 못 눌렀어요. 직접 게시를 눌러주세요.")
         val root = rootInActiveWindow ?: return
         val inThreads = root.packageName == ThreadsKit.THREADS_PACKAGE

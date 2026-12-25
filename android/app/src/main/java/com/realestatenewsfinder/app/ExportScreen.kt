@@ -119,7 +119,7 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
     // 오픈톡 방 홍보: 스레드는 끝에, 블로그는 태그 앞에
     val outText = Promo.body(prefs, platform, rawText, promoSeed, promoOn)
     val comment = Promo.comment(prefs, platform, rawText, promoSeed, promoOn)
-    val sendNow = { files: List<File> -> sent = true; UploadLog.mark(ctx, post.id); if (blog) BlogLog.mark(ctx, post.id, account); PlatformKit.send(ctx, platform, files, if (blog) blogTitle else "", outText, comment) }
+    val sendNow = { files: List<File> -> sent = true; UploadLog.sending(ctx, post.id); if (blog) BlogLog.mark(ctx, post.id, account); PlatformKit.send(ctx, platform, files, if (blog) blogTitle else "", outText, comment) }
     var dupAsk by remember { mutableStateOf<BlogLog.Sent?>(null) }
 
     if (showAutoHelp) {
@@ -237,6 +237,8 @@ fun ExportDetail(post: Post, source: Source?, onBack: () -> Unit, onSent: () -> 
         ) {
             Text("✓ ${UploadLog.label(uploadedAt)}에 올린 글이에요", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0E7C3E), modifier = Modifier.weight(1f))
             TextButton(onClick = { UploadLog.clear(ctx, post.id) }) { Text("표시 지우기", fontSize = 13.sp) }
+        } else Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            TextButton(onClick = { UploadLog.mark(ctx, post.id) }) { Text("올림 표시하기", fontSize = 12.sp) }
         }
         Box(Modifier.weight(1f)) {
             PageScanner(post, attempt, community = kind == "community") { scan = it }
