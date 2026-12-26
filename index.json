@@ -1,0 +1,1501 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-26T20:57:53.272Z",
+ "items": [
+  {
+   "path": "auction/B000254.json",
+   "kind": "auction",
+   "source": "법원경매정보",
+   "label": "수원지방법원 안양지원 진행 물건",
+   "count": 74,
+   "fetchedAt": "2026-12-26T16:28:39.495Z"
+  },
+  {
+   "path": "main/my.json",
+   "kind": "main",
+   "label": "메인 단지 분석·경매",
+   "count": 6,
+   "fetchedAt": "2026-12-26T20:57:13.087Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202312.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202312",
+   "count": 138,
+   "fetchedAt": "2026-11-30T00:28:10.375Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202401.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202401",
+   "count": 170,
+   "fetchedAt": "2026-12-21T01:43:43.339Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202402.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202402",
+   "count": 119,
+   "fetchedAt": "2026-12-21T01:43:42.938Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202403.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202403",
+   "count": 142,
+   "fetchedAt": "2026-12-21T01:43:42.527Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202404.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202404",
+   "count": 125,
+   "fetchedAt": "2026-12-21T01:43:42.125Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202405.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202405",
+   "count": 149,
+   "fetchedAt": "2026-12-21T01:43:41.899Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202406.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202406",
+   "count": 150,
+   "fetchedAt": "2026-12-21T01:43:41.496Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202407.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202407",
+   "count": 176,
+   "fetchedAt": "2026-12-21T01:43:41.082Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202408.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202408",
+   "count": 152,
+   "fetchedAt": "2026-12-21T01:43:40.673Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202409.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202409",
+   "count": 106,
+   "fetchedAt": "2026-12-21T01:43:40.270Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202410.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202410",
+   "count": 134,
+   "fetchedAt": "2026-12-21T01:43:40.061Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202411.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202411",
+   "count": 116,
+   "fetchedAt": "2026-12-21T01:43:39.834Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202412.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202412",
+   "count": 139,
+   "fetchedAt": "2026-12-21T01:43:39.617Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202501.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202501",
+   "count": 144,
+   "fetchedAt": "2026-12-21T01:43:39.389Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202502.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202502",
+   "count": 185,
+   "fetchedAt": "2026-12-21T01:43:39.170Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202503.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202503",
+   "count": 166,
+   "fetchedAt": "2026-12-21T01:43:38.736Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202504.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202504",
+   "count": 139,
+   "fetchedAt": "2026-12-21T01:43:38.257Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202505.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202505",
+   "count": 151,
+   "fetchedAt": "2026-12-21T01:43:38.029Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202506.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202506",
+   "count": 176,
+   "fetchedAt": "2026-12-21T01:43:37.806Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202507.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202507",
+   "count": 200,
+   "fetchedAt": "2026-12-21T01:43:37.352Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202508.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202508",
+   "count": 153,
+   "fetchedAt": "2026-12-21T01:43:36.943Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202509.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202509",
+   "count": 127,
+   "fetchedAt": "2026-12-21T01:43:36.537Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202510.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202510",
+   "count": 140,
+   "fetchedAt": "2026-12-21T01:43:36.318Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202511.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202511",
+   "count": 175,
+   "fetchedAt": "2026-12-21T01:43:35.910Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202512.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202512",
+   "count": 172,
+   "fetchedAt": "2026-12-21T01:43:35.509Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202601.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202601",
+   "count": 196,
+   "fetchedAt": "2026-12-21T01:43:35.090Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202602.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202602",
+   "count": 127,
+   "fetchedAt": "2026-12-21T01:43:34.685Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202603.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202603",
+   "count": 163,
+   "fetchedAt": "2026-12-21T01:43:34.281Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202604.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202604",
+   "count": 152,
+   "fetchedAt": "2026-12-21T01:43:33.878Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202605.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202605",
+   "count": 143,
+   "fetchedAt": "2026-12-21T01:43:33.467Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202606.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202606",
+   "count": 190,
+   "fetchedAt": "2026-12-21T01:43:32.880Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202607.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202607",
+   "count": 155,
+   "fetchedAt": "2026-12-21T01:43:32.289Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202608.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202608",
+   "count": 161,
+   "fetchedAt": "2026-12-21T01:43:31.709Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202609.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202609",
+   "count": 137,
+   "fetchedAt": "2026-12-21T01:43:31.088Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202610.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202610",
+   "count": 139,
+   "fetchedAt": "2026-12-22T01:12:30.390Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202611.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202611",
+   "count": 141,
+   "fetchedAt": "2026-12-26T16:28:34.977Z"
+  },
+  {
+   "path": "molit/offi-rent/41173/202612.json",
+   "kind": "molit-offi-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202612",
+   "count": 67,
+   "fetchedAt": "2026-12-26T16:28:34.815Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202312.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202312",
+   "count": 19,
+   "fetchedAt": "2026-11-30T00:27:46.568Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202401.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202401",
+   "count": 26,
+   "fetchedAt": "2026-12-21T01:43:30.513Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202402.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202402",
+   "count": 22,
+   "fetchedAt": "2026-12-21T01:43:30.155Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202403.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202403",
+   "count": 44,
+   "fetchedAt": "2026-12-21T01:43:29.775Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202404.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202404",
+   "count": 20,
+   "fetchedAt": "2026-12-21T01:43:29.382Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202405.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202405",
+   "count": 31,
+   "fetchedAt": "2026-12-21T01:43:29.181Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202406.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202406",
+   "count": 24,
+   "fetchedAt": "2026-12-21T01:43:28.790Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202407.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202407",
+   "count": 33,
+   "fetchedAt": "2026-12-21T01:43:28.411Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202408.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202408",
+   "count": 19,
+   "fetchedAt": "2026-12-21T01:43:28.022Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202409.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202409",
+   "count": 23,
+   "fetchedAt": "2026-12-21T01:43:27.821Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202410.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202410",
+   "count": 25,
+   "fetchedAt": "2026-12-21T01:43:27.427Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202411.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202411",
+   "count": 25,
+   "fetchedAt": "2026-12-21T01:43:27.226Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202412.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202412",
+   "count": 23,
+   "fetchedAt": "2026-12-21T01:43:26.836Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202501.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202501",
+   "count": 15,
+   "fetchedAt": "2026-12-21T01:43:26.456Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202502.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202502",
+   "count": 27,
+   "fetchedAt": "2026-12-21T01:43:26.136Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202503.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202503",
+   "count": 42,
+   "fetchedAt": "2026-12-21T01:43:25.931Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202504.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202504",
+   "count": 96,
+   "fetchedAt": "2026-12-21T01:43:25.537Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202505.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202505",
+   "count": 19,
+   "fetchedAt": "2026-12-21T01:43:25.152Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202506.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202506",
+   "count": 33,
+   "fetchedAt": "2026-12-21T01:43:24.947Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202507.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202507",
+   "count": 36,
+   "fetchedAt": "2026-12-21T01:43:24.568Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202508.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202508",
+   "count": 37,
+   "fetchedAt": "2026-12-21T01:43:24.175Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202509.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202509",
+   "count": 34,
+   "fetchedAt": "2026-12-21T01:43:23.971Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202510.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202510",
+   "count": 31,
+   "fetchedAt": "2026-12-21T01:43:23.765Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202511.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202511",
+   "count": 35,
+   "fetchedAt": "2026-12-21T01:43:23.564Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202512.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202512",
+   "count": 31,
+   "fetchedAt": "2026-12-21T01:43:23.356Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202601.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202601",
+   "count": 45,
+   "fetchedAt": "2026-12-21T01:43:23.153Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202602.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202602",
+   "count": 51,
+   "fetchedAt": "2026-12-21T01:43:22.943Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202603.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202603",
+   "count": 48,
+   "fetchedAt": "2026-12-21T01:43:22.737Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202604.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202604",
+   "count": 58,
+   "fetchedAt": "2026-12-21T01:43:22.528Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202605.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202605",
+   "count": 57,
+   "fetchedAt": "2026-12-21T01:43:22.311Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202606.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202606",
+   "count": 58,
+   "fetchedAt": "2026-12-21T01:43:21.918Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202607.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202607",
+   "count": 39,
+   "fetchedAt": "2026-12-21T01:43:21.713Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202608.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202608",
+   "count": 31,
+   "fetchedAt": "2026-12-21T01:43:21.503Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202609.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202609",
+   "count": 31,
+   "fetchedAt": "2026-12-21T01:43:21.299Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202610.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202610",
+   "count": 39,
+   "fetchedAt": "2026-12-22T01:12:29.029Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202611.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202611",
+   "count": 48,
+   "fetchedAt": "2026-12-26T16:28:34.323Z"
+  },
+  {
+   "path": "molit/offi-trade/41173/202612.json",
+   "kind": "molit-offi-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202612",
+   "count": 20,
+   "fetchedAt": "2026-12-26T16:28:34.163Z"
+  },
+  {
+   "path": "molit/rent/41173/202312.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202312",
+   "count": 1139,
+   "fetchedAt": "2026-11-30T00:27:34.203Z"
+  },
+  {
+   "path": "molit/rent/41173/202401.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202401",
+   "count": 1434,
+   "fetchedAt": "2026-12-21T01:43:20.992Z"
+  },
+  {
+   "path": "molit/rent/41173/202402.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202402",
+   "count": 1087,
+   "fetchedAt": "2026-12-21T01:43:19.468Z"
+  },
+  {
+   "path": "molit/rent/41173/202403.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202403",
+   "count": 1134,
+   "fetchedAt": "2026-12-21T01:43:18.323Z"
+  },
+  {
+   "path": "molit/rent/41173/202404.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202404",
+   "count": 827,
+   "fetchedAt": "2026-12-21T01:43:16.612Z"
+  },
+  {
+   "path": "molit/rent/41173/202405.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202405",
+   "count": 1046,
+   "fetchedAt": "2026-12-21T01:43:16.125Z"
+  },
+  {
+   "path": "molit/rent/41173/202406.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202406",
+   "count": 1111,
+   "fetchedAt": "2026-12-21T01:43:14.970Z"
+  },
+  {
+   "path": "molit/rent/41173/202407.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202407",
+   "count": 1152,
+   "fetchedAt": "2026-12-21T01:43:13.800Z"
+  },
+  {
+   "path": "molit/rent/41173/202408.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202408",
+   "count": 1039,
+   "fetchedAt": "2026-12-21T01:43:12.645Z"
+  },
+  {
+   "path": "molit/rent/41173/202409.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202409",
+   "count": 818,
+   "fetchedAt": "2026-12-21T01:43:11.151Z"
+  },
+  {
+   "path": "molit/rent/41173/202410.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202410",
+   "count": 1049,
+   "fetchedAt": "2026-12-21T01:43:10.659Z"
+  },
+  {
+   "path": "molit/rent/41173/202411.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202411",
+   "count": 1035,
+   "fetchedAt": "2026-12-21T01:43:09.687Z"
+  },
+  {
+   "path": "molit/rent/41173/202412.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202412",
+   "count": 1041,
+   "fetchedAt": "2026-12-21T01:43:08.685Z"
+  },
+  {
+   "path": "molit/rent/41173/202501.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202501",
+   "count": 982,
+   "fetchedAt": "2026-12-21T01:43:07.526Z"
+  },
+  {
+   "path": "molit/rent/41173/202502.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202502",
+   "count": 1424,
+   "fetchedAt": "2026-12-21T01:43:06.836Z"
+  },
+  {
+   "path": "molit/rent/41173/202503.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202503",
+   "count": 1263,
+   "fetchedAt": "2026-12-21T01:43:05.483Z"
+  },
+  {
+   "path": "molit/rent/41173/202504.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202504",
+   "count": 976,
+   "fetchedAt": "2026-12-21T01:43:03.788Z"
+  },
+  {
+   "path": "molit/rent/41173/202505.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202505",
+   "count": 1018,
+   "fetchedAt": "2026-12-21T01:43:03.285Z"
+  },
+  {
+   "path": "molit/rent/41173/202506.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202506",
+   "count": 974,
+   "fetchedAt": "2026-12-21T01:43:02.127Z"
+  },
+  {
+   "path": "molit/rent/41173/202507.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202507",
+   "count": 882,
+   "fetchedAt": "2026-12-21T01:43:01.268Z"
+  },
+  {
+   "path": "molit/rent/41173/202508.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202508",
+   "count": 776,
+   "fetchedAt": "2026-12-21T01:43:00.348Z"
+  },
+  {
+   "path": "molit/rent/41173/202509.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202509",
+   "count": 898,
+   "fetchedAt": "2026-12-21T01:42:59.521Z"
+  },
+  {
+   "path": "molit/rent/41173/202510.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202510",
+   "count": 975,
+   "fetchedAt": "2026-12-21T01:42:58.288Z"
+  },
+  {
+   "path": "molit/rent/41173/202511.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202511",
+   "count": 1095,
+   "fetchedAt": "2026-12-21T01:42:57.788Z"
+  },
+  {
+   "path": "molit/rent/41173/202512.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202512",
+   "count": 1024,
+   "fetchedAt": "2026-12-21T01:42:56.625Z"
+  },
+  {
+   "path": "molit/rent/41173/202601.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202601",
+   "count": 1096,
+   "fetchedAt": "2026-12-21T01:42:55.843Z"
+  },
+  {
+   "path": "molit/rent/41173/202602.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202602",
+   "count": 824,
+   "fetchedAt": "2026-12-21T01:42:54.881Z"
+  },
+  {
+   "path": "molit/rent/41173/202603.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202603",
+   "count": 921,
+   "fetchedAt": "2026-12-21T01:42:54.213Z"
+  },
+  {
+   "path": "molit/rent/41173/202604.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202604",
+   "count": 836,
+   "fetchedAt": "2026-12-21T01:42:53.543Z"
+  },
+  {
+   "path": "molit/rent/41173/202605.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202605",
+   "count": 809,
+   "fetchedAt": "2026-12-21T01:42:52.856Z"
+  },
+  {
+   "path": "molit/rent/41173/202606.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202606",
+   "count": 876,
+   "fetchedAt": "2026-12-21T01:42:51.668Z"
+  },
+  {
+   "path": "molit/rent/41173/202607.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202607",
+   "count": 1016,
+   "fetchedAt": "2026-12-21T01:42:51.165Z"
+  },
+  {
+   "path": "molit/rent/41173/202608.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202608",
+   "count": 790,
+   "fetchedAt": "2026-12-21T01:42:50.018Z"
+  },
+  {
+   "path": "molit/rent/41173/202609.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202609",
+   "count": 802,
+   "fetchedAt": "2026-12-21T01:42:49.164Z"
+  },
+  {
+   "path": "molit/rent/41173/202610.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202610",
+   "count": 919,
+   "fetchedAt": "2026-12-22T01:12:28.252Z"
+  },
+  {
+   "path": "molit/rent/41173/202611.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202611",
+   "count": 837,
+   "fetchedAt": "2026-12-26T16:28:33.765Z"
+  },
+  {
+   "path": "molit/rent/41173/202612.json",
+   "kind": "molit-rent",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202612",
+   "count": 524,
+   "fetchedAt": "2026-12-26T16:28:32.866Z"
+  },
+  {
+   "path": "molit/trade/41173/202312.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202312",
+   "count": 177,
+   "fetchedAt": "2026-11-30T00:26:23.338Z"
+  },
+  {
+   "path": "molit/trade/41173/202401.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202401",
+   "count": 209,
+   "fetchedAt": "2026-12-21T01:42:48.482Z"
+  },
+  {
+   "path": "molit/trade/41173/202402.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202402",
+   "count": 243,
+   "fetchedAt": "2026-12-21T01:42:48.269Z"
+  },
+  {
+   "path": "molit/trade/41173/202403.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202403",
+   "count": 318,
+   "fetchedAt": "2026-12-21T01:42:48.046Z"
+  },
+  {
+   "path": "molit/trade/41173/202404.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202404",
+   "count": 354,
+   "fetchedAt": "2026-12-21T01:42:47.634Z"
+  },
+  {
+   "path": "molit/trade/41173/202405.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202405",
+   "count": 432,
+   "fetchedAt": "2026-12-21T01:42:47.392Z"
+  },
+  {
+   "path": "molit/trade/41173/202406.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202406",
+   "count": 453,
+   "fetchedAt": "2026-12-21T01:42:46.985Z"
+  },
+  {
+   "path": "molit/trade/41173/202407.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202407",
+   "count": 581,
+   "fetchedAt": "2026-12-21T01:42:46.566Z"
+  },
+  {
+   "path": "molit/trade/41173/202408.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202408",
+   "count": 467,
+   "fetchedAt": "2026-12-21T01:42:46.145Z"
+  },
+  {
+   "path": "molit/trade/41173/202409.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202409",
+   "count": 264,
+   "fetchedAt": "2026-12-21T01:42:45.728Z"
+  },
+  {
+   "path": "molit/trade/41173/202410.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202410",
+   "count": 341,
+   "fetchedAt": "2026-12-21T01:42:45.509Z"
+  },
+  {
+   "path": "molit/trade/41173/202411.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202411",
+   "count": 262,
+   "fetchedAt": "2026-12-21T01:42:45.097Z"
+  },
+  {
+   "path": "molit/trade/41173/202412.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202412",
+   "count": 268,
+   "fetchedAt": "2026-12-21T01:42:44.877Z"
+  },
+  {
+   "path": "molit/trade/41173/202501.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202501",
+   "count": 254,
+   "fetchedAt": "2026-12-21T01:42:44.644Z"
+  },
+  {
+   "path": "molit/trade/41173/202502.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202502",
+   "count": 403,
+   "fetchedAt": "2026-12-21T01:42:44.422Z"
+  },
+  {
+   "path": "molit/trade/41173/202503.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202503",
+   "count": 595,
+   "fetchedAt": "2026-12-21T01:42:44.181Z"
+  },
+  {
+   "path": "molit/trade/41173/202504.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202504",
+   "count": 479,
+   "fetchedAt": "2026-12-21T01:42:43.760Z"
+  },
+  {
+   "path": "molit/trade/41173/202505.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202505",
+   "count": 691,
+   "fetchedAt": "2026-12-21T01:42:43.518Z"
+  },
+  {
+   "path": "molit/trade/41173/202506.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202506",
+   "count": 892,
+   "fetchedAt": "2026-12-21T01:42:43.088Z"
+  },
+  {
+   "path": "molit/trade/41173/202507.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202507",
+   "count": 360,
+   "fetchedAt": "2026-12-21T01:42:42.634Z"
+  },
+  {
+   "path": "molit/trade/41173/202508.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202508",
+   "count": 341,
+   "fetchedAt": "2026-12-21T01:42:42.410Z"
+  },
+  {
+   "path": "molit/trade/41173/202509.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202509",
+   "count": 696,
+   "fetchedAt": "2026-12-21T01:42:41.998Z"
+  },
+  {
+   "path": "molit/trade/41173/202510.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202510",
+   "count": 719,
+   "fetchedAt": "2026-12-21T01:42:41.395Z"
+  },
+  {
+   "path": "molit/trade/41173/202511.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202511",
+   "count": 163,
+   "fetchedAt": "2026-12-21T01:42:40.958Z"
+  },
+  {
+   "path": "molit/trade/41173/202512.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202512",
+   "count": 440,
+   "fetchedAt": "2026-12-21T01:42:40.745Z"
+  },
+  {
+   "path": "molit/trade/41173/202601.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202601",
+   "count": 439,
+   "fetchedAt": "2026-12-21T01:42:40.486Z"
+  },
+  {
+   "path": "molit/trade/41173/202602.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202602",
+   "count": 444,
+   "fetchedAt": "2026-12-21T01:42:40.076Z"
+  },
+  {
+   "path": "molit/trade/41173/202603.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202603",
+   "count": 503,
+   "fetchedAt": "2026-12-21T01:42:39.656Z"
+  },
+  {
+   "path": "molit/trade/41173/202604.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202604",
+   "count": 730,
+   "fetchedAt": "2026-12-21T01:42:39.244Z"
+  },
+  {
+   "path": "molit/trade/41173/202605.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202605",
+   "count": 710,
+   "fetchedAt": "2026-12-21T01:42:38.804Z"
+  },
+  {
+   "path": "molit/trade/41173/202606.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202606",
+   "count": 508,
+   "fetchedAt": "2026-12-21T01:42:38.373Z"
+  },
+  {
+   "path": "molit/trade/41173/202607.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202607",
+   "count": 541,
+   "fetchedAt": "2026-12-21T01:42:37.935Z"
+  },
+  {
+   "path": "molit/trade/41173/202608.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202608",
+   "count": 375,
+   "fetchedAt": "2026-12-21T01:42:37.160Z"
+  },
+  {
+   "path": "molit/trade/41173/202609.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202609",
+   "count": 259,
+   "fetchedAt": "2026-12-21T01:42:35.916Z"
+  },
+  {
+   "path": "molit/trade/41173/202610.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202610",
+   "count": 398,
+   "fetchedAt": "2026-12-22T01:12:26.437Z"
+  },
+  {
+   "path": "molit/trade/41173/202611.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202611",
+   "count": 393,
+   "fetchedAt": "2026-12-26T16:28:29.974Z"
+  },
+  {
+   "path": "molit/trade/41173/202612.json",
+   "kind": "molit-trade",
+   "source": "국토교통부 실거래가 공개시스템 API",
+   "region": "41173",
+   "regionName": "경기도 안양시 동안구",
+   "ym": "202612",
+   "count": 54,
+   "fetchedAt": "2026-12-26T16:28:28.709Z"
+  }
+ ]
+}
