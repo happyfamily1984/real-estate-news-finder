@@ -147,6 +147,27 @@ fun ReportBox(onOpen: (Report) -> Unit, initial: List<Report>? = null) {
         }
     }
     LaunchedEffect(Unit) { if (initial == null) refresh(); UploadLog.load(ctx) }
+    var autoAsk by remember { mutableStateOf<Report?>(null) }
+    autoAsk?.let { ar ->
+        val left = AutoFlow.remaining(ctx, ar.id)
+        AlertDialog(
+            onDismissRequest = { autoAsk = null },
+            title = { Text("블로그·스레드 자동 올리기") },
+            text = { Text(if (left == null) "이 보고서는 이미 블로그·스레드에 올렸어요.\n표지 이미지부터 처음부터 다시 올릴까요?" else "표지 이미지 만들기(제미나이) → 블로그 → 스레드 순서로 자동으로 올려요.\n남은 단계: $left\n\n처음부터(표지 이미지부터) 할까요, 남은 단계만 할까요?", fontSize = 14.sp, lineHeight = 20.sp) },
+            confirmButton = {
+                TextButton(onClick = {
+                    autoAsk = null; AutoFlow.resetFor(ctx, ar.id)
+                    AutoFlow.startNow(ctx, ar.id)?.let { android.widget.Toast.makeText(ctx, it, android.widget.Toast.LENGTH_LONG).show() }
+                }) { Text("처음부터") }
+            },
+            dismissButton = {
+                if (left != null) TextButton(onClick = {
+                    autoAsk = null
+                    AutoFlow.startNow(ctx, ar.id)?.let { android.widget.Toast.makeText(ctx, it, android.widget.Toast.LENGTH_LONG).show() }
+                }) { Text("남은 단계만") } else TextButton(onClick = { autoAsk = null }) { Text("취소") }
+            },
+        )
+    }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     PullToRefreshBox(isRefreshing = loading, onRefresh = ::refresh, modifier = Modifier.fillMaxSize()) {
         LazyColumn(contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxSize()) {
@@ -174,6 +195,15 @@ fun ReportBox(onOpen: (Report) -> Unit, initial: List<Report>? = null) {
                                 if (up) "✓ 올림" else "올림 표시", fontSize = 12.sp, fontWeight = if (up) FontWeight.Bold else FontWeight.Normal,
                                 color = if (up) androidx.compose.ui.graphics.Color(0xFF0E7C3E) else muted.copy(alpha = 0.7f),
                                 modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).clickable { if (up) UploadLog.clear(ctx, key) else UploadLog.mark(ctx, key) }.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                            // 자동 올리기: 표지 이미지(제미나이) → 블로그 → 스레드
+                            Text(
+                                if (AutoFlow.run?.reportId == r.id) "🤖 올리는 중" else "🤖 자동 올리기", fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = 4.dp).clip(RoundedCornerShape(8.dp)).clickable {
+                                    if (AutoFlow.run != null) { android.widget.Toast.makeText(ctx, "이미 올리는 중이에요.", android.widget.Toast.LENGTH_SHORT).show(); return@clickable }
+                                    autoAsk = r
+                                }.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
                         }
                     }

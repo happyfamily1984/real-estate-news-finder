@@ -126,6 +126,12 @@ object AutoFlow {
     }
 
     /** 지금 바로 (설정의 버튼): 시도 횟수와 상관없이 남은 단계부터 */
+    /** 처음부터 다시 (표지 이미지 만들기부터): 올린 기록·표지 파일을 지움 */
+    fun resetFor(ctx: Context, id: String) {
+        sp(ctx).edit().remove("$id:blog").remove("$id:threads").remove("$id:tries").apply()
+        coverFile(ctx, id).delete()
+    }
+
     fun startNow(ctx: Context, id: String): String? {
         if (!ThreadsAuto.isEnabled(ctx)) return "접근성에서 '부동산뉴스파인더 · 스레드 자동 입력'을 먼저 켜주세요."
         if (run != null) return "이미 올리는 중이에요."
