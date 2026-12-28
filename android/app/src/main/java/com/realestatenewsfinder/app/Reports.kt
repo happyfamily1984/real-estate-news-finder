@@ -53,7 +53,8 @@ data class Report(
             return (listOf(TalkText.hookLine(title)) + s3.mapIndexed { i, l -> "${i + 1}. $l" }).joinToString("\n")
         }
         val t = talk.lines().filter { it.isNotBlank() }
-        if (t.isNotEmpty() && t.size <= TalkText.MAX_LINES) return t.joinToString("\n")
+        // 새 실거래 글은 거래를 모두 적으므로 줄 수 제한 없이 그대로
+        if (t.isNotEmpty() && (t.size <= TalkText.MAX_LINES || t.first().contains(FreshTalk.TALK_HEAD))) return t.joinToString("\n")
         val pts = cards.flatMap { it.points }.ifEmpty { summary.split(" · ") }
         return TalkText.brief(title, pts)
     }

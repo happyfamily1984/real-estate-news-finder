@@ -12,13 +12,12 @@ class FreshTalkTest {
     fun shortText() {
         val t = FreshTalk.text(listOf(f("jeonse", deposit = 35000, ct = "신규"), f("trade", price = 98000, prev = 98000), f("trade", price = 66000, high = 65000)), "2026-12-17")
         assertEquals(
-            "🔥[속보] 공작부영 60㎡ 신고가 터졌습니다! 6억6,000만\n" +
-                "직전 최고 6억5,000만보다 1,000만 더 주고 샀습니다. 평촌 다시 불붙나요?\n" +
-                "📍 공작부영 60㎡ 매매 9억8,000만 / 공작부영 60㎡ 매매 6억6,000만 🔺신고가 외 1건 (12/17 신고)",
+            "📍 평촌 새 실거래 3건 (12/17 신고)\n" +
+                "• 공작부영 60㎡ 6층 매매 9억8,000만 (직전과 같음)\n" +
+                "• 공작부영 60㎡ 6층 매매 6억6,000만 (신고가, 직전 최고 6억5,000만)\n" +
+                "• 공작부영 60㎡ 6층 전세 3억5,000만",
             t,
         )
-        assert(t.lines().size <= 3)
-        assert(t.lines()[2].startsWith("📍 "))
         assertEquals("공작부영 60㎡ 6층 월세 5,000만/월 85만 (11/7)", FreshTalk.line(f("monthly", deposit = 5000, rent = 85)))
     }
 

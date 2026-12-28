@@ -92,15 +92,31 @@ object FreshTalk {
         return "📢 평촌 새 실거래 ${list.size}건 " + e("떴다", "떴습니다") to e("우리 단지도 있을까?", "우리 단지도 있는지 확인해 보세요")
     }
 
-    /** 오픈톡에 올릴 글: 3줄 (후킹 / 왜 센지 / 다른 거래 요약) */
+    const val TALK_HEAD = "평촌 새 실거래"
+
+    /** 오픈톡 한 거래 (담백하게): "• 공작부영 37㎡ 3층 전세 1억9,500만 (직전 1억7,000만)" */
+    fun talkLine(f: MyFresh): String {
+        val amount = when (f.type) {
+            "trade" -> money(f.price)
+            "jeonse" -> money(f.deposit)
+            else -> "보증금 ${money(f.deposit)} / 월 ${"%,d".format(f.monthlyRent)}만"
+        }
+        val kind = f.typeLabel + when { f.contractType.contains("갱신") -> " 갱신"; else -> "" }
+        val tail = when {
+            f.canceled -> " (계약 해제)"
+            f.high != null -> " (신고가, 직전 최고 ${money(f.high)})"
+            f.type != "monthly" && f.prevAmount != null -> if (f.prevAmount == amt(f)) " (직전과 같음)" else " (직전 ${money(f.prevAmount)})"
+            else -> ""
+        }
+        return "• ${f.name} ${f.area.toInt()}㎡ ${f.floor}층 $kind $amount$tail"
+    }
+
+    /** 오픈톡에 올릴 글: 꾸밈 없이 현황만. 첫 줄 건수·신고일, 다음 줄부터 거래 전부 (매매 먼저) */
     fun text(list: List<MyFresh>, day: String): String = buildString {
         val md = day.drop(5).replace('-', '/').trimStart('0').replace("/0", "/")
-        val (h1, h2) = hooks(list, polite = true)
-        append(h1).append("\n").append(h2)
-        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.name }))
-        append("\n📍 ").append(sorted.take(2).joinToString(" / ") { short(it) })
-        if (sorted.size > 2) append(" 외 ${sorted.size - 2}건")
-        append(" ($md 신고)")
+        val sorted = list.sortedWith(compareBy({ it.type != "trade" }, { it.type != "jeonse" }, { it.name }))
+        append("📍 $TALK_HEAD ${sorted.size}건 ($md 신고)")
+        sorted.forEach { append("\n").append(talkLine(it)) }
     }
 
     /** 스레드용 한 거래: 두 줄 (단지·평형·층 / 종류·금액·직전 비교) */
