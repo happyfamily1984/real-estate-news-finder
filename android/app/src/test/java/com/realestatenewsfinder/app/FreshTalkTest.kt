@@ -51,8 +51,9 @@ class FreshTalkTest {
     fun talkFromSummary3() {
         val body = "[3줄 요약]\n1. 2027년 평촌 리모델링 이주는 2,704세대입니다. 같은 해 입주는 2,883세대입니다.\n2. 새집은 12월에 몰립니다.\n3. 세입자는 11월 전에 집을 구하세요.\n\n기준: 12/28"
         val r = Report("x", "평촌 리모델링 이주 2,704세대", "2026-12-28", "", "", "", "", body, emptyList(), emptyList(), emptyList())
-        assertEquals(listOf("2027년 평촌 리모델링 이주는 2,704세대입니다.", "새집은 12월에 몰립니다.", "세입자는 11월 전에 집을 구하세요."), r.summary3())
-        assertEquals("🚨 평촌 리모델링 이주 2,704세대!\n1. 2027년 평촌 리모델링 이주는 2,704세대입니다.\n2. 새집은 12월에 몰립니다.\n3. 세입자는 11월 전에 집을 구하세요.", r.talkBrief())
+        assertEquals(listOf("2027년 평촌 리모델링 이주는 2,704세대입니다. 같은 해 입주는 2,883세대입니다.", "새집은 12월에 몰립니다.", "세입자는 11월 전에 집을 구하세요."), r.summary3())
+        assertEquals("🚨 평촌 리모델링 이주 2,704세대!\n1. 2027년 평촌 리모델링 이주는 2,704세대입니다. 같은 해 입주는 2,883세대입니다.\n2. 새집은 12월에 몰립니다.\n3. 세입자는 11월 전에 집을 구하세요.", r.talkBrief())
+        assertEquals(r.talkBrief(), TalkText.compress(r.talkBrief()))
     }
 
     @Test
