@@ -48,10 +48,25 @@ data class Report(
 
     /** 오픈톡 글: 3줄 이하. 써 둔 talk가 3줄 이하면 그대로, 아니면 카드 핵심으로 */
     fun talkBrief(): String {
+        // 블로그 본문의 [3줄 요약]이 있으면: 후킹 제목 한 줄 + 핵심 3줄 (보고서에서 가장 값진 내용)
+        summary3().takeIf { it.size >= 2 }?.let { s3 ->
+            return (listOf(TalkText.hookLine(title)) + s3.mapIndexed { i, l -> "${i + 1}. $l" }).joinToString("\n")
+        }
         val t = talk.lines().filter { it.isNotBlank() }
         if (t.isNotEmpty() && t.size <= TalkText.MAX_LINES) return t.joinToString("\n")
         val pts = cards.flatMap { it.points }.ifEmpty { summary.split(" · ") }
         return TalkText.brief(title, pts)
+    }
+
+    /** 블로그 본문 맨 위 [3줄 요약]의 세 줄 (줄마다 첫 문장만, 너무 길면 줄임) */
+    fun summary3(): List<String> {
+        val ls = blogBody.lines()
+        val at = ls.indexOfFirst { it.trim().startsWith("[3줄 요약]") }
+        if (at < 0) return emptyList()
+        return ls.drop(at + 1).map { it.trim() }.takeWhile { it.isEmpty() || Regex("^\\d[.)]\\s*").containsMatchIn(it) }
+            .filter { it.isNotEmpty() }.take(3)
+            .map { l -> l.replace(Regex("^\\d[.)]\\s*"), "").let { t -> Regex("^(.+?[다요])\\.(\\s|$)").find(t)?.groupValues?.get(1)?.plus(".") ?: t } }
+            .map { TalkText.shorten(it, 70) }
     }
 
     /** 블로그 본문: 본문 + 참고 자료 + 태그 */
