@@ -66,8 +66,9 @@ data class Report(
         if (at < 0) return emptyList()
         return ls.drop(at + 1).map { it.trim() }.takeWhile { it.isEmpty() || Regex("^\\d[.)]\\s*").containsMatchIn(it) }
             .filter { it.isNotEmpty() }.take(3)
-            .map { l -> l.replace(Regex("^\\d[.)]\\s*"), "").let { t -> Regex("^(.+?[다요])\\.(\\s|$)").find(t)?.groupValues?.get(1)?.plus(".") ?: t } }
-            .map { TalkText.shorten(it, 70) }
+            // 줄 전체가 120자 안이면 그대로 (뜻이 끊기지 않게), 길면 첫 문장만
+            .map { l -> l.replace(Regex("^\\d[.)]\\s*"), "").let { t -> if (t.length <= 120) t else Regex("^(.+?[다요])\\.(\\s|$)").find(t)?.groupValues?.get(1)?.plus(".") ?: t } }
+            .map { TalkText.shorten(it, 120) }
     }
 
     /** 블로그 본문: 본문 + 참고 자료 + 태그 */

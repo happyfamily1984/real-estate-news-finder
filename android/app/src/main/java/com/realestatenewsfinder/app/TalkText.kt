@@ -49,6 +49,9 @@ object TalkText {
         val skip = Regex("^(안녕하세요|감사합니다|궁금하신|자료|출처|참고|기준일|#|https?://|원문|※)")
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() && !skip.containsMatchIn(it.replace("📌", "").trimStart('-', '•', '·', ' ')) }
         if (lines.size <= MAX_LINES && lines.all { it.length <= 60 }) return lines.joinToString("\n")
+        // 앱이 이미 만든 오픈톡 글(후킹 + 3줄 요약 / 새 실거래 전부)은 줄이지 않음
+        if (lines.firstOrNull()?.contains(FreshTalk.TALK_HEAD) == true) return lines.joinToString("\n")
+        if (lines.size <= MAX_LINES + 1 && lines.drop(1).all { Regex("^\\d\\. ").containsMatchIn(it) && it.length <= 125 }) return lines.joinToString("\n")
         if (lines.isEmpty()) return text.trim().take(120)
         return brief(lines.first().replace("📌", "").trim('[', ']', '「', '」', ' '), lines.drop(1))
     }
