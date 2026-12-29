@@ -139,6 +139,51 @@ object CoverPrompt {
             "가격표가 붙은 아파트 모형들이 나란히 선 장면", "창문 불빛이 켜진 아파트와 떠 있는 숫자 말풍선", "공원 너머로 보이는 아파트 단지의 오후")
     }
 
+    /**
+     * 제목이 말하는 내용을 그림 하나로 보여주는 비유 장면 (제목의 낱말로 고름, 앞에 나온 주제가 먼저).
+     * 그냥 건물·집 사진이 아니라 '무엇이 어떻게 됐는지'가 그림의 주인공이 되게.
+     */
+    private val METAPHORS: List<Pair<Regex, List<String>>> = listOf(
+        Regex("양도세|세금|비과세|취득세|보유세|종부세|재산세|과세") to listOf(
+            "같은 크기의 돈다발 두 개: 한쪽은 그대로, 다른 쪽은 세금 고지서 모양의 큰 가위에 크게 잘려 나가는 장면",
+            "'0원' 영수증과 두툼한 세금 고지서가 저울 양쪽에 올라 한쪽으로 확 기운 장면",
+            "집 모양 돼지 저금통에서 동전이 세금 깔때기로 빠져나가는 장면, 옆에는 마개를 꽉 막은 저금통",
+            "달력의 '2년 거주' 칸에 빨간 동그라미, 그 칸을 채우면 세금 고지서가 찢겨 날아가는 장면"),
+        Regex("분담금|추가 ?부담|부담금") to listOf(
+            "새 아파트 열쇠를 받으려고 무거운 돈 가방을 들어 올리는 손, 가방에 붙은 큰 가격표",
+            "저울 한쪽에 새 아파트 모형, 다른 쪽에 쌓아 올린 돈 상자"),
+        Regex("이주|이사|비우는") to listOf(
+            "오래된 단지에서 길게 줄지어 나가는 이삿짐 트럭 행렬, 창문 불이 하나둘 꺼지는 단지",
+            "빈 집 현관 앞에 쌓인 이삿짐 상자와 '이주' 달력, 멀리 새 단지 조감도"),
+        Regex("입주|새집|몰린") to listOf(
+            "커다란 달력의 한 달 칸에 새집 열쇠가 수북이 몰려 쌓인 장면",
+            "새 아파트 현관문 앞에 길게 늘어선 이삿짐 상자들"),
+        Regex("순서|일정|앞당|당겨|늦어|밀려|D-\\d|고시|지정") to listOf(
+            "커다란 순서표 판에서 블록들이 앞 칸으로 확 당겨지는 장면, 움직이는 방향을 굵은 화살표로",
+            "벽시계와 달력 앞에 놓인 재건축 단지 모형, 달력 장이 빠르게 넘어가는 장면"),
+        Regex("빠졌|내렸|하락|떨어|낮[다아]|급락|▼|−\\d|-\\d") to listOf(
+            "가격표가 달린 아파트 모형이 계단 아래로 굴러 내려가는 장면",
+            "아파트 위로 굵은 빨간 화살표가 아래로 꺾여 꽂히는 장면"),
+        Regex("신고가|최고가|올랐|뛰었|상승|급등|▲|\\+\\d") to listOf(
+            "가격표를 단 아파트가 로켓처럼 위로 치솟는 장면, 아래로 이전 가격표가 작게 남음",
+            "아파트 모형이 계단을 한 번에 여러 칸 뛰어오르는 장면"),
+        Regex("대출|금리|이자|DSR|LTV") to listOf(
+            "집 열쇠에 무거운 쇠사슬과 이자 계산기가 매달린 장면",
+            "은행 창구 앞에서 점점 좁아지는 대출 문, 그 너머의 작은 집"),
+        Regex("주의|조심|함정|놓치|손해|날린") to listOf(
+            "계약서 위에 찍힌 큰 빨간 경고 도장과 돋보기로 확대된 작은 글씨",
+            "집 열쇠를 집으려는 손 바로 앞에 숨어 있는 쥐덫"),
+        Regex("전세|월세|보증금|임대") to listOf(
+            "보증금 돈다발을 금고처럼 지키는 집 모양 방패",
+            "계약서와 집 열쇠, 그 위에 우산처럼 씌워진 보호막"),
+    )
+    /** moves = false면 오름·내림 그림은 빼고 고름 (여러 대상을 비교하는 글은 비교 그림이 더 맞음) */
+    fun metaphors(title: String, moves: Boolean = true): List<String> {
+        val hits = METAPHORS.filter { moves || (it.second.none { s -> "화살표가 아래로" in s || "로켓처럼" in s }) }
+            .mapNotNull { (re, l) -> re.find(title)?.let { it.range.first to l } }.sortedBy { it.first }
+        return hits.firstOrNull()?.second.orEmpty()
+    }
+
     /** 비교 글이면 그림 자체가 대비가 되게 (반반 화면, 높이가 다른 건물 막대, 시상대…) */
     val COMPARE_SCENES = listOf(
         "화면을 세로로 반 갈라 한쪽은 밝고 활기찬 아파트, 다른 쪽은 어둡고 가라앉은 아파트로 정반대 분위기",
@@ -292,7 +337,8 @@ object CoverPrompt {
         val versus = compares(title, text)
         val cmpScene = pick(COMPARE_SCENES)
         val cmpLayout = pick(COMPARE_LAYOUTS)
-        val scene = if (versus.isNotEmpty()) cmpScene else pick(scenes(all))
+        val meaning = metaphors(title, moves = versus.isEmpty())
+        val scene = when { meaning.isNotEmpty() -> pick(meaning); versus.isNotEmpty() -> cmpScene; else -> pick(scenes(all)) }
         val layout = if (versus.isNotEmpty()) cmpLayout else layout0
         val hook = pick(HOOKS)
         val lens = pick(LENSES); val grade = pick(GRADES)
@@ -308,6 +354,7 @@ object CoverPrompt {
             appendLine()
             appendLine("[크기와 화질] 세로 4:5 비율, 가능한 가장 높은 해상도(4K급)로. 가장자리까지 선명하고, 노이즈·뭉개짐·이상한 손가락이나 왜곡된 건물이 없게.")
             appendLine("[그림 꼴] $style, $mood 분위기. 대충 그린 일러스트가 아니라 최상급 상업 작업물의 디테일과 질감으로.")
+            appendLine("[의미] 이 그림은 제목 \"${title.replace(EMOJI, "").trim()}\"이 말하는 내용(무엇이 어떻게 됐는지)을 한눈에 보여주는 비유 장면이어야 해. 그냥 건물·집 사진처럼 만들지 말고, 제목의 핵심 대상과 변화(오름·내림·차이·세금·일정·위험 등)가 그림의 주인공이 되게. 글자를 가려도 그림만 보고 제목의 뜻이 짐작되게.")
             appendLine("[장면] $scene. 배경은 ${place(all)}. 재질(유리, 콘크리트, 나무, 금속)의 질감과 반사가 실제처럼 살아 있게.")
             appendLine("[카메라] $lens, $view 시점.")
             appendLine("[빛] $light. 빛의 방향과 그림자가 자연스럽고, 주인공(제목·숫자) 쪽으로 시선이 모이게.")

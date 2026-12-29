@@ -287,4 +287,12 @@ class SummarizerTest {
         val fp = CoverPrompt.build(ft, fr, 4)
         assertTrue(fp.contains("\"공작부영 60㎡ 매매 9억8,000만\"") && fp.contains("\"평촌 오늘의 실거래 12/16\"") && fp.contains("\"한가람세경 50㎡ 7층 매매 8억5,000만\""))
     }
+
+    @Test
+    fun coverMeaning() {
+        org.junit.Assert.assertTrue(CoverPrompt.metaphors("평촌 리모델링 공작부영, 2억 남아도 양도세 0원 vs 7천만원").first().contains("세금"))
+        org.junit.Assert.assertTrue(CoverPrompt.metaphors("평촌 리모델링 이주 2,704세대, 새집은 12월에 몰린다").first().contains("이삿짐"))
+        val p = CoverPrompt.build("평촌 리모델링 공작부영, 2억 남아도 양도세 0원 vs 7천만원", "본문", 3)
+        org.junit.Assert.assertTrue(p.contains("[의미]") && p.contains("양도세 0원 vs 7천만원"))
+    }
 }
