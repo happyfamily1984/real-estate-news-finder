@@ -54,6 +54,10 @@ class FreshTalkTest {
         assertEquals(listOf("2027년 평촌 리모델링 이주는 2,704세대입니다. 같은 해 입주는 2,883세대입니다.", "새집은 12월에 몰립니다.", "세입자는 11월 전에 집을 구하세요."), r.summary3())
         assertEquals("🚨 평촌 리모델링 이주 2,704세대!\n1. 2027년 평촌 리모델링 이주는 2,704세대입니다. 같은 해 입주는 2,883세대입니다.\n2. 새집은 12월에 몰립니다.\n3. 세입자는 11월 전에 집을 구하세요.", r.talkBrief())
         assertEquals(r.talkBrief(), TalkText.compress(r.talkBrief()))
+        val long = "[3줄 요약]\n1. 평촌 재건축 2차 후보 6곳이 12월 30일 모두 특별정비구역으로 지정됐습니다. 한가람한양이 있는 A-5의 41㎡ 소유자가 새 84㎡를 받으려면 약 7억5,186만원을 더 내는 것으로 추산됐습니다.\n2. 이유는 집값을 쳐주는 금액입니다. 11월에 6억7,500만원에 팔린 41㎡를 고시문 표는 평균 약 4억4,814만원으로 계산했습니다.\n3. 내 구역 고시문의 '분담금 추산액' 표부터 찾아보세요. 받을 면적만 줄여도 부담이 2억원 넘게 달라집니다."
+        val lr = r.copy(title = "평촌 재건축 6곳 지정, 41㎡가 새 84㎡ 받으면 7억5천 더", blogBody = long).talkBrief()
+        assert(lr.length <= TalkText.MAX_CHARS && lr.lines().size == 4 && lr.lines()[3].startsWith("3. ")) { lr }
+        println(lr)
     }
 
     @Test

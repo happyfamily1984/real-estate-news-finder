@@ -9,6 +9,8 @@ object TalkText {
     const val MAX_CARDS = 2
     const val MAX_POINTS = 3
     const val MAX_LINES = 3
+    /** 사진과 같이 보내는 오픈톡 글의 최대 글자 수 (카카오톡 메시지 칸이 250자 안팎에서 자름) */
+    const val MAX_CHARS = 240
 
     /** 한 줄을 짧게: 앞 기호·긴 괄호 설명을 빼고 48자 안으로 (낱말 중간에서 자르지 않음) */
     fun shorten(line: String, max: Int = 48): String {

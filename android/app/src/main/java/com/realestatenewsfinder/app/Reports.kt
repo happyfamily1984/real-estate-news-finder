@@ -50,7 +50,19 @@ data class Report(
     fun talkBrief(): String {
         // 블로그 본문의 [3줄 요약]이 있으면: 후킹 제목 한 줄 + 핵심 3줄 (보고서에서 가장 값진 내용)
         summary3().takeIf { it.size >= 2 }?.let { s3 ->
-            return (listOf(TalkText.hookLine(title)) + s3.mapIndexed { i, l -> "${i + 1}. $l" }).joinToString("\n")
+            // 카카오톡 사진 공유의 메시지 칸은 250자 안팎에서 잘림 → 240자 안으로 (길면 줄마다 첫 문장, 그래도 길면 줄마다 줄임)
+            val head = TalkText.hookLine(title)
+            fun join(ls: List<String>) = (listOf(head) + ls.mapIndexed { i, l -> "${i + 1}. $l" }).joinToString("\n")
+            val full = join(s3)
+            if (full.length <= TalkText.MAX_CHARS) return full
+            // 줄마다 숫자가 가장 많은(정보가 가장 많은) 한 문장만
+            fun sentences(l: String) = Regex("[^.]+?[다요]\\.(?=\\s|$)|[^.]+$").findAll(l).map { it.value.trim() }.filter { it.isNotEmpty() }.toList().ifEmpty { listOf(l) }
+            val best = s3.map { l -> sentences(l).maxByOrNull { x -> x.count(Char::isDigit) * 100 - x.length.coerceAtMost(99) }!! }
+            if (join(best).length <= TalkText.MAX_CHARS) return join(best)
+            val firsts = s3.map { l -> sentences(l).first() }
+            if (join(firsts).length <= TalkText.MAX_CHARS) return join(firsts)
+            val per = (TalkText.MAX_CHARS - head.length - 1) / firsts.size - 4
+            return join(firsts.map { TalkText.shorten(it, per) })
         }
         val t = talk.lines().filter { it.isNotBlank() }
         // 새 실거래 글은 거래를 모두 적으므로 줄 수 제한 없이 그대로
